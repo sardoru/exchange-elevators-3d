@@ -86,24 +86,25 @@ const CAM_KEYS = [
   // C05: Car 3 Sling, AT400 Opener + DOCB + Helical Tensioner, Hall Door Backside Macro (Rollers/Relating/Spirator/Clutch/Tie-Rod/Interlock) & 110 VAC MVS Safety Chain!
   { t: 125.0, pos: [17.5, LEVEL_Y["13"] + 7.2, c3.zc + 11.0], target: [c3.xc - 1.5, LEVEL_Y["13"] + 4.8, c3.zc + 3.8], fov: 35, shellOp: 0.012, shellEdge: 0.025, eastOp: 0.0 },
   // 132.2s–143.5s: Car-Top Otis AT400 110 VDC Door Opener (DOCB box, motor+gearbox, flanged pulley, closed-loop toothed belt & 3D helical belt tensioner!)
-  { t: 132.5, pos: [9.4, LEVEL_Y["13"] + 11.0, -4.4], target: [2.6, LEVEL_Y["13"] + 8.85, -8.3], fov: 31, shellOp: 0.008, shellEdge: 0.016, eastOp: 0.0 },
-  { t: 139.5, pos: [7.6, LEVEL_Y["13"] + 10.5, -5.6], target: [2.7, LEVEL_Y["13"] + 8.95, -9.2], fov: 29, shellOp: 0.008, shellEdge: 0.016, eastOp: 0.0 },
+  { t: 132.5, pos: [9.4, LEVEL_Y["13"] + 11.1, -4.4], target: [2.6, LEVEL_Y["13"] + 8.95, -8.3], fov: 31, shellOp: 0.008, shellEdge: 0.016, eastOp: 0.0 },
+  { t: 139.5, pos: [7.6, LEVEL_Y["13"] + 10.6, -5.6], target: [2.7, LEVEL_Y["13"] + 9.05, -9.2], fov: 29, shellOp: 0.008, shellEdge: 0.016, eastOp: 0.0 },
   // 144.0s–146.8s: Brief peek at Car 3's rear AT400 opener (west side, RDOCB)
-  { t: 144.4, pos: [-13.5, LEVEL_Y["13"] + 9.4, -11.5], target: [-2.2, LEVEL_Y["13"] + 8.6, -7.8], fov: 34, shellOp: 0.008, shellEdge: 0.016, eastOp: 0.0 },
-  // 148.2s–188.0s: INSIDE THE SHAFT — Hall Door Backside Macro (Car 3 cab shell & car tracks fade away; full door rig framed cleanly on RIGHT 58%!)
+  { t: 144.4, pos: [-13.0, LEVEL_Y["13"] + 9.6, -11.2], target: [-2.2, LEVEL_Y["13"] + 8.6, -7.8], fov: 34, shellOp: 0.008, shellEdge: 0.016, eastOp: 0.0 },
+  // 148.2s–188.0s: INSIDE THE CLEAR SHAFT POCKET (x=-1.65..-1.95 puts north rails & governor ropes completely behind/outside lens!)
+  // Full Hall Door Backside Macro framed cleanly on RIGHT 58% beside the left editorial spec column!
   // Spinning grooved hanger rollers, eccentric up-thrust rollers & dual crowned tracks (149s–156s)
-  { t: 148.8, pos: [-4.4, LEVEL_Y["13"] + 7.8, -9.2], target: [3.3, LEVEL_Y["13"] + 7.6, -10.5], fov: 37, shellOp: 0.004, shellEdge: 0.01, eastOp: 0.0 },
-  { t: 154.5, pos: [-4.0, LEVEL_Y["13"] + 7.8, -9.0], target: [3.3, LEVEL_Y["13"] + 7.7, -10.3], fov: 36, shellOp: 0.004, shellEdge: 0.01, eastOp: 0.0 },
-  // Tilt down to Bottom Door Gibs & Fire Tabs gliding inside Twin-Groove Extruded Aluminum Sill (158.0s), then back up to 2:1 Relating Cable & Sheave (161.2s)!
-  { t: 158.0, pos: [-1.2, LEVEL_Y["13"] + 2.5, -8.8], target: [3.4, LEVEL_Y["13"] + 0.25, -9.6], fov: 36, shellOp: 0.004, shellEdge: 0.01, eastOp: 0.0 },
-  { t: 161.2, pos: [-4.9, LEVEL_Y["13"] + 8.0, -8.6], target: [3.3, LEVEL_Y["13"] + 7.9, -9.6], fov: 37, shellOp: 0.004, shellEdge: 0.01, eastOp: 0.0 },
-  { t: 166.5, pos: [-4.6, LEVEL_Y["13"] + 8.1, -8.8], target: [3.3, LEVEL_Y["13"] + 8.0, -9.7], fov: 36, shellOp: 0.004, shellEdge: 0.01, eastOp: 0.0 },
-  // Tighter on Windowed Spirator Clock-Spring Reel, Cable Drum & AT400 Helical Belt Tensioner above (168.5s–172.5s)
-  { t: 169.2, pos: [-2.7, LEVEL_Y["13"] + 8.4, -9.6], target: [3.3, LEVEL_Y["13"] + 8.3, -10.9], fov: 33, shellOp: 0.004, shellEdge: 0.01, eastOp: 0.0 },
-  // Full 5-Phase Stop Sequence (173.4s–187.8s): Scissor Clutch Vanes -> Pickup Rollers -> Bellcrank & Vertical Tie-Rod -> Interlock Hook/Keeper/DS Contact -> 2:1 Open & Close!
-  { t: 174.0, pos: [-4.2, LEVEL_Y["13"] + 7.5, -9.2], target: [3.3, LEVEL_Y["13"] + 7.4, -10.5], fov: 37, shellOp: 0.004, shellEdge: 0.01, eastOp: 0.0 },
-  { t: 182.5, pos: [-4.7, LEVEL_Y["13"] + 7.6, -8.8], target: [3.3, LEVEL_Y["13"] + 7.5, -10.0], fov: 38, shellOp: 0.004, shellEdge: 0.01, eastOp: 0.0 },
-  { t: 187.4, pos: [-4.2, LEVEL_Y["13"] + 7.5, -9.2], target: [3.3, LEVEL_Y["13"] + 7.4, -10.5], fov: 37, shellOp: 0.004, shellEdge: 0.01, eastOp: 0.0 },
+  { t: 148.8, pos: [-1.85, LEVEL_Y["13"] + 7.75, -8.8], target: [3.35, LEVEL_Y["13"] + 7.65, -9.6], fov: 44, shellOp: 0.004, shellEdge: 0.01, eastOp: 0.0 },
+  { t: 154.5, pos: [-1.70, LEVEL_Y["13"] + 7.75, -8.6], target: [3.35, LEVEL_Y["13"] + 7.68, -9.4], fov: 43, shellOp: 0.004, shellEdge: 0.01, eastOp: 0.0 },
+  // Tilt cleanly down to Bottom Brass Door Gibs & Steel Fire Tabs gliding inside Twin-Groove Satin-Aluminum Sill (158.0s)!
+  { t: 158.0, pos: [1.45, LEVEL_Y["13"] + 2.05, -8.55], target: [3.42, LEVEL_Y["13"] + 0.06, -9.05], fov: 36, shellOp: 0.004, shellEdge: 0.01, eastOp: 0.0 },
+  { t: 161.2, pos: [-1.95, LEVEL_Y["13"] + 7.95, -8.3], target: [3.35, LEVEL_Y["13"] + 7.90, -9.1], fov: 44, shellOp: 0.004, shellEdge: 0.01, eastOp: 0.0 },
+  { t: 166.5, pos: [-1.85, LEVEL_Y["13"] + 8.05, -8.5], target: [3.35, LEVEL_Y["13"] + 7.95, -9.2], fov: 43, shellOp: 0.004, shellEdge: 0.01, eastOp: 0.0 },
+  // Tighter on Windowed Spirator Clock-Spring Reel (stationary arbor + ratchet pawl), 2:1 Turnbuckle & AT400 Helical Belt Tensioner above (168.5s–172.5s)
+  { t: 169.2, pos: [-1.25, LEVEL_Y["13"] + 8.45, -9.2], target: [3.35, LEVEL_Y["13"] + 8.30, -10.2], fov: 38, shellOp: 0.004, shellEdge: 0.01, eastOp: 0.0 },
+  // Full 5-Phase Stop Sequence (173.4s–187.8s): Scissor Clutch Vanes -> Pickup Rollers -> Bellcrank & Vertical Tie-Rod -> Interlock L-Hook/Keeper/DS Contact -> 2:1 Open & Close!
+  { t: 174.0, pos: [-1.85, LEVEL_Y["13"] + 7.55, -8.8], target: [3.35, LEVEL_Y["13"] + 7.45, -9.6], fov: 44, shellOp: 0.004, shellEdge: 0.01, eastOp: 0.0 },
+  { t: 182.5, pos: [-2.00, LEVEL_Y["13"] + 7.65, -8.4], target: [3.35, LEVEL_Y["13"] + 7.55, -9.2], fov: 45, shellOp: 0.004, shellEdge: 0.01, eastOp: 0.0 },
+  { t: 187.4, pos: [-1.85, LEVEL_Y["13"] + 7.55, -8.8], target: [3.35, LEVEL_Y["13"] + 7.45, -9.6], fov: 44, shellOp: 0.004, shellEdge: 0.01, eastOp: 0.0 },
   // 188.6s–196.4s: Pull back cleanly for glowing 110 VAC MVS Safety Chain & brake clamp!
   { t: 190.2, pos: [28.0, LEVEL_Y["13"] + 8.5, c3.zc + 20.0], target: [c3.xc - 2.0, LEVEL_Y["13"] + 3.5, c3.zc + 6.0], fov: 37, shellOp: 0.02, shellEdge: 0.04, eastOp: 0.0 },
   { t: 196.2, pos: [34.0, LEVEL_Y["8"], 26.0], target: [-4, LEVEL_Y["4"], 4], fov: 37, shellOp: 0.02, shellEdge: 0.04, eastOp: 0.0 },

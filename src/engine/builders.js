@@ -111,6 +111,54 @@ function makeBeltRun(w, h, len, mat, x, y, z) {
   return m;
 }
 
+// Solid 3D 180° Curved Toothed Timing Belt Wrap hugging drive or tensioner pulley with seamless scrolling UVs!
+// Direction u=0->1 always follows the +(stackDir * beltTravel) direction:
+//   isDrive=true:  bottom (-pi/2) -> outer (+stackDir) nose -> top (+pi/2)
+//   isDrive=false: top (+pi/2) -> outer (-stackDir) nose -> bottom (-pi/2)
+function makeBeltWrap(rInner, beltW, beltThick, stackDir, isDrive, mat) {
+  const rOuter = rInner + beltThick;
+  const segs = 20;
+  const hx = beltW / 2;
+  const positions = [];
+  const uvs = [];
+  const indices = [];
+
+  function pushQuad(p0, p1, p2, p3, u0, u1, v0, v1) {
+    const base = positions.length / 3;
+    positions.push(...p0, ...p1, ...p2, ...p3);
+    uvs.push(u0, v0, u1, v0, u1, v1, u0, v1);
+    indices.push(base, base + 1, base + 2, base, base + 2, base + 3);
+  }
+
+  for (let i = 0; i < segs; i++) {
+    const u0 = i / segs;
+    const u1 = (i + 1) / segs;
+    const phi0 = isDrive ? -Math.PI / 2 + u0 * Math.PI : Math.PI / 2 - u0 * Math.PI;
+    const phi1 = isDrive ? -Math.PI / 2 + u1 * Math.PI : Math.PI / 2 - u1 * Math.PI;
+    const zSign = isDrive ? stackDir : -stackDir;
+
+    const yo0 = rOuter * Math.sin(phi0), zo0 = zSign * rOuter * Math.cos(phi0);
+    const yo1 = rOuter * Math.sin(phi1), zo1 = zSign * rOuter * Math.cos(phi1);
+    const yi0 = rInner * Math.sin(phi0), zi0 = zSign * rInner * Math.cos(phi0);
+    const yi1 = rInner * Math.sin(phi1), zi1 = zSign * rInner * Math.cos(phi1);
+
+    // Outer back face of curved belt
+    pushQuad([-hx, yo0, zo0], [-hx, yo1, zo1], [hx, yo1, zo1], [hx, yo0, zo0], u0, u1, 0, 1);
+    // Inner toothed face of curved belt
+    pushQuad([hx, yi0, zi0], [hx, yi1, zi1], [-hx, yi1, zi1], [-hx, yi0, zi0], u0, u1, 0, 1);
+    // +X & -X visible belt edges (carrying molded cog profile + Kevlar brass stripe!)
+    pushQuad([hx, yi0, zi0], [hx, yi1, zi1], [hx, yo1, zo1], [hx, yo0, zo0], u0, u1, 0, 1);
+    pushQuad([-hx, yo0, zo0], [-hx, yo1, zo1], [-hx, yi1, zi1], [-hx, yi0, zi0], u0, u1, 0, 1);
+  }
+
+  const geo = new THREE.BufferGeometry();
+  geo.setAttribute("position", new THREE.Float32BufferAttribute(positions, 3));
+  geo.setAttribute("uv", new THREE.Float32BufferAttribute(uvs, 2));
+  geo.setIndex(indices);
+  geo.computeVertexNormals();
+  return new THREE.Mesh(geo, mat);
+}
+
 // Articulated 2D Linkage Tie-Bar positioned live between exact (y0, z0) and (y1, z1) clevis pins in an X plane
 function makeLinkBar(thickX, thickY, mat, x = 0) {
   const geo = new THREE.BoxGeometry(thickX, thickY, 1.0);
@@ -667,11 +715,19 @@ export function buildCarAssembly(C, M) {
   carGroup.position.set(C.xc, C.parkY, C.zc);
   root.add(carGroup);
 
-  // Platform + toe-guard apron (always solid, even in backside cutaway mode!)
+  // Platform + front (and Car 3 rear) extruded car sills & toe-guard aprons (always solid!)
   const carSillGroup = new THREE.Group();
   carSillGroup.add(makeBox(carW, 0.45, carD, M.gunmetal, 0, -0.22, 0));
-  carSillGroup.add(makeBox(0.28, 0.1, C.front.z1 - C.front.z0 + 0.4, M.stainless, carW / 2 - 0.08, 0.04, (C.front.z0 + C.front.z1) / 2 - C.zc));
-  carSillGroup.add(makeBox(0.06, 2.35, C.front.z1 - C.front.z0, M.stainlessDark, carW / 2 - 0.04, -1.4, (C.front.z0 + C.front.z1) / 2 - C.zc));
+  const fSillLen = C.front.z1 - C.front.z0 + 0.4;
+  const fSillZc = (C.front.z0 + C.front.z1) / 2 - C.zc;
+  carSillGroup.add(makeBox(0.28, 0.1, fSillLen, M.sillAlum, carW / 2 - 0.08, 0.04, fSillZc));
+  carSillGroup.add(makeBox(0.06, 2.35, C.front.z1 - C.front.z0, M.stainlessDark, carW / 2 - 0.04, -1.4, fSillZc));
+  if (C.rear) {
+    const rSillLen = C.rear.z1 - C.rear.z0 + 0.4;
+    const rSillZc = (C.rear.z0 + C.rear.z1) / 2 - C.zc;
+    carSillGroup.add(makeBox(0.28, 0.1, rSillLen, M.sillAlum, -carW / 2 + 0.08, 0.04, rSillZc));
+    carSillGroup.add(makeBox(0.06, 2.35, C.rear.z1 - C.rear.z0, M.stainlessDark, -carW / 2 + 0.04, -1.4, rSillZc));
+  }
   carGroup.add(carSillGroup);
 
   // Warm Architectural Cab Enclosure + Glowing Interior Ceiling Cove (grouped so backside macro shots can cleanly cutaway!)
@@ -682,13 +738,35 @@ export function buildCarAssembly(C, M) {
   cabShellGroup.add(makeBox(carW, cabH, 0.05, M.stainlessDark, 0, cabH / 2, -carD / 2 - 0.02));
   cabShellGroup.add(makeBox(carW, cabH, 0.05, M.stainlessDark, 0, cabH / 2, carD / 2 + 0.02));
 
+  // Front cab return walls & upper car-door transom backing plate positioned strictly BEHIND car tracks (x = carW/2 - 0.24)
+  // so both 2-speed car doors (-0.16 inner slow & -0.06 outer fast) slide 100% clear with ZERO overlap!
+  const fZ0Rel = C.front.z0 - C.zc;
+  const fZ1Rel = C.front.z1 - C.zc;
+  const fNorthRet = Math.max(0.05, fZ0Rel - (-carD / 2));
+  const fSouthRet = Math.max(0.05, carD / 2 - fZ1Rel);
+  if (fNorthRet > 0.08) {
+    cabShellGroup.add(makeBox(0.07, cabH, fNorthRet, M.stainlessDark, carW / 2 - 0.24, cabH / 2, -carD / 2 + fNorthRet / 2));
+  }
+  if (fSouthRet > 0.08) {
+    cabShellGroup.add(makeBox(0.07, cabH, fSouthRet, M.stainlessDark, carW / 2 - 0.24, cabH / 2, carD / 2 - fSouthRet / 2));
+  }
+  cabShellGroup.add(makeBox(0.07, cabH - 7.12, carD - 0.08, M.gunmetal, carW / 2 - 0.24, 7.12 + (cabH - 7.12) / 2, 0));
+
   if (!C.rear) {
     cabShellGroup.add(makeBox(wallT, cabH, carD, M.cabWallWarm, -carW / 2 + wallT / 2, cabH / 2, 0));
     cabShellGroup.add(makeBox(0.05, cabH, carD, M.stainlessDark, -carW / 2 - 0.02, cabH / 2, 0));
   } else {
-    cabShellGroup.add(makeBox(0.18, cabH, 1.15, M.stainlessDark, -carW / 2 + 0.09, cabH / 2, -carD / 2 + 0.58));
-    cabShellGroup.add(makeBox(0.18, cabH, 1.15, M.stainlessDark, -carW / 2 + 0.09, cabH / 2, carD / 2 - 0.58));
-    cabShellGroup.add(makeBox(0.18, 1.35, carD, M.stainlessDark, -carW / 2 + 0.09, cabH - 0.68, 0));
+    const rZ0Rel = C.rear.z0 - C.zc;
+    const rZ1Rel = C.rear.z1 - C.zc;
+    const rNorthRet = Math.max(0.05, rZ0Rel - (-carD / 2));
+    const rSouthRet = Math.max(0.05, carD / 2 - rZ1Rel);
+    if (rNorthRet > 0.08) {
+      cabShellGroup.add(makeBox(0.07, cabH, rNorthRet, M.stainlessDark, -carW / 2 + 0.24, cabH / 2, -carD / 2 + rNorthRet / 2));
+    }
+    if (rSouthRet > 0.08) {
+      cabShellGroup.add(makeBox(0.07, cabH, rSouthRet, M.stainlessDark, -carW / 2 + 0.24, cabH / 2, carD / 2 - rSouthRet / 2));
+    }
+    cabShellGroup.add(makeBox(0.07, cabH - 7.12, carD - 0.08, M.gunmetal, -carW / 2 + 0.24, 7.12 + (cabH - 7.12) / 2, 0));
   }
   cabShellGroup.add(makeBox(carW, 0.24, carD, M.gunmetal, 0, cabH + 0.12, 0));
   cabShellGroup.add(makeBox(carW * 0.72, 0.08, carD * 0.72, M.cabCeilingGlow, 0, cabH - 0.04, 0));
@@ -740,32 +818,34 @@ export function buildCarAssembly(C, M) {
 
   function buildAT400Rig(sideSign, doorW, doorZc, stackDir, pw, fastClosedZ, slowClosedZ) {
     const rig = new THREE.Group();
+    const isRear = sideSign < 0;
     const opX = sideSign * (carW / 2 - 0.28);
     const beamLen = doorW + pw + 0.56;
     const beamZc = doorZc + stackDir * (pw * 0.45);
-    const headerY = cabH + 0.34; // 8.74 ft (cleanly above hall header top 8.68!)
-    const pulleyY = headerY + 0.34; // 9.08 ft
+    const headerY = cabH + 0.30; // 8.70 ft (cleanly above hall header top 8.68!)
+    const pulleyY = headerY + 0.44; // 9.14 ft (gives 0.071 ft crisp daylight beneath lower belt run!)
     const pulleyR = 0.165;
+    const tensPulleyR = pulleyR; // Matched pitch radius -> 100% tangent upper & lower belt runs!
     const beltX = opX + sideSign * 0.12;
-    const motorZ = beamZc + stackDir * (beamLen * 0.36);
+    const motorZ = beamZc + stackDir * (beamLen * 0.37);
     const tensZ = beamZc - stackDir * (beamLen * 0.41);
 
     // 1. Extruded Steel AT400 Structural Header C-Channel + 3 Bolted Canopy Stanchion Gussets
     const chassisGrp = new THREE.Group();
-    chassisGrp.add(makeBox(0.26, 0.20, beamLen, M.stainlessDark, opX, headerY, beamZc));
-    chassisGrp.add(makeBox(0.30, 0.045, beamLen + 0.04, M.gunmetal, opX, headerY + 0.11, beamZc));
-    chassisGrp.add(makeBox(0.30, 0.045, beamLen + 0.04, M.gunmetal, opX, headerY - 0.11, beamZc));
-    // Linear guide rail rib along header for belt drive carriage
-    chassisGrp.add(makeBox(0.06, 0.06, beamLen * 0.92, M.railSteel, beltX, headerY + 0.14, beamZc));
+    chassisGrp.add(makeBox(0.26, 0.18, beamLen, M.stainlessDark, opX, headerY, beamZc));
+    chassisGrp.add(makeBox(0.30, 0.04, beamLen + 0.04, M.gunmetal, opX, headerY + 0.10, beamZc));
+    chassisGrp.add(makeBox(0.30, 0.04, beamLen + 0.04, M.gunmetal, opX, headerY - 0.10, beamZc));
+    // Linear guide rail rib along header for belt drive carriage (top at headerY + 0.17 = 8.87, clear of beltBot at 8.94!)
+    chassisGrp.add(makeBox(0.06, 0.055, beamLen * 0.92, M.railSteel, beltX, headerY + 0.142, beamZc));
     for (const u of [-0.40, 0.0, 0.40]) {
       const sz = beamZc + u * beamLen;
-      chassisGrp.add(makeBox(0.24, 0.24, 0.14, M.gunmetal, opX - sideSign * 0.06, cabH + 0.22, sz));
+      chassisGrp.add(makeBox(0.24, 0.20, 0.14, M.gunmetal, opX - sideSign * 0.06, cabH + 0.20, sz));
       chassisGrp.add(makeBox(0.36, 0.04, 0.22, M.columnSteel, opX - sideSign * 0.08, cabH + 0.11, sz));
       chassisGrp.add(makeCyl(0.022, 0.022, 0.07, M.stainless, 6, "y", opX - sideSign * 0.16, cabH + 0.14, sz));
     }
     rig.add(chassisGrp);
 
-    // 2. Otis AT400 Electronic Controller / Inverter Box (DOCB / RDOCB — Terms 80-81, 50-51, 82-83)
+    // 2. Otis AT400 Electronic Controller / Inverter Box (DOCB front / RDOCB rear)
     const docbGrp = new THREE.Group();
     const docbX = opX - sideSign * 0.68;
     const docbZ = beamZc - stackDir * 0.42;
@@ -777,8 +857,8 @@ export function buildCarAssembly(C, M) {
     for (let f = -4; f <= 4; f++) {
       docbGrp.add(makeBox(0.06, 0.56, 0.035, M.stainlessDark, -sideSign * 0.19, 0, f * 0.095));
     }
-    // Crisp Otis AT400 DOCB procedural faceplate facing outward (+sideSign)
-    const facePlane = new THREE.Mesh(new THREE.PlaneGeometry(0.90, 0.56), M.docbFace);
+    // Crisp Otis AT400 DOCB / RDOCB procedural faceplate facing outward (+sideSign)
+    const facePlane = new THREE.Mesh(new THREE.PlaneGeometry(0.90, 0.56), isRear ? M.rdocbFace : M.docbFace);
     facePlane.position.set(sideSign * 0.175, 0, 0);
     facePlane.rotation.y = sideSign > 0 ? Math.PI / 2 : -Math.PI / 2;
     docbGrp.add(facePlane);
@@ -791,38 +871,39 @@ export function buildCarAssembly(C, M) {
     dolLedMat.emissiveIntensity = 0.2;
     const dolLed = makeBox(0.03, 0.045, 0.045, dolLedMat, sideSign * 0.18, -0.18, 0);
     docbGrp.add(pwrLed, runLed, dolLed);
-    // Multi-pin terminal plug block on bottom edge (docbGrp & conduit added to carDoorHardware below so Stage 07 cutaway has 100% unobstructed belt!)
+    // Multi-pin terminal plug block on bottom edge
     docbGrp.add(makeBox(0.14, 0.09, 0.42, M.phenolic, sideSign * 0.12, -0.31, stackDir * 0.18));
 
     // 3. Otis AT400 110 VDC Drive Motor + Cast-Iron Right-Angle Gearbox + Rear Optical Encoder Cap
     const motorGrp = new THREE.Group();
-    const motX = opX - sideSign * 0.28;
+    const motX = opX - sideSign * 0.30;
     motorGrp.position.set(motX, pulleyY, motorZ);
-    // Bolted steel mounting plate & gusset bracket
-    motorGrp.add(makeBox(0.46, 0.06, 0.72, M.columnSteel, 0, -0.30, 0));
+    // Bolted steel mounting pedestal & gusset bracket seated solidly on AT400 header
+    motorGrp.add(makeBox(0.46, 0.12, 0.72, M.columnSteel, 0, -0.38, 0));
+    motorGrp.add(makeBox(0.44, 0.12, 0.58, M.gunmetal, 0, -0.26, 0));
     // Cast-iron right-angle worm/planetary reduction gearbox housing + flange bolts
-    motorGrp.add(makeBox(0.44, 0.48, 0.56, M.otisBlueDark, 0, 0.02, 0));
-    motorGrp.add(makeCyl(0.19, 0.19, 0.48, M.gunmetal, 18, "x", sideSign * 0.06, 0, 0));
-    motorGrp.add(makeCyl(0.08, 0.08, 0.42, M.stainless, 14, "x", sideSign * 0.22, 0, 0)); // Drive shaft collar
-    motorGrp.add(makeCyl(0.04, 0.04, 0.05, M.brassMachined, 6, "z", 0, -0.10, stackDir * 0.29)); // Gearbox oil plug
-    // Ribbed Otis Blue 110 VDC Drive Motor Barrel + 8 radial cooling ribs + Rear Optical Encoder Cap
-    const barrelZ = -stackDir * 0.54;
-    motorGrp.add(makeCyl(0.225, 0.225, 0.72, M.otisBlue, 22, "z", -sideSign * 0.04, 0.03, barrelZ));
+    motorGrp.add(makeBox(0.44, 0.46, 0.54, M.otisBlueDark, 0, 0.02, 0));
+    motorGrp.add(makeCyl(0.18, 0.18, 0.48, M.gunmetal, 18, "x", sideSign * 0.08, 0, 0));
+    motorGrp.add(makeCyl(0.075, 0.075, 0.48, M.stainless, 14, "x", sideSign * 0.24, 0, 0)); // Drive shaft collar out to pulley
+    motorGrp.add(makeCyl(0.04, 0.04, 0.05, M.brassMachined, 6, "z", 0, -0.10, stackDir * 0.28)); // Gearbox oil plug
+    // Ribbed Otis Blue 110 VDC Drive Motor Barrel + 7 radial cooling ribs + Rear Optical Encoder Cap
+    const barrelZ = -stackDir * 0.52;
+    motorGrp.add(makeCyl(0.22, 0.22, 0.68, M.otisBlue, 22, "z", -sideSign * 0.06, 0.02, barrelZ));
     for (let f = -3; f <= 3; f++) {
-      motorGrp.add(makeCyl(0.248, 0.248, 0.026, M.otisBlueDark, 20, "z", -sideSign * 0.04, 0.03, barrelZ + f * 0.09));
+      motorGrp.add(makeCyl(0.242, 0.242, 0.025, M.otisBlueDark, 20, "z", -sideSign * 0.06, 0.02, barrelZ + f * 0.086));
     }
-    // Rear brushed-aluminum closed-loop optical shaft encoder housing + cable gland
-    motorGrp.add(makeCyl(0.155, 0.175, 0.16, M.stainless, 18, "z", -sideSign * 0.04, 0.03, barrelZ - stackDir * 0.42));
-    motorGrp.add(makeCyl(0.045, 0.045, 0.09, M.brassMachined, 10, "z", -sideSign * 0.04, 0.03, barrelZ - stackDir * 0.52));
+    // Rear brushed-aluminum closed-loop optical shaft encoder housing + brass cable gland
+    motorGrp.add(makeCyl(0.15, 0.17, 0.15, M.stainless, 18, "z", -sideSign * 0.06, 0.02, barrelZ - stackDir * 0.40));
+    motorGrp.add(makeCyl(0.042, 0.042, 0.085, M.brassMachined, 10, "z", -sideSign * 0.06, 0.02, barrelZ - stackDir * 0.50));
     // Cast motor junction box atop barrel
-    motorGrp.add(makeBox(0.22, 0.18, 0.28, M.gunmetal, -sideSign * 0.04, 0.30, barrelZ + stackDir * 0.08));
+    motorGrp.add(makeBox(0.22, 0.16, 0.26, M.gunmetal, -sideSign * 0.06, 0.28, barrelZ + stackDir * 0.08));
     rig.add(motorGrp);
 
     // Curved Flexible Armored Conduit linking DOCB Controller Box -> AT400 Motor Junction Box!
     const condCurve = new THREE.CatmullRomCurve3([
       new THREE.Vector3(docbX, docbY + 0.30, docbZ + stackDir * 0.35),
-      new THREE.Vector3((docbX + motX) / 2 - sideSign * 0.15, docbY + 0.48, (docbZ + motorZ) / 2),
-      new THREE.Vector3(motX - sideSign * 0.04, pulleyY + 0.34, motorZ + barrelZ + stackDir * 0.08),
+      new THREE.Vector3((docbX + motX) / 2 - sideSign * 0.15, docbY + 0.50, (docbZ + motorZ) / 2),
+      new THREE.Vector3(motX - sideSign * 0.06, pulleyY + 0.32, motorZ + barrelZ + stackDir * 0.08),
     ]);
     const conduit = new THREE.Mesh(new THREE.TubeGeometry(condCurve, 22, 0.026, 8, false), M.stainlessDark);
 
@@ -831,33 +912,36 @@ export function buildCarAssembly(C, M) {
     drivePulley.position.set(beltX, pulleyY, motorZ);
     rig.add(drivePulley);
 
-    // 5. Precision Spring-Loaded Belt Tensioner Assembly (U-channel housing + slide carriage +
-    //    security lock bolt + threaded leadscrew + 3D HELICAL COIL SPRING + Flanged Idler Pulley!)
+    // 5. Precision Spring-Loaded Belt Tensioner Assembly (inboard U-channel housing + slide carriage +
+    //    security lock bolt + threaded leadscrew + 3D HELICAL COIL SPRING + Matched Flanged Idler Pulley!)
     const tensGrp = new THREE.Group();
     tensGrp.position.set(beltX, pulleyY, tensZ);
-    // Fixed U-channel mounting bracket bolted to strike end of header
-    tensGrp.add(makeBox(0.20, 0.28, 0.10, M.columnSteel, -sideSign * 0.05, 0, -stackDir * 0.44));
-    tensGrp.add(makeBox(0.18, 0.05, 0.48, M.gunmetal, -sideSign * 0.05, 0.13, -stackDir * 0.22));
-    tensGrp.add(makeBox(0.18, 0.05, 0.48, M.gunmetal, -sideSign * 0.05, -0.13, -stackDir * 0.22));
-    // Sliding machined tensioner carriage block + hex security clamp bolt
-    tensGrp.add(makeBox(0.15, 0.18, 0.20, M.stainlessDark, -sideSign * 0.04, 0, -stackDir * 0.06));
-    tensGrp.add(makeCyl(0.032, 0.032, 0.07, M.stainless, 6, "x", -sideSign * 0.12, 0.07, -stackDir * 0.08));
-    // Threaded stainless tension adjusting leadscrew + hex adjusting nut + jam locknut
-    tensGrp.add(makeCyl(0.022, 0.022, 0.62, M.stainless, 10, "z", -sideSign * 0.04, 0, -stackDir * 0.36));
-    tensGrp.add(makeCyl(0.046, 0.046, 0.05, M.brassMachined, 6, "z", -sideSign * 0.04, 0, -stackDir * 0.52));
-    tensGrp.add(makeCyl(0.042, 0.042, 0.04, M.stainless, 6, "z", -sideSign * 0.04, 0, -stackDir * 0.60));
+    // Vertical support riser tying tensioner U-channel solidly down to AT400 header beam
+    tensGrp.add(makeBox(0.18, 0.24, 0.44, M.columnSteel, -sideSign * 0.07, -0.26, -stackDir * 0.28));
+    // Fixed U-channel mounting bracket bolted to strike end of header (offset cleanly behind pulley face)
+    tensGrp.add(makeBox(0.18, 0.30, 0.09, M.columnSteel, -sideSign * 0.08, 0, -stackDir * 0.48));
+    tensGrp.add(makeBox(0.16, 0.045, 0.48, M.gunmetal, -sideSign * 0.08, 0.135, -stackDir * 0.25));
+    tensGrp.add(makeBox(0.16, 0.045, 0.48, M.gunmetal, -sideSign * 0.08, -0.135, -stackDir * 0.25));
+    // Sliding machined tensioner carriage block + hex security lock bolt (sits behind pulley so pulley face is 100% open!)
+    tensGrp.add(makeBox(0.13, 0.18, 0.16, M.stainlessDark, -sideSign * 0.08, 0, -stackDir * 0.06));
+    tensGrp.add(makeCyl(0.032, 0.032, 0.07, M.stainless, 6, "x", -sideSign * 0.15, 0.06, -stackDir * 0.07));
+    // Threaded stainless tension adjusting leadscrew + brass adjusting nut + stainless jam locknut
+    tensGrp.add(makeCyl(0.022, 0.022, 0.64, M.stainless, 10, "z", -sideSign * 0.08, 0, -stackDir * 0.38));
+    tensGrp.add(makeCyl(0.046, 0.046, 0.05, M.brassMachined, 6, "z", -sideSign * 0.08, 0, -stackDir * 0.56));
+    tensGrp.add(makeCyl(0.042, 0.042, 0.04, M.stainless, 6, "z", -sideSign * 0.08, 0, -stackDir * 0.64));
     // TRUE 3D Helical Compression Spring seated around leadscrew between endplate and sliding carriage!
-    tensGrp.add(makeHelicalSpring(0.058, 0.28, 6.5, 0.013, M.brassGlow, "z", -sideSign * 0.04, 0, -stackDir * 0.28));
-    // Flanged grooved idler pulley on sealed bearing axle
-    const tensPulleyR = pulleyR * 0.90;
-    const tensPulley = buildFlangedPulley(tensPulleyR, 0.12, 10, M.sheaveIron, M.stainless, M.brassGlow, M.gunmetal);
+    tensGrp.add(makeHelicalSpring(0.058, 0.29, 6.5, 0.013, M.brassGlow, "z", -sideSign * 0.08, 0, -stackDir * 0.30));
+    // Matched-radius Flanged Grooved Idler Pulley on sealed bearing axle
+    const tensPulley = buildFlangedPulley(tensPulleyR, 0.12, 12, M.sheaveIron, M.stainless, M.brassGlow, M.gunmetal);
     tensGrp.add(tensPulley);
     rig.add(tensGrp);
 
-    // 6. Seamless Continuous Closed-Loop Toothed Timing Belt (Opposite-scrolling unified-UV runs + 180° curved wraps!)
+    // 6. Seamless Continuous Closed-Loop Toothed Timing Belt (Opposite-scrolling unified-UV runs +
+    //    TRUE 3D Solid Textured 180° Curved Toothed Belt Wraps around BOTH matched pulleys!)
     const beltSpan = Math.abs(motorZ - tensZ);
     const beltMidZ = (motorZ + tensZ) / 2;
-    const beltRepeat = Math.max(4, Math.round(beltSpan * 2.4));
+    const beltPitchDensity = 2.4;
+    const beltRepeat = Math.max(4, Math.round(beltSpan * beltPitchDensity));
     const beltMatTop = M.toothedBelt.clone();
     beltMatTop.map = M.toothedBelt.map.clone();
     beltMatTop.map.repeat.set(beltRepeat, 1);
@@ -868,62 +952,51 @@ export function buildCarAssembly(C, M) {
     beltMatBot.map.repeat.set(beltRepeat, 1);
     beltMatBot.map.needsUpdate = true;
 
-    const beltThick = 0.036;
+    const beltThick = 0.034;
     const beltW = 0.095;
-    const beltTopY = pulleyY + pulleyR + beltThick * 0.3;
-    const beltBotY = pulleyY - pulleyR - beltThick * 0.3;
+    const beltTopY = pulleyY + pulleyR + beltThick * 0.5;
+    const beltBotY = pulleyY - pulleyR - beltThick * 0.5;
     const beltTop = makeBeltRun(beltW, beltThick, beltSpan, beltMatTop, beltX, beltTopY, beltMidZ);
     const beltBot = makeBeltRun(beltW, beltThick, beltSpan, beltMatBot, beltX, beltBotY, beltMidZ);
-    // Twin 180° curved belt wraps seamlessly hugging the outer halves of the drive & tensioner pulleys!
-    const wrapMat = M.rubberTire.clone();
-    wrapMat.side = THREE.DoubleSide;
-    const wrapGeoDrive = new THREE.CylinderGeometry(
-      pulleyR + beltThick * 0.55,
-      pulleyR + beltThick * 0.55,
-      beltW,
-      20,
-      1,
-      true,
-      stackDir > 0 ? -Math.PI / 2 : Math.PI / 2,
-      Math.PI,
-    );
-    wrapGeoDrive.rotateZ(Math.PI / 2);
-    const wrapDrive = new THREE.Mesh(wrapGeoDrive, wrapMat);
+
+    const wrapArcLen = Math.PI * (pulleyR + beltThick * 0.5);
+    const wrapRepeat = Math.max(1.2, wrapArcLen * beltPitchDensity);
+    const wrapMatDrive = M.toothedBelt.clone();
+    wrapMatDrive.map = M.toothedBelt.map.clone();
+    wrapMatDrive.map.repeat.set(wrapRepeat, 1);
+    wrapMatDrive.map.needsUpdate = true;
+    const wrapDrive = makeBeltWrap(pulleyR, beltW, beltThick, stackDir, true, wrapMatDrive);
     wrapDrive.position.set(beltX, pulleyY, motorZ);
 
-    const wrapGeoTens = new THREE.CylinderGeometry(
-      tensPulleyR + beltThick * 0.55,
-      tensPulleyR + beltThick * 0.55,
-      beltW,
-      20,
-      1,
-      true,
-      stackDir > 0 ? Math.PI / 2 : -Math.PI / 2,
-      Math.PI,
-    );
-    wrapGeoTens.rotateZ(Math.PI / 2);
-    const wrapTens = new THREE.Mesh(wrapGeoTens, wrapMat);
+    const wrapMatTens = M.toothedBelt.clone();
+    wrapMatTens.map = M.toothedBelt.map.clone();
+    wrapMatTens.map.repeat.set(wrapRepeat, 1);
+    wrapMatTens.map.needsUpdate = true;
+    const wrapTens = makeBeltWrap(tensPulleyR, beltW, beltThick, stackDir, false, wrapMatTens);
     wrapTens.position.set(beltX, pulleyY, tensZ);
+
     rig.add(beltTop, beltBot, wrapDrive, wrapTens);
 
     // 7. Door Open Limit (DOL, Terms 50-51 / 52) & Door Close Limit (DCL) Roller-Arm Microswitches
+    //    Mounted inboard beside the linear guide carriage track (strictly BELOW lower belt run — ZERO belt collision!)
     const limitGrp = new THREE.Group();
     const fastStrokeMax = (pw - 0.14) * 0.92 * 2.0;
     const clampClosedZ = fastClosedZ + stackDir * 0.15;
-    const dclZ = clampClosedZ - stackDir * 0.18;
-    const dolZ = clampClosedZ + stackDir * (fastStrokeMax + 0.18);
+    const dclZ = clampClosedZ - stackDir * 0.22;
+    const dolZ = clampClosedZ + stackDir * (fastStrokeMax + 0.22);
 
     function makeLimitSwitch(zPos, isOpenEnd) {
       const sw = new THREE.Group();
-      sw.position.set(beltX - sideSign * 0.04, headerY + 0.16, zPos);
-      sw.add(makeBox(0.10, 0.12, 0.15, M.gunmetal, 0, 0, 0));
+      sw.position.set(beltX - sideSign * 0.12, headerY + 0.14, zPos);
+      sw.add(makeBox(0.09, 0.10, 0.14, M.gunmetal, 0, 0, 0));
       const armPivot = new THREE.Group();
-      armPivot.position.set(sideSign * 0.04, 0.05, isOpenEnd ? -stackDir * 0.05 : stackDir * 0.05);
-      armPivot.add(makeBox(0.025, 0.12, 0.025, M.stainless, 0, 0.06, 0));
-      armPivot.add(makeCyl(0.028, 0.028, 0.035, M.brassMachined, 12, "x", 0, 0.12, 0));
+      armPivot.position.set(sideSign * 0.03, 0.02, isOpenEnd ? -stackDir * 0.05 : stackDir * 0.05);
+      // Horizontal roller arm reaching out toward carriage cam striker dog (stays at y = headerY + 0.16, clear of beltBot at +0.24!)
+      armPivot.add(makeBox(0.085, 0.022, 0.022, M.stainless, sideSign * 0.04, 0, 0));
+      armPivot.add(makeCyl(0.024, 0.024, 0.032, M.brassMachined, 12, "y", sideSign * 0.085, 0, 0));
       sw.add(armPivot);
       const ledMat = M.ledGreen.clone();
-      sw.add(makeBox(0.025, 0.035, 0.035, ledMat, -sideSign * 0.055, 0, 0));
+      sw.add(makeBox(0.022, 0.034, 0.034, ledMat, -sideSign * 0.05, 0, 0));
       limitGrp.add(sw);
       return { armPivot, ledMat };
     }
@@ -931,46 +1004,53 @@ export function buildCarAssembly(C, M) {
     const dolSw = makeLimitSwitch(dolZ, true);
     rig.add(limitGrp);
 
-    // 8. Toothed Belt Drive Clamp Carriage + Lost-Motion Coupler + Slim Clutch Actuator Pushrod!
+    // 8. Toothed Belt Drive Clamp Carriage + Linear Guide Shoe + Cam Striker + Stepped Coupler Drive Arm!
     //    Moves through a real ~1.2" lost-motion stroke to actuate the Scissor Clutch BEFORE dragging the door!
     const clampGrp = new THREE.Group();
     clampGrp.position.set(beltX, 0, clampClosedZ);
-    // Split bronze toothed belt clamp gripping lower belt run with 4 stainless hex clamping bolts
-    clampGrp.add(makeBox(0.15, 0.16, 0.30, M.brassMachined, 0, beltBotY, 0));
-    clampGrp.add(makeBox(0.17, 0.05, 0.28, M.gunmetal, 0, beltBotY - 0.09, 0));
+    // Split bronze toothed belt clamp gripping lower belt run cleanly in free air with 4 stainless hex bolts
+    clampGrp.add(makeBox(0.15, 0.14, 0.30, M.brassMachined, 0, beltBotY, 0));
+    clampGrp.add(makeBox(0.17, 0.045, 0.28, M.gunmetal, 0, beltBotY - 0.08, 0));
     for (const bz of [-0.09, 0.09]) {
-      clampGrp.add(makeCyl(0.018, 0.018, 0.20, M.stainless, 6, "x", 0, beltBotY + 0.03, bz));
-      clampGrp.add(makeCyl(0.018, 0.018, 0.20, M.stainless, 6, "x", 0, beltBotY - 0.03, bz));
+      clampGrp.add(makeCyl(0.017, 0.017, 0.19, M.stainless, 6, "x", 0, beltBotY + 0.028, bz));
+      clampGrp.add(makeCyl(0.017, 0.017, 0.19, M.stainless, 6, "x", 0, beltBotY - 0.028, bz));
     }
-    // Linear guide carriage shoe riding along AT400 header rail + angled drive yoke
-    clampGrp.add(makeBox(0.14, 0.11, 0.26, M.stainlessDark, 0, headerY + 0.14, 0));
-    clampGrp.add(makeBox(0.24, 0.07, 0.10, M.stainless, sideSign * 0.12, headerY - 0.02, 0));
+    // Vertical steel carriage web tying belt clamp down onto linear guide shoe (headerY + 0.142) + DCL/DOL cam striker
+    clampGrp.add(makeBox(0.11, beltBotY - (headerY + 0.142), 0.18, M.stainlessDark, 0, (beltBotY + headerY + 0.142) / 2, 0));
+    clampGrp.add(makeBox(0.14, 0.095, 0.28, M.gunmetal, 0, headerY + 0.142, 0));
+    clampGrp.add(makeBox(0.07, 0.045, 0.22, M.brassMachined, -sideSign * 0.07, headerY + 0.145, 0)); // DCL/DOL cam striker
+    // Machined drive yoke stepping cleanly to car-door coupler plane
+    clampGrp.add(makeBox(0.24, 0.07, 0.12, M.stainless, sideSign * 0.11, headerY - 0.02, 0));
     rig.add(clampGrp);
 
-    // Slim machined steel Clutch Actuator Pushrod connecting Belt Carriage Yoke down to Scissor Clutch Top Cam!
-    // (Slender 0.022 ft radius keeps the hoistway backside 100% unobstructed while showing true physical drive!)
-    const pushrodX = sideSign * (carW / 2 + 0.01);
-    const clutchPushrod = makeLinkBar(0.034, 0.034, M.springSteel, pushrodX);
-    const pushrodTopClevis = makeCyl(0.032, 0.032, 0.07, M.brassMachined, 12, "x", pushrodX, headerY - 0.02, clampClosedZ);
-    rig.add(clutchPushrod, pushrodTopClevis);
+    // Compact Stepped Gunmetal & Brass Lost-Motion Clutch Coupler Linkage (belt yoke -> turnbuckle -> clutch cam slider!)
+    const pushrodX = sideSign * (carW / 2 + 0.005);
+    const clutchPushrod = makeLinkBar(0.026, 0.026, M.gunmetal, pushrodX);
+    const pushrodTopClevis = makeCyl(0.030, 0.030, 0.072, M.brassMachined, 12, "x", pushrodX, headerY - 0.02, clampClosedZ);
+    const pushrodTurnbuckle = makeCyl(0.024, 0.024, 0.16, M.brassMachined, 6, "y", pushrodX, (headerY + 6.92) / 2, clampClosedZ);
+    rig.add(clutchPushrod, pushrodTopClevis, pushrodTurnbuckle);
 
     // 9. Complete 2-Speed Car-Door Tracks, Hangers, 4× Grooved Rollers, 4× Up-Thrusts,
-    //    Car-Door 2:1 Relating Cable & Sheave, Car Gate Switch (GS/RGS), and Roof DOCB Box!
-    //    Grouped in `carDoorHardware` so `setCabCutaway(true)` hides them cleanly for X-ray Hall Door Backside view!
+    //    Car-Door 2:1 V-Grooved Relating Cable & Sheave, Car Gate Switch (GS/RGS), Clutch Mount Plate & Roof DOCB!
+    //    AUTHENTIC 2-SPEED STACKING: Car FAST panel is OUTER (hoistway-side, carW/2 - 0.06) so the Clutch bolts
+    //    directly onto the Fast door leaf and NEVER passes through the Slow door leaf (inner cab-side, carW/2 - 0.16)!
     const carDoorHardware = new THREE.Group();
     carDoorHardware.add(docbGrp, conduit);
     const carTrackY = 7.56;
-    const carFastTrackX = sideSign * (carW / 2 - 0.16);
-    const carSlowTrackX = sideSign * (carW / 2 - 0.06);
+    const carFastTrackX = sideSign * (carW / 2 - 0.06); // OUTER (hoistway-side) — carries Clutch!
+    const carSlowTrackX = sideSign * (carW / 2 - 0.16); // INNER (cab-side) — telescopes cleanly behind Fast leaf!
     carDoorHardware.add(buildCrownedTrack(beamLen, M.railSteel, M.gunmetal, M.rubberTire, carFastTrackX, carTrackY, beamZc, -sideSign, 5));
     carDoorHardware.add(buildCrownedTrack(beamLen, M.railSteel, M.gunmetal, M.rubberTire, carSlowTrackX, carTrackY, beamZc, -sideSign, 5));
 
-    // Car Fast Hanger Plate + 2× Grooved Rollers + 2× Up-Thrusts + GS Striker Blade + Car 2:1 Lug
+    // Car Fast Hanger Plate (OUTER) + 2× Grooved Rollers + 2× Up-Thrusts + GS Striker Blade + Clutch Backing Mount + Car 2:1 Lug
     const carRollR = 0.115;
     const carUpR = 0.055;
     const carFastHanger = new THREE.Group();
     carFastHanger.position.set(0, 0, fastClosedZ);
-    carFastHanger.add(makeBox(0.042, 0.72, pw - 0.12, M.stainlessDark, carFastTrackX - sideSign * 0.045, 7.36, 0));
+    carFastHanger.add(makeBox(0.042, 0.72, pw - 0.12, M.stainlessDark, carFastTrackX - sideSign * 0.042, 7.36, 0));
+    // Machined clutch mounting bracket & upper hanger coupler yoke bolted directly onto Fast car leaf (Stage 06 grounding!)
+    carFastHanger.add(makeBox(0.048, 1.32, 0.78, M.stainlessDark, sideSign * (carW / 2 - 0.015), 6.36, stackDir * 0.15));
+    carFastHanger.add(makeBox(0.085, 0.14, 0.24, M.gunmetal, sideSign * (carW / 2 - 0.025), 7.82, stackDir * 0.15));
     const carFastRollers = [];
     const carFastUps = [];
     for (const rz of [-pw * 0.32, pw * 0.32]) {
@@ -978,26 +1058,28 @@ export function buildCarAssembly(C, M) {
       r.position.set(carFastTrackX, carTrackY + 0.055 + carRollR, rz);
       carFastHanger.add(r);
       carFastRollers.push(r);
-      const u = makeCyl(carUpR, carUpR, 0.055, M.bronzeTrim, 12, "x", carFastTrackX, carTrackY - 0.055 - carUpR, rz);
+      const u = makeCyl(carUpR, carUpR, 0.055, M.rubberTire, 14, "x", carFastTrackX, carTrackY - 0.055 - carUpR, rz);
       carFastHanger.add(u);
+      carFastHanger.add(makeCyl(carUpR * 0.56, carUpR * 0.56, 0.072, M.brassMachined, 6, "x", carFastTrackX, carTrackY - 0.055 - carUpR, rz));
       carFastUps.push(u);
     }
-    // Car Gate Switch (GS) insulated contact blade bolted to strike end of Car Fast Hanger
+    // Car Gate Switch (GS / RGS) insulated contact blade bolted to strike end of Car Fast Hanger
     const gsBladeLocalZ = -stackDir * (pw * 0.42);
     carFastHanger.add(makeBox(0.06, 0.09, 0.14, M.phenolic, carFastTrackX - sideSign * 0.06, 8.02, gsBladeLocalZ));
     carFastHanger.add(makeBox(0.05, 0.04, 0.16, M.copperCoil, carFastTrackX - sideSign * 0.07, 8.06, gsBladeLocalZ - stackDir * 0.06));
-    // Car-Door 2:1 Relating Fast Drive Lug
+    // Car-Door 2:1 Relating Fast Drive Lug + solid vertical ear
     const cRelLugZ = -stackDir * (pw * 0.30);
     const cRelX = sideSign * (carW / 2 - 0.11);
     const cRelY = 8.06;
     const cRelR = 0.095;
+    carFastHanger.add(makeBox(0.042, 0.46, 0.20, M.stainlessDark, carFastTrackX - sideSign * 0.042, 7.82, cRelLugZ));
     carFastHanger.add(makeBox(0.11, 0.08, 0.11, M.brassMachined, cRelX, cRelY - cRelR, cRelLugZ));
     carDoorHardware.add(carFastHanger);
 
-    // Car Slow Hanger Plate (placed behind rollers so rollers pop from exterior Stage 06 view!) + 2× Rollers + 2× Up-Thrusts + Car 2:1 Sheave
+    // Car Slow Hanger Plate (INNER cab-side) + 2× Rollers + 2× Up-Thrusts + V-Grooved Car 2:1 Sheave w/ 180° Rope Wrap
     const carSlowHanger = new THREE.Group();
     carSlowHanger.position.set(0, 0, slowClosedZ);
-    carSlowHanger.add(makeBox(0.042, 0.72, pw - 0.12, M.stainlessDark, carSlowTrackX - sideSign * 0.045, 7.36, 0));
+    carSlowHanger.add(makeBox(0.042, 0.72, pw - 0.12, M.stainlessDark, carSlowTrackX - sideSign * 0.042, 7.36, 0));
     const carSlowRollers = [];
     const carSlowUps = [];
     for (const rz of [-pw * 0.32, pw * 0.32]) {
@@ -1005,17 +1087,29 @@ export function buildCarAssembly(C, M) {
       r.position.set(carSlowTrackX, carTrackY + 0.055 + carRollR, rz);
       carSlowHanger.add(r);
       carSlowRollers.push(r);
-      const u = makeCyl(carUpR, carUpR, 0.055, M.bronzeTrim, 12, "x", carSlowTrackX, carTrackY - 0.055 - carUpR, rz);
+      const u = makeCyl(carUpR, carUpR, 0.055, M.rubberTire, 14, "x", carSlowTrackX, carTrackY - 0.055 - carUpR, rz);
       carSlowHanger.add(u);
+      carSlowHanger.add(makeCyl(carUpR * 0.56, carUpR * 0.56, 0.072, M.bronzeTrim, 6, "x", carSlowTrackX, carTrackY - 0.055 - carUpR, rz));
       carSlowUps.push(u);
     }
     const cRsLocalZ = stackDir * (pw * 0.38);
-    carSlowHanger.add(makeBox(0.045, 0.44, 0.28, M.stainlessDark, carSlowTrackX + sideSign * 0.03, 7.96, cRsLocalZ));
+    carSlowHanger.add(makeBox(0.045, 0.48, 0.28, M.stainlessDark, carSlowTrackX + sideSign * 0.03, 7.94, cRsLocalZ));
+    const carRelSheaveGrp = new THREE.Group();
+    carRelSheaveGrp.position.set(cRelX, cRelY, cRsLocalZ);
     const carRelSheave = new THREE.Group();
-    carRelSheave.position.set(cRelX, cRelY, cRsLocalZ);
-    carRelSheave.add(makeCyl(cRelR, cRelR, 0.055, M.brassMachined, 18, "x"));
-    carRelSheave.add(makeBox(0.068, cRelR * 1.4, 0.025, M.gunmetal, 0, 0, 0));
-    carSlowHanger.add(carRelSheave);
+    carRelSheave.add(makeCyl(cRelR, cRelR, 0.02, M.brassMachined, 22, "x", -0.022, 0, 0));
+    carRelSheave.add(makeCyl(cRelR, cRelR, 0.02, M.brassMachined, 22, "x", 0.022, 0, 0));
+    carRelSheave.add(makeCyl(cRelR * 0.80, cRelR * 0.80, 0.03, M.bronzeTrim, 22, "x", 0, 0, 0));
+    carRelSheave.add(makeBox(0.075, cRelR * 1.45, 0.022, M.gunmetal, 0, 0, 0));
+    carRelSheave.add(makeBox(0.075, 0.022, cRelR * 1.45, M.gunmetal, 0, 0, 0));
+    carRelSheave.add(makeCyl(0.028, 0.028, 0.095, M.stainless, 6, "x"));
+    carRelSheaveGrp.add(carRelSheave);
+    const cRelWrapGeo = new THREE.TorusGeometry(cRelR * 0.94, 0.013, 8, 20, Math.PI);
+    cRelWrapGeo.rotateZ(-Math.PI / 2);
+    cRelWrapGeo.rotateY(stackDir > 0 ? -Math.PI / 2 : Math.PI / 2);
+    carRelSheaveGrp.add(new THREE.Mesh(cRelWrapGeo, M.steelRope));
+    carRelSheaveGrp.add(makeCyl(0.014, 0.014, 0.09, M.stainless, 8, "x", 0, 0, stackDir * (cRelR + 0.028)));
+    carSlowHanger.add(carRelSheaveGrp);
     carDoorHardware.add(carSlowHanger);
 
     // Car-Door 2:1 Relating Cable Strands + Strike Anchor
@@ -1100,6 +1194,8 @@ export function buildCarAssembly(C, M) {
     tagInspect(drivePulley, "at400Opener");
     tagInspect(beltTop, "at400Opener");
     tagInspect(beltBot, "at400Opener");
+    tagInspect(wrapDrive, "at400Opener");
+    tagInspect(wrapTens, "at400Tensioner");
     tagInspect(clampGrp, "at400Opener");
     tagInspect(tensGrp, "at400Tensioner");
     tagInspect(limitGrp, "carGateSwitch");
@@ -1108,6 +1204,7 @@ export function buildCarAssembly(C, M) {
     tagInspect(carSlowHanger, "at400Opener");
     tagInspect(clutchGrp, "doorClutch");
     tagInspect(clutchPushrod, "doorClutch");
+    tagInspect(pushrodTurnbuckle, "doorClutch");
 
     function update(open, squeeze = 0, unlock = null) {
       const sq = Math.max(0, Math.min(1, squeeze));
@@ -1119,12 +1216,15 @@ export function buildCarAssembly(C, M) {
       const lostMotion = stackDir * (0.045 * sq + 0.055 * unl);
       const beltTravel = fastMove + lostMotion;
 
-      // True physical pulley rotation & opposite-scrolling unified-UV belt teeth!
+      // True physical pulley rotation & opposite-scrolling unified-UV belt teeth + synchronized 180° curved wraps!
       drivePulley.rotation.x = -beltTravel / pulleyR;
       tensPulley.rotation.x = -beltTravel / tensPulleyR;
       const uvShift = (beltTravel / beltSpan) * beltRepeat;
       beltMatBot.map.offset.x = -uvShift;
       beltMatTop.map.offset.x = uvShift;
+      const wrapShift = ((stackDir * beltTravel) / wrapArcLen) * wrapRepeat;
+      wrapMatDrive.map.offset.x = -wrapShift;
+      wrapMatTens.map.offset.x = -wrapShift;
 
       // Moving Belt Drive Carriage
       const clampWorldZ = clampClosedZ + beltTravel;
@@ -1147,13 +1247,13 @@ export function buildCarAssembly(C, M) {
       cRelLo.scale.z = cLoLen;
       cRelLo.position.z = (cRsZ + cLugZ) / 2;
 
-      // Live DOL / DCL Microswitch Roller Arms & Car Gate Switch (GS) LED!
+      // Live DOL / DCL Microswitch Roller Arms (horizontal deflection around Y) & Car Gate Switch (GS) LED!
       const atClosed = open < 0.03;
       const atOpen = open > 0.92;
-      dclSw.armPivot.rotation.x = atClosed ? stackDir * 0.42 : 0;
+      dclSw.armPivot.rotation.y = atClosed ? -sideSign * stackDir * 0.42 : 0;
       dclSw.ledMat.color.setHex(atClosed ? 0x4ae090 : 0x3b4454);
       dclSw.ledMat.emissive.setHex(atClosed ? 0x36cf7d : 0x10141c);
-      dolSw.armPivot.rotation.x = atOpen ? -stackDir * 0.42 : 0;
+      dolSw.armPivot.rotation.y = atOpen ? sideSign * stackDir * 0.42 : 0;
       dolSw.ledMat.color.setHex(atOpen ? 0xf0c878 : 0x3b4454);
       dolSw.ledMat.emissive.setHex(atOpen ? 0xd4a24c : 0x10141c);
       gsLedMat.color.setHex(atClosed ? 0x1fd16c : 0xff5a1f);
@@ -1184,9 +1284,14 @@ export function buildCarAssembly(C, M) {
       updateLinkBar(scLowerA, -0.56, 0, -0.44, zVaneA);
       updateLinkBar(scLowerB, -0.56, 0, -0.44, zVaneB);
 
-      // Update Slim Clutch Actuator Pushrod connecting Belt Carriage Yoke down to Clutch Cam Slider!
+      // Update Stepped Clutch Coupler Linkage & Brass Turnbuckle connecting Belt Carriage Yoke -> Clutch Cam Slider!
+      const topY = headerY - 0.02;
+      const botY = clutchY + 0.56;
+      const botZ = clutchWorldZ + camZ;
       pushrodTopClevis.position.z = clampWorldZ;
-      updateLinkBar(clutchPushrod, headerY - 0.02, clampWorldZ, clutchY + 0.56, clutchWorldZ + camZ);
+      updateLinkBar(clutchPushrod, topY, clampWorldZ, botY, botZ);
+      pushrodTurnbuckle.position.set(pushrodX, (topY + botY) / 2, (clampWorldZ + botZ) / 2);
+      pushrodTurnbuckle.rotation.x = Math.atan2(botZ - clampWorldZ, topY - botY);
     }
     update(0, 0, 0);
     return {
@@ -1207,14 +1312,15 @@ export function buildCarAssembly(C, M) {
   cabShellGroup.add(makeBox(0.32, 0.52, 0.34, M.brassGlow, -0.95, cabH + 0.6, -railSpan / 2 + 0.55));
 
   // Animated 2-speed telescoping Front Car Door Panels + Sill Gibs + Lambda IR Light Curtain
+  // AUTHENTIC 2-SPEED ORDER: Fast leaf is OUTER (carW/2 - 0.06, hoistway-side, carries Clutch!); Slow leaf is INNER (carW/2 - 0.16, cab-side)!
   const frontSlow = new THREE.Group();
-  frontSlow.position.set(carW / 2 - 0.06, 3.6, fSlowClosedZ);
+  frontSlow.position.set(carW / 2 - 0.16, 3.6, fSlowClosedZ);
   frontSlow.add(makeBox(0.065, 7.1, pwF, M.stainless, 0, 0, 0));
   for (const gz of [-pwF * 0.34, pwF * 0.34]) {
     frontSlow.add(makeBox(0.045, 0.12, 0.16, M.bronzeTrim, 0, -3.56, gz));
   }
   const frontFast = new THREE.Group();
-  frontFast.position.set(carW / 2 - 0.16, 3.6, fFastClosedZ);
+  frontFast.position.set(carW / 2 - 0.06, 3.6, fFastClosedZ);
   frontFast.add(makeBox(0.065, 7.1, pwF, M.stainless, 0, 0, 0));
   for (const gz of [-pwF * 0.34, pwF * 0.34]) {
     frontFast.add(makeBox(0.045, 0.12, 0.16, M.bronzeTrim, 0, -3.56, gz));
@@ -1225,6 +1331,7 @@ export function buildCarAssembly(C, M) {
   cabShellGroup.add(frontSlow, frontFast);
 
   // Car 3 Dual Rear Door + Rear Otis AT400 (RDOCB) for 1R & 2R Service Hall
+  // Fast leaf OUTER (-carW/2 + 0.06, hoistway-side, carries Rear Clutch!), Slow leaf INNER (-carW/2 + 0.16, cab-side), both with bottom sill gibs!
   let rearSlow = null, rearFast = null, rSlowClosedZ = 0, rFastClosedZ = 0, rStack = 1, pwR = 1.5, at400RearRig = null;
   if (C.rear) {
     const rearW = C.rear.z1 - C.rear.z0;
@@ -1235,10 +1342,18 @@ export function buildCarAssembly(C, M) {
     rFastClosedZ = rearZc - rStack * (pwR * 0.48);
     at400RearRig = buildAT400Rig(-1, rearW, rearZc, rStack, pwR, rFastClosedZ, rSlowClosedZ);
     carGroup.add(at400RearRig.group);
-    rearSlow = makeBox(0.065, 7.1, pwR, M.stainless, -carW / 2 + 0.06, 3.6, rSlowClosedZ);
+    rearSlow = new THREE.Group();
+    rearSlow.position.set(-carW / 2 + 0.16, 3.6, rSlowClosedZ);
+    rearSlow.add(makeBox(0.065, 7.1, pwR, M.stainless, 0, 0, 0));
+    for (const gz of [-pwR * 0.34, pwR * 0.34]) {
+      rearSlow.add(makeBox(0.045, 0.12, 0.16, M.bronzeTrim, 0, -3.56, gz));
+    }
     rearFast = new THREE.Group();
-    rearFast.position.set(-carW / 2 + 0.16, 3.6, rFastClosedZ);
+    rearFast.position.set(-carW / 2 + 0.06, 3.6, rFastClosedZ);
     rearFast.add(makeBox(0.065, 7.1, pwR, M.stainless, 0, 0, 0));
+    for (const gz of [-pwR * 0.34, pwR * 0.34]) {
+      rearFast.add(makeBox(0.045, 0.12, 0.16, M.bronzeTrim, 0, -3.56, gz));
+    }
     rearFast.add(makeBox(0.09, 6.9, 0.06, M.gunmetal, -0.03, -0.05, -rStack * (pwR / 2 - 0.03)));
     rearFast.add(makeBox(0.035, 6.6, 0.025, M.ledRed, -0.075, -0.05, -rStack * (pwR / 2 - 0.03)));
     cabShellGroup.add(rearSlow, rearFast);
@@ -1400,8 +1515,9 @@ export function buildEntrances(M) {
 
   const animatedDoors = new Map();
   const HERO_FLOORS = new Set(["B", "1", "2", "9", "13", "14"]);
-  // Full backside museum-grade mechanical rig on Car 3 Floor 13 Front & Car 3 Floor 2 Rear!
-  const DETAIL_KEYS = new Set(["3-13-front", "3-2-rear", "2-9-front"]);
+  // Full backside museum-grade mechanical rig on Car 3 Floor 13 Front, Car 3 Floor 2 Rear (s=-1),
+  // Car 2 Floor 9 Front, and Car 1 Floor 14 Front (dir=-1 north-stacking)!
+  const DETAIL_KEYS = new Set(["3-13-front", "3-2-rear", "2-9-front", "1-14-front"]);
 
   for (const C of CARS) {
     for (const o of C.openings) {
@@ -1410,6 +1526,11 @@ export function buildEntrances(M) {
       const d = isFront ? C.front : C.rear;
       const s = isFront ? 1 : -1; // +1 = front wall (+X); hoistway side is -s!
       const wx = isFront ? BANK.wallFront : BANK.wallRear;
+      // Code-authentic entrance mechanical datum referenced to each car's actual platform edge
+      // (front: 3.167 + 0.708 = 3.875 === BANK.wallFront; Car 3 rear: -2.583 - 0.708 = -3.291,
+      // keeping <=1.25" sill clearance and 0.000 ft clutch-to-pickup X alignment on BOTH front & rear!)
+      const platEdge = isFront ? C.plat.x1 : C.plat.x0;
+      const doorDatumX = platEdge + s * 0.708;
       const y = o.y;
       const dz = d.z1 - d.z0;
       const zc = (d.z0 + d.z1) / 2;
@@ -1424,11 +1545,18 @@ export function buildEntrances(M) {
       const key = `${C.car}-${o.level}-${o.side}`;
       const isDetail = DETAIL_KEYS.has(key);
 
-      // Hall frame (jambs & head) + grooved aluminum hoistway sill
-      ent.add(makeBox(0.92, 7.35, 0.28, M.gunmetal, wx, y + 3.68, d.z0 - 0.14));
-      ent.add(makeBox(0.92, 7.35, 0.28, M.gunmetal, wx, y + 3.68, d.z1 + 0.14));
-      ent.add(makeBox(0.92, 0.36, dz + 0.56, M.gunmetal, wx, y + 7.52, zc));
-      ent.add(makeBox(0.56, 0.12, dz + 0.56, M.stainless, wx - s * 0.56, y - 0.04, zc));
+      // Lobby-side entrance frame (jambs & transom head) sits strictly OUTSIDE the sliding door pocket
+      // (frameInX = doorDatumX - s*0.24 clears slow panel at -s*0.325 -> ZERO jambs slicing sliding panels!)
+      const frameInX = doorDatumX - s * 0.24;
+      const frameOutX = wx + s * 0.46;
+      const frameDepth = Math.abs(frameOutX - frameInX);
+      const frameCx = (frameInX + frameOutX) / 2;
+      ent.add(makeBox(frameDepth, 7.35, 0.28, M.gunmetal, frameCx, y + 3.68, d.z0 - 0.14));
+      ent.add(makeBox(frameDepth, 7.35, 0.28, M.gunmetal, frameCx, y + 3.68, d.z1 + 0.14));
+      ent.add(makeBox(frameDepth, 0.36, dz + 0.56, M.gunmetal, frameCx, y + 7.52, zc));
+      if (!isDetail) {
+        ent.add(makeBox(0.56, 0.12, dz + 0.56, M.sillAlum, doorDatumX - s * 0.56, y - 0.04, zc));
+      }
 
       const slowZ = zc + dir * (pw * 0.48);
       const fastZ = zc - dir * (pw * 0.48);
@@ -1441,15 +1569,15 @@ export function buildEntrances(M) {
 
       if (!isDetail) {
         // Lightweight standard floor entrance (fast rendering across all 55 landings)
-        ent.add(makeBox(0.16, 0.42, dz + pw + 0.2, M.stainlessDark, wx - s * 0.64, y + 7.55, zc + dir * pw * 0.48));
+        ent.add(makeBox(0.16, 0.42, dz + pw + 0.2, M.stainlessDark, doorDatumX - s * 0.64, y + 7.55, zc + dir * pw * 0.48));
         const lockZ = strikeZ + dir * 0.32;
-        ent.add(makeBox(0.18, 0.34, 0.46, M.bronzeTrim, wx - s * 0.78, y + 7.05, lockZ));
-        const pSlow = makeBox(0.06, 7.2, pw, M.stainless, wx - s * 0.50, y + 3.6, slowZ);
-        const pFast = makeBox(0.06, 7.2, pw, M.stainless, wx - s * 0.62, y + 3.6, fastZ);
+        ent.add(makeBox(0.18, 0.34, 0.46, M.bronzeTrim, doorDatumX - s * 0.78, y + 7.05, lockZ));
+        const pSlow = makeBox(0.06, 7.2, pw, M.stainless, doorDatumX - s * 0.50, y + 3.6, slowZ);
+        const pFast = makeBox(0.06, 7.2, pw, M.stainless, doorDatumX - s * 0.62, y + 3.6, fastZ);
         ent.add(pSlow, pFast);
 
         if (HERO_FLOORS.has(o.level)) {
-          const beak = makeBox(0.14, 0.14, 0.42, M.brassGlow, wx - s * 0.84, y + 7.05, lockZ);
+          const beak = makeBox(0.14, 0.14, 0.42, M.brassGlow, doorDatumX - s * 0.84, y + 7.05, lockZ);
           ent.add(beak);
           animatedDoors.set(key, {
             setOpen(open) {
@@ -1466,14 +1594,14 @@ export function buildEntrances(M) {
         // FULL BACKSIDE HOISTWAY ENTRANCE MECHANISM (Ultra-Granular 3D PBR!)
         // Every single 2-speed door & hoistway component physically coupled:
         //   - C-channel struts, bolted gussets, header box, sill angle & smooth fascia
-        //   - Extruded twin-groove aluminum sill + 4 bottom door gibs & fire tabs
+        //   - Extruded twin-groove satin aluminum sill (zero Z-fighting) + 4 brass door gibs & steel fire tabs
         //   - Dual crowned steel hanger tracks + standoffs + 4 rubber end-stop bumpers
-        //   - Recessed backside door panels + Z-stiffeners + UL 1-1/2 HR fire tag + astragal
-        //   - Slotted leveling hanger plates + 4 grooved poly-tired rollers + 4 eccentric up-thrusts
-        //   - 2:1 relating cable + strike turnbuckle/helical tensioner + 180° wrapped V-grooved brass sheave + guard pin
-        //   - Windowed spirator clock-spring closer reel + coaxial wire drum + fairlead + clevis wire
+        //   - Recessed backside door panels + Z-stiffeners + UL 1-1/2 HR fire tag + astragal + meeting-edge bumpers
+        //   - Slotted leveling hanger plates + 4 grooved poly-tired rollers + 4 eccentric up-thrusts (stationary hex studs!)
+        //   - 2:1 relating cable + strike turnbuckle/helical tensioner + 180° wrapped V-grooved brass sheave + guard pin + fast ear
+        //   - Windowed spirator clock-spring closer reel (stationary arbor + ratchet preload collar) + coaxial wire drum + fairlead
         //   - Twin rubber-tired pickup rollers -> L-bellcrank -> physical vertical tie-rod ->
-        //     pivoting interlock latch arm (hook + copper DS bridge) -> stationary keeper & cutaway 110VAC DS switch + EMT conduit!
+        //     pivoting interlock latch arm (L-hook + torsion spring + copper DS bridge) -> U-pocket keeper & cutaway 110VAC DS switch + outer-strut EMT conduit!
         // ═══════════════════════════════════════════════════════════════════════
         const trackLen = dz + pw + 0.72;
         const trackZc = zc + dir * (pw * 0.54);
@@ -1484,34 +1612,37 @@ export function buildEntrances(M) {
         const frameGrp = new THREE.Group();
         for (const strutZ of [strikeStrutZ, stackStrutZ]) {
           // Formed C-channel vertical strut with mounting gussets
-          frameGrp.add(makeBox(0.24, 9.6, 0.06, M.columnSteel, wx - s * 0.26, y + 4.8, strutZ - 0.10));
-          frameGrp.add(makeBox(0.24, 9.6, 0.06, M.columnSteel, wx - s * 0.26, y + 4.8, strutZ + 0.10));
-          frameGrp.add(makeBox(0.06, 9.6, 0.24, M.columnSteel, wx - s * 0.16, y + 4.8, strutZ));
+          frameGrp.add(makeBox(0.24, 9.6, 0.06, M.columnSteel, doorDatumX - s * 0.26, y + 4.8, strutZ - 0.10));
+          frameGrp.add(makeBox(0.24, 9.6, 0.06, M.columnSteel, doorDatumX - s * 0.26, y + 4.8, strutZ + 0.10));
+          frameGrp.add(makeBox(0.06, 9.6, 0.24, M.columnSteel, doorDatumX - s * 0.16, y + 4.8, strutZ));
           // Top & bottom bolted gusset brackets
-          frameGrp.add(makeBox(0.32, 0.36, 0.30, M.gunmetal, wx - s * 0.28, y + 0.12, strutZ));
-          frameGrp.add(makeBox(0.32, 0.36, 0.30, M.gunmetal, wx - s * 0.28, y + 8.58, strutZ));
+          frameGrp.add(makeBox(0.32, 0.36, 0.30, M.gunmetal, doorDatumX - s * 0.28, y + 0.12, strutZ));
+          frameGrp.add(makeBox(0.32, 0.36, 0.30, M.gunmetal, doorDatumX - s * 0.28, y + 8.58, strutZ));
         }
         // Formed steel Header Box Channel with upper/lower flanges & mounting bolts
-        frameGrp.add(makeBox(0.11, 1.56, trackLen + 0.34, M.gunmetal, wx - s * 0.29, y + 7.90, trackZc));
-        frameGrp.add(makeBox(0.18, 0.06, trackLen + 0.34, M.columnSteel, wx - s * 0.32, y + 8.68, trackZc));
-        frameGrp.add(makeBox(0.18, 0.06, trackLen + 0.34, M.columnSteel, wx - s * 0.32, y + 7.12, trackZc));
+        frameGrp.add(makeBox(0.11, 1.56, trackLen + 0.34, M.gunmetal, doorDatumX - s * 0.29, y + 7.90, trackZc));
+        frameGrp.add(makeBox(0.18, 0.06, trackLen + 0.34, M.columnSteel, doorDatumX - s * 0.32, y + 8.68, trackZc));
+        frameGrp.add(makeBox(0.18, 0.06, trackLen + 0.34, M.columnSteel, doorDatumX - s * 0.32, y + 7.12, trackZc));
 
-        // Extruded Aluminum Sill Support Angle, Twin-Groove Hoistway Sill & Smooth Fascia Guard Plate
-        frameGrp.add(makeBox(0.28, 0.22, dz + 0.62, M.columnSteel, wx - s * 0.46, y - 0.18, zc));
-        frameGrp.add(makeBox(0.05, 2.65, dz + 0.62, M.stainlessDark, wx - s * 0.57, y - 1.40, zc));
-        // Extruded twin-groove sill rails (machined channels where bottom door gibs slide!)
-        const slowX = wx - s * 0.325;
-        const fastX = wx - s * 0.46;
-        frameGrp.add(makeBox(0.04, 0.075, trackLen, M.stainless, slowX + s * 0.055, y + 0.02, trackZc));
-        frameGrp.add(makeBox(0.04, 0.075, trackLen, M.stainless, (slowX + fastX) / 2, y + 0.02, trackZc));
-        frameGrp.add(makeBox(0.055, 0.085, trackLen, M.stainless, fastX - s * 0.065, y + 0.02, trackZc));
-        frameGrp.add(makeBox(0.045, 0.03, trackLen, M.gunmetal, slowX, y + 0.01, trackZc));
-        frameGrp.add(makeBox(0.045, 0.03, trackLen, M.gunmetal, fastX, y + 0.01, trackZc));
+        // Extruded Satin-Aluminum Twin-Groove Hoistway Sill, Steel Support Angle & Smooth Fascia Apron (ZERO Z-fighting!)
+        const slowX = doorDatumX - s * 0.325;
+        const fastX = doorDatumX - s * 0.46;
+        // Solid sill base plate below grooves (top surface strictly at y - 0.015 -> zero coplanar overlap!)
+        frameGrp.add(makeBox(0.34, 0.07, trackLen, M.sillAlum, (slowX + fastX) / 2, y - 0.05, trackZc));
+        frameGrp.add(makeBox(0.28, 0.22, dz + 0.62, M.columnSteel, doorDatumX - s * 0.46, y - 0.20, zc));
+        frameGrp.add(makeBox(0.05, 2.65, dz + 0.62, M.stainlessDark, doorDatumX - s * 0.58, y - 1.42, zc));
+        // 3 Raised extruded aluminum guide ribs framing 2 deep dark recessed sill grooves!
+        frameGrp.add(makeBox(0.052, 0.058, trackLen, M.sillAlum, slowX + s * 0.064, y + 0.014, trackZc));
+        frameGrp.add(makeBox(0.052, 0.058, trackLen, M.sillAlum, (slowX + fastX) / 2, y + 0.014, trackZc));
+        frameGrp.add(makeBox(0.062, 0.062, trackLen, M.sillAlum, fastX - s * 0.069, y + 0.016, trackZc));
+        // Deep dark recessed sill guide channels where the 4 brass door gibs glide
+        frameGrp.add(makeBox(0.072, 0.018, trackLen, M.sillGroove, slowX, y - 0.008, trackZc));
+        frameGrp.add(makeBox(0.072, 0.018, trackLen, M.sillGroove, fastX, y - 0.008, trackZc));
 
         // Dual Crowned Machined Steel Hanger Tracks (Slow nearer wall, Fast nearer hoistway) w/ standoffs & rubber bumpers!
         const trackY = y + 7.56;
-        const slowTrackX = wx - s * 0.38;
-        const fastTrackX = wx - s * 0.515;
+        const slowTrackX = doorDatumX - s * 0.38;
+        const fastTrackX = doorDatumX - s * 0.515;
         frameGrp.add(buildCrownedTrack(trackLen, M.railSteel, M.gunmetal, M.rubberTire, slowTrackX, trackY, trackZc, s, 6));
         frameGrp.add(buildCrownedTrack(trackLen, M.railSteel, M.gunmetal, M.rubberTire, fastTrackX, trackY, trackZc, s, 6));
         // Strike jamb rubber door closer bumper
@@ -1519,34 +1650,37 @@ export function buildEntrances(M) {
         tagInspect(frameGrp, "doorRollers");
         ent.add(frameGrp);
 
-        // Helper to build a realistic hoistway backside door panel (recessed stiles, Z-stiffeners, gibs + fire tabs)
+        // Helper to build a realistic hoistway backside door panel (recessed stiles, Z-stiffeners, gibs + fire tabs + meeting bumpers)
         function addBacksidePanel(parent, px, isFastPanel) {
-          // Main hollow-metal door leaf
-          parent.add(makeBox(0.055, 7.04, pw, M.stainless, px, y + 3.58, 0));
+          // Main hollow-metal door leaf (authentic ~1/2" running clearance above sill deck so brass door gibs & fire tabs read cleanly!)
+          parent.add(makeBox(0.055, 6.98, pw, M.stainless, px, y + 3.61, 0));
           // Folded perimeter steel stiles & top/bottom return channels on hoistway backside
-          parent.add(makeBox(0.035, 7.04, 0.11, M.stainlessDark, px - s * 0.035, y + 3.58, -pw / 2 + 0.055));
-          parent.add(makeBox(0.035, 7.04, 0.11, M.stainlessDark, px - s * 0.035, y + 3.58, pw / 2 - 0.055));
+          parent.add(makeBox(0.035, 6.98, 0.11, M.stainlessDark, px - s * 0.035, y + 3.61, -pw / 2 + 0.055));
+          parent.add(makeBox(0.035, 6.98, 0.11, M.stainlessDark, px - s * 0.035, y + 3.61, pw / 2 - 0.055));
           parent.add(makeBox(0.035, 0.14, pw, M.stainlessDark, px - s * 0.035, y + 7.03, 0));
-          parent.add(makeBox(0.035, 0.14, pw, M.stainlessDark, px - s * 0.035, y + 0.13, 0));
+          parent.add(makeBox(0.035, 0.10, pw, M.stainlessDark, px - s * 0.035, y + 0.17, 0));
           // 3 Stamped Z-channel horizontal reinforcing stiffeners
           for (const ry of [1.85, 3.65, 5.35]) {
             parent.add(makeBox(0.042, 0.095, pw - 0.18, M.stainlessDark, px - s * 0.038, y + ry, 0));
             parent.add(makeBox(0.02, 0.03, pw - 0.18, M.gunmetal, px - s * 0.055, y + ry, 0));
           }
-          // Leading-edge sight-guard astragal lip on Fast panel
+          // Leading-edge sight-guard astragal lip + meeting-edge rubber bumper + UL fire tag
           if (isFastPanel) {
             parent.add(makeBox(0.10, 7.02, 0.055, M.gunmetal, px - s * 0.02, y + 3.58, -dir * (pw / 2 + 0.015)));
+            parent.add(makeBox(0.04, 0.18, 0.04, M.rubberTire, px + s * 0.035, y + 3.58, dir * (pw / 2 - 0.04)));
             // Riveted UL 1-1/2 HR B-Label Fire-Rating Data Plate cleanly framed below clutch
             const tagPlane = new THREE.Mesh(new THREE.PlaneGeometry(0.42, 0.21), M.fireTag);
             tagPlane.position.set(px - s * 0.032, y + 4.85, dir * 0.18);
             tagPlane.rotation.y = s > 0 ? -Math.PI / 2 : Math.PI / 2;
             parent.add(tagPlane);
+          } else {
+            parent.add(makeBox(0.04, 0.18, 0.04, M.rubberTire, px - s * 0.035, y + 3.58, -dir * (pw / 2 - 0.04)));
           }
-          // 2× Bottom Door Gibs (machined brass guide shoes) + Steel Fire-Tab Retainers riding cleanly inside sill groove!
+          // 2× Bottom Door Gibs (machined brass guide shoes seated inside dark sill grooves!) + Steel Fire-Tab Retainers
           for (const gz of [-pw * 0.34, pw * 0.34]) {
-            parent.add(makeBox(0.085, 0.14, 0.26, M.gunmetal, px - s * 0.02, y + 0.17, gz));
-            parent.add(makeBox(0.075, 0.15, 0.22, M.brassGlow, px - s * 0.032, y + 0.075, gz));
-            parent.add(makeBox(0.072, 0.11, 0.09, M.stainless, px - s * 0.025, y + 0.095, gz + dir * 0.16)); // fire retainer tab
+            parent.add(makeBox(0.090, 0.095, 0.28, M.gunmetal, px - s * 0.024, y + 0.195, gz));
+            parent.add(makeBox(0.072, 0.155, 0.23, M.brassGlow, px - s * 0.020, y + 0.078, gz)); // brass gib drops cleanly into sill groove!
+            parent.add(makeBox(0.068, 0.115, 0.095, M.stainless, px - s * 0.022, y + 0.095, gz + dir * 0.165)); // steel fire-tab retainer!
           }
         }
 
@@ -1569,7 +1703,7 @@ export function buildEntrances(M) {
         const rsX = slowTrackX - s * 0.045;
         slowGrp.add(makeBox(0.046, 0.56, 0.36, M.stainlessDark, slowPlateX, y + 7.98, rsLocalZ));
 
-        // 2× Grooved Poly-Tired Hanger Rollers ON TOP of Slow Track + 2× Hex-Stud Eccentric Up-Thrust Rollers BENEATH!
+        // 2× Grooved Poly-Tired Hanger Rollers ON TOP of Slow Track + 2× Eccentric Up-Thrust Rollers (stationary offset hex studs!) BENEATH!
         const rollR = 0.132;
         const upR = 0.062;
         const slowRollers = [];
@@ -1580,19 +1714,18 @@ export function buildEntrances(M) {
           slowGrp.add(rGrp);
           slowRollers.push(rGrp);
 
-          const uGrp = new THREE.Group();
-          uGrp.position.set(slowTrackX, trackY - 0.054 - upR, rz);
-          uGrp.add(makeCyl(upR, upR, 0.064, M.rubberTire, 16, "x"));
-          uGrp.add(makeCyl(upR * 0.62, upR * 0.62, 0.082, M.brassGlow, 6, "x")); // hex eccentric stud!
-          slowGrp.add(uGrp);
-          slowUpthrusts.push(uGrp);
+          const uY = trackY - 0.054 - upR;
+          const uTire = makeCyl(upR, upR, 0.064, M.rubberTire, 16, "x", slowTrackX, uY, rz);
+          slowGrp.add(uTire);
+          // Stationary offset brass hex eccentric adjusting stud (does not spin with outer tire!)
+          slowGrp.add(makeCyl(upR * 0.58, upR * 0.58, 0.084, M.brassGlow, 6, "x", slowTrackX, uY - 0.008, rz));
+          slowUpthrusts.push(uTire);
         }
 
         // Precision V-Grooved Brass 2:1 Relating Sheave + 180° Wrapped Cable Arc + Anti-Jump Keeper Guard Pin!
         const relSheaveGrp = new THREE.Group();
         relSheaveGrp.position.set(rsX, rsY, rsLocalZ);
         const relSheave = new THREE.Group();
-        // Twin brass rims with V-groove recess + dark spokes so 2:1 rotation reads unmistakably
         relSheave.add(makeCyl(rsR, rsR, 0.022, M.brassMachined, 24, "x", -0.026, 0, 0));
         relSheave.add(makeCyl(rsR, rsR, 0.022, M.brassMachined, 24, "x", 0.026, 0, 0));
         relSheave.add(makeCyl(rsR * 0.82, rsR * 0.82, 0.036, M.bronzeTrim, 24, "x", 0, 0, 0));
@@ -1614,8 +1747,8 @@ export function buildEntrances(M) {
         tagInspect(relSheaveGrp, "doorRelating");
         ent.add(slowGrp);
 
-        // 3. Fast Panel + Slotted Hanger Plate (BEHIND rollers!) + 4 Rollers/Up-Thrusts + Spirator Ear + Relating Hitch +
-        //    PHYSICALLY COUPLED Pickup Rollers -> Unlock Bellcrank -> Vertical Tie-Rod -> Interlock Latch Arm (Hook + DS Bridge)!
+        // 3. Fast Panel + Slotted Hanger Plate (BEHIND rollers!) + 4 Rollers/Up-Thrusts + Spirator Ear + Relating Ear/Hitch +
+        //    PHYSICALLY COUPLED Pickup Rollers -> Unlock Bellcrank -> Vertical Tie-Rod -> Interlock Latch Arm (L-Hook + Torsion Spring + DS Bridge)!
         const fastGrp = new THREE.Group();
         fastGrp.position.set(0, 0, fastZ);
         addBacksidePanel(fastGrp, fastX, true);
@@ -1637,15 +1770,19 @@ export function buildEntrances(M) {
         fastGrp.add(makeBox(0.11, 0.09, 0.12, M.brassMachined, (fastPlateX + spX) / 2, spCableY, spEarLocalZ));
         fastGrp.add(makeCyl(0.022, 0.022, 0.11, M.stainless, 10, "x", spX, spCableY, spEarLocalZ)); // swaged clevis pin
 
-        // Relating-Cable Fast Drive Hitch Bracket & Swaged Ferrule reaching across to lower relating cable plane!
+        // Relating-Cable Fast Drive Hitch Bracket, Solid Vertical Mounting Ear & Swaged Ferrule!
         const relLugLocalZ = -dir * (pw * 0.32);
         const relLug = new THREE.Group();
+        // Solid vertical steel ear rising from fast hanger plate to support lower relating cable hitch (zero floating cube!)
+        relLug.add(makeBox(0.048, 0.56, 0.24, M.stainlessDark, fastPlateX, y + 7.72, relLugLocalZ));
+        relLug.add(makeCyl(0.018, 0.018, 0.08, M.stainless, 6, "x", fastPlateX - s * 0.02, y + 7.90, relLugLocalZ - 0.06));
+        relLug.add(makeCyl(0.018, 0.018, 0.08, M.stainless, 6, "x", fastPlateX - s * 0.02, y + 7.90, relLugLocalZ + 0.06));
         relLug.add(makeBox(Math.abs(fastPlateX - rsX) + 0.08, 0.095, 0.15, M.brassMachined, (fastPlateX + rsX) / 2, rsY - rsR, relLugLocalZ));
         relLug.add(makeCyl(0.024, 0.024, 0.10, M.stainless, 8, "z", rsX, rsY - rsR, relLugLocalZ + dir * 0.09)); // swaged ferrule
         tagInspect(relLug, "doorRelating");
         fastGrp.add(relLug);
 
-        // 2× Grooved Poly-Tired Hanger Rollers + 2× Hex-Stud Eccentric Up-Thrust Rollers on Fast Track (100% unobstructed!)
+        // 2× Grooved Poly-Tired Hanger Rollers + 2× Eccentric Up-Thrust Rollers (stationary offset hex studs!) on Fast Track
         const fastRollers = [];
         const fastUpthrusts = [];
         for (const rz of [-pw * 0.32, pw * 0.32]) {
@@ -1654,17 +1791,16 @@ export function buildEntrances(M) {
           fastGrp.add(rGrp);
           fastRollers.push(rGrp);
 
-          const uGrp = new THREE.Group();
-          uGrp.position.set(fastTrackX, trackY - 0.054 - upR, rz);
-          uGrp.add(makeCyl(upR, upR, 0.064, M.rubberTire, 16, "x"));
-          uGrp.add(makeCyl(upR * 0.62, upR * 0.62, 0.082, M.brassGlow, 6, "x"));
-          fastGrp.add(uGrp);
-          fastUpthrusts.push(uGrp);
+          const uY = trackY - 0.054 - upR;
+          const uTire = makeCyl(upR, upR, 0.064, M.rubberTire, 16, "x", fastTrackX, uY, rz);
+          fastGrp.add(uTire);
+          fastGrp.add(makeCyl(upR * 0.58, upR * 0.58, 0.084, M.brassGlow, 6, "x", fastTrackX, uY - 0.008, rz));
+          fastUpthrusts.push(uTire);
         }
 
         // ── PHYSICALLY COUPLED PICKUP ROLLER -> BELLCRANK -> VERTICAL TIE-ROD -> INTERLOCK LATCH ARM! ──
         // Mounted directly on the Moving Fast Hanger Plate so every single link stays physically pinned!
-        const mechX = fastTrackX - s * 0.11; // World X ≈ 3.250 (dead-center inside the Car Scissor Clutch vanes!)
+        const mechX = fastTrackX - s * 0.11; // Dead-center inside the Car Scissor Clutch vanes on BOTH front & rear!
         const pickBaseY = y + 6.36;
         const bellPivotY = y + 6.62;
         const bellPivotZ = dir * 0.02;
@@ -1699,23 +1835,25 @@ export function buildEntrances(M) {
         tagInspect(pickupGrp, "doorClutch");
         fastGrp.add(pickupGrp);
 
-        // Pivoting Interlock Latch Arm (Beak/Hook + Counterweight Heel + Phenolic/Copper DS Contact Bridge!)
+        // Pivoting Interlock Latch Arm (L-Notched Beak/Hook + Torsion Return Spring + Counterweight Heel + Copper DS Bridge!)
         // Mounted at the strike top corner of Fast Hanger (`latchPivotZ = -dir * 0.42`, `latchPivotY = y + 7.20`)
         const latchPivotY = y + 7.20;
         const latchPivotZ = -dir * 0.42;
         const hookPivot = new THREE.Group();
         hookPivot.position.set(mechX, latchPivotY, latchPivotZ);
-        // Pivot axle boss + torsion return spring collar
+        // Pivot axle boss + helical torsion return spring wound around pivot shaft!
         hookPivot.add(makeCyl(0.046, 0.046, 0.12, M.stainless, 14, "x"));
-        hookPivot.add(makeBox(0.052, 0.082, 0.56, M.brassGlow, 0, 0, -dir * 0.08));
+        hookPivot.add(makeHelicalSpring(0.056, 0.08, 3.0, 0.008, M.springSteel, "x", 0, 0, 0));
+        hookPivot.add(makeBox(0.052, 0.082, 0.62, M.brassGlow, 0, 0, -dir * 0.10));
         // Counterweight heel extending +dir * 0.20 to Upper Tie-Rod Clevis Pin (localZ = -dir * 0.22!)
         hookPivot.add(makeBox(0.072, 0.11, 0.10, M.gunmetal, 0, 0.01, dir * 0.19));
         hookPivot.add(makeCyl(0.026, 0.026, 0.11, M.stainless, 10, "x", 0, 0, dir * 0.20));
-        // Hardened Steel Latch Hook Nose (Beak) at -dir * 0.28 — drops behind Stationary Keeper Catch!
-        hookPivot.add(makeBox(0.062, 0.17, 0.088, M.brassGlow, 0, -0.075, -dir * 0.28));
-        // Phenolic Insulator Carrier & Copper 110 VAC DS Contact Bridging Bar at -dir * 0.38!
-        hookPivot.add(makeBox(0.074, 0.072, 0.11, M.phenolic, 0, 0.01, -dir * 0.38));
-        hookPivot.add(makeBox(0.064, 0.036, 0.15, M.copperCoil, 0, -0.042, -dir * 0.38));
+        // Crisp L-Notched Hardened Latch Hook Jaw at -dir * 0.305 — drops cleanly behind Stationary Keeper with 0.021 ft clearance!
+        hookPivot.add(makeBox(0.064, 0.175, 0.072, M.brassGlow, 0, -0.088, -dir * 0.305));
+        hookPivot.add(makeBox(0.060, 0.052, 0.045, M.brassMachined, 0, -0.155, -dir * 0.285)); // inward-catching hook toe!
+        // Phenolic Insulator Carrier & Copper 110 VAC DS Contact Bridging Bar at -dir * 0.40 (dead-centered over DS prongs!)
+        hookPivot.add(makeBox(0.074, 0.072, 0.12, M.phenolic, 0, 0.01, -dir * 0.40));
+        hookPivot.add(makeBox(0.064, 0.036, 0.16, M.copperCoil, 0, -0.042, -dir * 0.40));
         tagInspect(hookPivot, "doorInterlock");
         fastGrp.add(hookPivot);
 
@@ -1748,12 +1886,17 @@ export function buildEntrances(M) {
         tagInspect(relTensGrp, "doorRelating");
         ent.add(relTensGrp);
 
-        // 5. Windowed Spirator Door Closer / Coiled Clock-Spring Reel + Coaxial Wire Take-Up Drum + Fairlead!
+        // 5. Windowed Spirator Door Closer (Stationary Center Winding Arbor + Ratchet Preload Collar + Spinning Coiled Reel + Fairlead!)
         const spZ = strikeZ + dir * 0.08;
         const spirGrp = new THREE.Group();
-        // Slotted steel header mounting bracket + vertical mounting bolts
-        spirGrp.add(makeBox(0.26, 0.10, 0.22, M.columnSteel, (wx - s * 0.29 + spX) / 2, spY + spR + 0.05, spZ));
+        // Slotted steel header mounting bracket + ratchet preload locking pawl
+        spirGrp.add(makeBox(0.26, 0.10, 0.22, M.columnSteel, (doorDatumX - s * 0.29 + spX) / 2, spY + spR + 0.05, spZ));
         spirGrp.add(makeBox(0.06, 0.34, 0.14, M.gunmetal, spX + s * 0.09, spY + 0.06, spZ));
+        // Stationary center winding arbor shaft & hex locknut (stays rock-steady while spring drum turns around it!)
+        spirGrp.add(makeCyl(0.036, 0.036, 0.19, M.stainless, 6, "x", spX - s * 0.01, spY, spZ));
+        spirGrp.add(makeCyl(0.052, 0.052, 0.035, M.brassMachined, 6, "x", spX - s * 0.078, spY, spZ));
+        // Preload tensioning ratchet pawl atop bezel
+        spirGrp.add(makeBox(0.05, 0.055, 0.11, M.brassMachined, spX - s * 0.04, spY + spR + 0.025, spZ - dir * 0.06));
         const spirDrum = new THREE.Group();
         spirDrum.position.set(spX, spY, spZ);
         // Coaxial grooved wire take-up drum (rear half) with coiled stainless wire turns + front windowed spring housing!
@@ -1769,41 +1912,50 @@ export function buildEntrances(M) {
         faceDisc.rotation.y = s > 0 ? -Math.PI / 2 : Math.PI / 2;
         spirDrum.add(faceDisc);
         spirGrp.add(spirDrum);
-        // Brass fairlead guide pulley & eyelet steering the closer cable straight to the Fast Hanger Ear!
-        spirGrp.add(makeCyl(0.042, 0.042, 0.05, M.brassMachined, 14, "x", spX, spCableY - 0.04, spZ + dir * 0.22));
+        // Brass fairlead guide pulley & mounting strap steering closer wire straight to Fast Hanger Ear!
+        spirGrp.add(makeBox(0.04, 0.16, 0.06, M.gunmetal, spX + s * 0.04, spCableY - 0.02, spZ + dir * 0.22));
+        spirGrp.add(makeCyl(0.042, 0.042, 0.05, M.brassMachined, 14, "x", spX, spCableY - 0.042, spZ + dir * 0.22));
         const spirCable = makeCyl(0.015, 0.015, 1.0, M.steelRope, 8, "z", spX, spCableY, 0);
         spirCable.userData.noShadow = true;
         spirGrp.add(spirCable);
         tagInspect(spirGrp, "doorSpirator");
         ent.add(spirGrp);
 
-        // 6. Stationary Hoistway Interlock Keeper Catch & Cutaway 110 VAC DS Electrical Switch Box + EMT Conduit!
+        // 6. Stationary Hoistway Interlock U-Pocket Keeper, Cutaway 110 VAC DS Switch Box & Outer-Strut EMT Conduit!
         const ilGrp = new THREE.Group();
-        const keeperWorldZ = fastZ - dir * 0.62; // Sits right beside the Latch Hook Nose (-0.70) to block +dir opening!
-        const dsBoxWorldZ = fastZ - dir * 0.82;  // Sits directly under the Copper DS Contact Bridge (-0.80)!
-        // Hardened Steel Stationary Keeper Catch bolted to header/strike strut (vertical lock stop + bevelled lead-in ramp!)
-        ilGrp.add(makeBox(0.18, 0.16, 0.12, M.columnSteel, (wx - s * 0.29 + mechX) / 2, y + 7.10, keeperWorldZ));
-        ilGrp.add(makeBox(0.10, 0.13, 0.09, M.stainless, mechX, y + 7.09, keeperWorldZ));
-        const ramp = makeBox(0.09, 0.07, 0.10, M.stainless, mechX, y + 7.09, keeperWorldZ + dir * 0.06);
+        const keeperWorldZ = fastZ - dir * 0.625; // Crisp 0.021 ft clearance beside Latch Hook Jaw (-0.725)!
+        const dsBoxWorldZ = fastZ - dir * 0.82;   // Dead-centered beneath Copper DS Contact Bridge (-0.82)!
+        // Hardened Steel Stationary Keeper Catch bolted to header (vertical lock stop + bevelled closing ramp!)
+        ilGrp.add(makeBox(0.18, 0.16, 0.12, M.columnSteel, (doorDatumX - s * 0.29 + mechX) / 2, y + 7.08, keeperWorldZ));
+        ilGrp.add(makeBox(0.10, 0.13, 0.085, M.stainless, mechX, y + 7.07, keeperWorldZ));
+        const ramp = makeBox(0.09, 0.065, 0.095, M.stainless, mechX, y + 7.07, keeperWorldZ + dir * 0.055);
         ramp.rotation.x = dir * 0.55;
         ilGrp.add(ramp);
 
-        // Cutaway 110 VAC DS Electrical Contact Switch Box (Phenolic block + distinct twin brass spring jaws + copper terminal screws + live LED!)
+        // Cutaway 110 VAC DS Electrical Contact Switch Box (Phenolic block + twin brass spring jaws + copper terminal screws + wire leads + live LED!)
         ilGrp.add(makeBox(0.16, 0.44, 0.28, M.gunmetal, mechX + s * 0.05, y + 7.04, dsBoxWorldZ));
         ilGrp.add(makeBox(0.12, 0.25, 0.24, M.phenolic, mechX + s * 0.01, y + 7.08, dsBoxWorldZ));
-        // Twin stationary spring-loaded brass DS contact jaws protruding crisply into the cutaway window (Terms 121-122 / 62-63)!
-        ilGrp.add(makeBox(0.065, 0.085, 0.042, M.brassGlow, mechX - s * 0.025, y + 7.13, dsBoxWorldZ - 0.058));
-        ilGrp.add(makeBox(0.065, 0.085, 0.042, M.brassGlow, mechX - s * 0.025, y + 7.13, dsBoxWorldZ + 0.058));
-        ilGrp.add(makeCyl(0.024, 0.024, 0.06, M.copperCoil, 8, "x", mechX - s * 0.035, y + 7.03, dsBoxWorldZ - 0.058));
-        ilGrp.add(makeCyl(0.024, 0.024, 0.06, M.copperCoil, 8, "x", mechX - s * 0.035, y + 7.03, dsBoxWorldZ + 0.058));
+        // Twin stationary spring-loaded brass DS contact jaws protruding crisply into cutaway window (Terms 121-122 / 62-63)!
+        ilGrp.add(makeBox(0.065, 0.085, 0.042, M.brassGlow, mechX - s * 0.025, y + 7.115, dsBoxWorldZ - 0.055));
+        ilGrp.add(makeBox(0.065, 0.085, 0.042, M.brassGlow, mechX - s * 0.025, y + 7.115, dsBoxWorldZ + 0.055));
+        ilGrp.add(makeCyl(0.024, 0.024, 0.06, M.copperCoil, 8, "x", mechX - s * 0.035, y + 7.02, dsBoxWorldZ - 0.055));
+        ilGrp.add(makeCyl(0.024, 0.024, 0.06, M.copperCoil, 8, "x", mechX - s * 0.035, y + 7.02, dsBoxWorldZ + 0.055));
         // Live DS safety-chain status indicator lamp (emerald = LOCKED/CLOSED; glowing amber-red = UNLOCKED/OPEN!)
         const dsLedMat = M.ledGreen.clone();
         ilGrp.add(makeBox(0.075, 0.095, 0.22, dsLedMat, mechX - s * 0.02, y + 6.91, dsBoxWorldZ));
-        // Armored 3/4" Steel EMT Hoistway Safety-Chain Conduit rising up the strike strut with saddle clamps!
-        ilGrp.add(makeCyl(0.030, 0.030, 2.35, M.stainlessDark, 10, "y", mechX + s * 0.06, y + 8.38, dsBoxWorldZ - dir * 0.05));
-        ilGrp.add(makeCyl(0.044, 0.044, 0.08, M.brassMachined, 8, "y", mechX + s * 0.06, y + 7.28, dsBoxWorldZ - dir * 0.05)); // conduit gland nut
-        for (const cy of [7.72, 8.55, 9.25]) {
-          ilGrp.add(makeBox(0.09, 0.06, 0.09, M.gunmetal, mechX + s * 0.06, y + cy, dsBoxWorldZ - dir * 0.05));
+
+        // Armored 3/4" Steel EMT Hoistway Safety-Chain Conduit routed cleanly via horizontal nipple + 90° LB elbow
+        // OUTSIDE the strike C-channel strut (conduitZ = strikeStrutZ - dir*0.14) — ZERO collision with Spirator or Relating Turnbuckle!
+        const conduitZ = strikeStrutZ - dir * 0.14;
+        const conduitX = mechX + s * 0.08;
+        const nippleStart = dsBoxWorldZ - dir * 0.14;
+        const nippleLen = Math.max(0.05, Math.abs(conduitZ - nippleStart));
+        ilGrp.add(makeCyl(0.026, 0.026, nippleLen, M.stainlessDark, 10, "z", conduitX, y + 7.04, (nippleStart + conduitZ) / 2));
+        ilGrp.add(makeCyl(0.040, 0.040, 0.06, M.brassMachined, 8, "z", conduitX, y + 7.04, nippleStart - dir * 0.02)); // box gland nut
+        ilGrp.add(makeBox(0.085, 0.10, 0.10, M.gunmetal, conduitX, y + 7.04, conduitZ)); // 90° cast-iron LB conduit elbow!
+        ilGrp.add(makeCyl(0.030, 0.030, 2.52, M.stainlessDark, 10, "y", conduitX, y + 8.32, conduitZ));
+        for (const cy of [7.62, 8.48, 9.28]) {
+          ilGrp.add(makeBox(0.09, 0.06, 0.09, M.gunmetal, conduitX, y + cy, conduitZ));
         }
         tagInspect(ilGrp, "doorInterlock");
         ent.add(ilGrp);
@@ -1816,7 +1968,7 @@ export function buildEntrances(M) {
           slowGrp.position.z = slowZ + slowMove;
           fastGrp.position.z = fastZ + fastMove;
 
-          // Spin all 4 grooved hanger rollers & 4 anti-lift eccentric up-thrust rollers in exact physical direction!
+          // Spin all 4 grooved hanger rollers & 4 up-thrust roller tires in exact physical direction!
           const slowSpin = slowMove / rollR;
           const fastSpin = fastMove / rollR;
           for (const r of slowRollers) r.rotation.x = slowSpin;
@@ -1835,7 +1987,7 @@ export function buildEntrances(M) {
           relLoCyl.scale.z = loLen;
           relLoCyl.position.z = (rsWorldZ + lugWorldZ) / 2;
 
-          // Wind Spirator Clock-Spring Reel in TRUE physical direction (-fastMove / spR) & stretch closer wire!
+          // Wind Spirator Clock-Spring Reel in TRUE physical direction (-fastMove / spR) around stationary arbor & stretch closer wire!
           spirDrum.rotation.x = -(fastMove / spR);
           const earWorldZ = fastZ + spEarLocalZ + fastMove;
           const spLen = Math.max(0.04, Math.abs(earWorldZ - spZ));
@@ -1845,9 +1997,9 @@ export function buildEntrances(M) {
           // Physically Coupled 4-Bar Unlock Linkage:
           // Clutch Vane A pushes Unlock Pickup Roller (+dir) -> Bellcrank rotates (-dir * 0.36 * u) ->
           // Pull-Arm drops DOWN -> Vertical Tie-Rod pulls Latch Arm Heel DOWN ->
-          // Interlock Latch Hook & Copper DS Bridge lift cleanly UP (+dir * 0.50 * u) off Keeper & Stationary DS Prongs!
+          // Interlock Latch Hook Jaw & Copper DS Bridge lift cleanly UP (+dir * 0.54 * u) off Keeper & Stationary DS Prongs!
           const bellTheta = -dir * 0.36 * u;
-          const hookTheta = dir * 0.50 * u;
+          const hookTheta = dir * 0.54 * u;
           pickLever.rotation.x = bellTheta;
           hookPivot.rotation.x = hookTheta;
 

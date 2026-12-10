@@ -24,7 +24,7 @@ Interactive **Three.js WebGL2 Architectural Darkroom PBR** explorer, **78-second
   - **Target 2027 Non-Proprietary Modernization (`Sheet M-01` / `RFB EB-ELEV-CDF-2026`):** Live toggle & phased film reveal converting legacy proprietary cabinets into non-proprietary open controls (MCE / GAL / Smartrise + Yaskawa / KEB) while adding **ASME A17.1 Rope Grippers (UCMP)** and **CEDES APS** absolute magnetic tape and retaining healthy 18ATF iron, motors, governors, AT400 operators, and 2015 Innovation `WD1001 Rev L` COPs.
 - **Interactive Showcase Web App (`public/index.html`):**
   - 1080p30 **4:26 Hero 3D Film** with ElevenLabs v4 narration, loudnorm-leveled mechanical foley SFX (`-16 LUFS`), proportional 8-chapter timestamp scrub bar, shareable `?t=` deep-links, WebVTT captions/chapters, and a **60fps word-synchronized highlighted transcript** (search, chapter pills, auto-follow, click-any-word seek).
-  - Embedded **12-Stage Interactive WebGL2 Explorer** (`/bank-3d.html`) with OrbitControls, click-to-inspect Dec 2026 spec cards (including 6 dedicated door/opener sub-assemblies), `Target 2027 Mod` toggle, and `Circuits` toggle.
+  - Embedded **12-Stage Interactive WebGL2 Explorer** (`/bank-3d.html`) with OrbitControls, click-to-inspect Dec 2026 spec cards (including **8** dedicated door/opener sub-assemblies), `Door Cycle: 1× / 0.4× Slow / PAUSED` speed control on Stages 06 & 07, instant `postMessage` stage switching, `Target 2027 Mod` toggle, and `Circuits` toggle.
   - **78-Second 12-Stage 1080p PBR Tour** (`/media/elevators-tour.mp4`) with clickable WebP keyframe cards.
 
 ---

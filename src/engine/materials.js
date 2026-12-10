@@ -234,44 +234,52 @@ export function createMaterials() {
     ctx.fillRect(0, h * 0.56, w, h * 0.1);
   }, { repeat: [7, 1], colorSpace: THREE.SRGBColorSpace });
 
-  // 9. Otis AT400 DOCB / RDOCB Electronic Door Controller Faceplate
-  const docbFaceTex = makeCanvasTexture(512, 320, (ctx, w, h) => {
-    ctx.fillStyle = "#1b212c";
-    ctx.fillRect(0, 0, w, h);
-    // Brushed aluminum outer bezel
-    ctx.strokeStyle = "#8a96a8";
-    ctx.lineWidth = 10;
-    ctx.strokeRect(5, 5, w - 10, h - 10);
-    // Otis Blue top specification banner
-    ctx.fillStyle = "#1a5696";
-    ctx.fillRect(16, 16, w - 32, 62);
-    ctx.fillStyle = "#f2f1ec";
-    ctx.font = "bold 30px monospace";
-    ctx.fillText("OTIS  AT400  DOCB", 34, 58);
-    // Spec strip
-    ctx.fillStyle = "#d4a24c";
-    ctx.font = "bold 18px monospace";
-    ctx.fillText("110 VDC CLOSED-LOOP  |  80-81 / 50-51", 34, 112);
-    // Cooling louver slots
-    ctx.fillStyle = "#0e1218";
-    for (let i = 0; i < 6; i++) {
-      ctx.fillRect(34, 134 + i * 16, 260, 8);
-    }
-    // High-voltage caution plate on right
-    ctx.fillStyle = "#e6b830";
-    ctx.fillRect(322, 134, 152, 92);
-    ctx.fillStyle = "#14161a";
-    ctx.font = "bold 20px monospace";
-    ctx.fillText("110 VDC", 354, 174);
-    ctx.font = "15px monospace";
-    ctx.fillText("DOOR CTRL", 352, 204);
-    // Bottom terminal legend strip
-    ctx.fillStyle = "#2b3444";
-    ctx.fillRect(22, 248, w - 44, 48);
-    ctx.fillStyle = "#cdd4e0";
-    ctx.font = "16px monospace";
-    ctx.fillText("PWR   RUN   DOL   DCL   82-83 IR", 36, 278);
-  }, { colorSpace: THREE.SRGBColorSpace });
+  // 9. Otis AT400 DOCB / RDOCB Electronic Door Controller Faceplate (dedicated front & rear labels!)
+  function makeDocbFaceTex(isRear) {
+    return makeCanvasTexture(512, 320, (ctx, w, h) => {
+      ctx.fillStyle = "#1b212c";
+      ctx.fillRect(0, 0, w, h);
+      // Brushed aluminum outer bezel
+      ctx.strokeStyle = "#8a96a8";
+      ctx.lineWidth = 10;
+      ctx.strokeRect(5, 5, w - 10, h - 10);
+      // Otis Blue top specification banner
+      ctx.fillStyle = "#1a5696";
+      ctx.fillRect(16, 16, w - 32, 62);
+      ctx.fillStyle = "#f2f1ec";
+      ctx.font = "bold 30px monospace";
+      ctx.fillText(isRear ? "OTIS  AT400  RDOCB" : "OTIS  AT400  DOCB", 28, 58);
+      // Spec strip
+      ctx.fillStyle = "#d4a24c";
+      ctx.font = "bold 18px monospace";
+      ctx.fillText(
+        isRear ? "110 VDC REAR 1R/2R  |  80-81 / 52" : "110 VDC CLOSED-LOOP |  80-81 / 50-51",
+        28,
+        112,
+      );
+      // Cooling louver slots
+      ctx.fillStyle = "#0e1218";
+      for (let i = 0; i < 6; i++) {
+        ctx.fillRect(34, 134 + i * 16, 260, 8);
+      }
+      // High-voltage caution plate on right
+      ctx.fillStyle = "#e6b830";
+      ctx.fillRect(322, 134, 152, 92);
+      ctx.fillStyle = "#14161a";
+      ctx.font = "bold 20px monospace";
+      ctx.fillText("110 VDC", 354, 174);
+      ctx.font = "15px monospace";
+      ctx.fillText(isRear ? "REAR CTRL" : "DOOR CTRL", 352, 204);
+      // Bottom terminal legend strip
+      ctx.fillStyle = "#2b3444";
+      ctx.fillRect(22, 248, w - 44, 48);
+      ctx.fillStyle = "#cdd4e0";
+      ctx.font = "16px monospace";
+      ctx.fillText(isRear ? "PWR   RUN   RDOL  RDCL  RGS 99-100" : "PWR   RUN   DOL   DCL   82-83 IR", 32, 278);
+    }, { colorSpace: THREE.SRGBColorSpace });
+  }
+  const docbFaceTex = makeDocbFaceTex(false);
+  const rdocbFaceTex = makeDocbFaceTex(true);
 
   // 10. Etched UL Fire-Rating Data Plate on Hoistway Door Backside
   const fireTagTex = makeCanvasTexture(256, 128, (ctx, w, h) => {
@@ -439,6 +447,23 @@ export function createMaterials() {
       map: docbFaceTex,
       roughness: 0.42,
       metalness: 0.32,
+    }),
+    rdocbFace: new THREE.MeshStandardMaterial({
+      color: 0xffffff,
+      map: rdocbFaceTex,
+      roughness: 0.42,
+      metalness: 0.32,
+    }),
+    sillAlum: new THREE.MeshStandardMaterial({
+      color: 0x8a95a6,
+      roughnessMap: brushedTex,
+      roughness: 0.54,
+      metalness: 0.72,
+    }),
+    sillGroove: new THREE.MeshStandardMaterial({
+      color: 0x12161f,
+      roughness: 0.86,
+      metalness: 0.16,
     }),
     fireTag: new THREE.MeshStandardMaterial({
       color: 0xffffff,

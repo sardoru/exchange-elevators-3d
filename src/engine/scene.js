@@ -102,15 +102,15 @@ export function createElevatorBankScene(canvas, opts = {}) {
   scene.add(pitLight);
 
   // Balanced 3-point architectural macro fill for Car 3's AT400 & Floor 13 Hall Door Backside (zero blown-out hotspots!)
-  const doorKeyLight = new THREE.PointLight(0xfff1dc, 14, 30, 1.5);
-  doorKeyLight.position.set(-2.4, LEVEL_Y["13"] + 10.6, CARS[2].zc + 3.2);
+  const doorKeyLight = new THREE.PointLight(0xfff1dc, 12, 30, 1.5);
+  doorKeyLight.position.set(-2.2, LEVEL_Y["13"] + 10.6, CARS[2].zc + 3.0);
   scene.add(doorKeyLight);
 
-  const doorRimFill = new THREE.PointLight(0xbcd8ff, 10, 26, 1.5);
-  doorRimFill.position.set(-2.8, LEVEL_Y["13"] + 5.2, CARS[2].zc - 3.6);
+  const doorRimFill = new THREE.PointLight(0xbcd8ff, 5.5, 28, 1.5);
+  doorRimFill.position.set(-4.2, LEVEL_Y["13"] + 5.4, CARS[2].zc - 3.6);
   scene.add(doorRimFill);
 
-  const at400TopLight = new THREE.PointLight(0xfff4e0, 13, 24, 1.5);
+  const at400TopLight = new THREE.PointLight(0xfff4e0, 12, 24, 1.5);
   at400TopLight.position.set(6.4, LEVEL_Y["13"] + 11.4, CARS[2].zc + 1.8);
   scene.add(at400TopLight);
 

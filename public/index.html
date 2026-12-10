@@ -1002,7 +1002,11 @@
           b.className = "btn" + (idx === 7 ? " amber" : idx === 11 ? " cyan" : "");
           b.textContent = label;
           b.addEventListener("click", () => {
-            bankIframe.src = `/bank-3d.html?embed=1#step${idx}`;
+            if (bankIframe.contentWindow) {
+              bankIframe.contentWindow.postMessage({ type: "elevator-anatomy:goto", step: idx }, "*");
+            } else {
+              bankIframe.src = `/bank-3d.html?embed=1#step${idx}`;
+            }
             stageChips.querySelectorAll(".btn").forEach((el) => el.classList.remove("active"));
             b.classList.add("active");
           });
