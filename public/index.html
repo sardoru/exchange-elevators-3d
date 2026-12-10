@@ -1,0 +1,1058 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Exchange Building Elevators 1, 2 &amp; 3 — 3D PBR Architecture, Door Mechanics &amp; Modernization</title>
+    <meta
+      name="description"
+      content="Interactive 12-stage 3D PBR elevator bank, hoistway hall-door backside rig (AT400 opener, belt tensioner, spirator closer, 2:1 relating cable &amp; interlock), and 4:26 narrated 3D film for The Exchange Building in Downtown Memphis."
+    />
+    <meta name="theme-color" content="#0b0d12" />
+
+    <!-- Favicons & Web App Manifest -->
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+
+    <!-- OpenGraph / Twitter Share Card (1200x630) -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Exchange Building Elevators · 3D Architecture" />
+    <meta property="og:title" content="Exchange Building Elevators 1, 2 &amp; 3 — 3D PBR Architecture &amp; Door Mechanics" />
+    <meta
+      property="og:description"
+      content="Explore all three Otis Elevonic E311VF passenger elevators in 3D PBR: Level 21 18ATF machines, open E311VF cabinets, AT400 opener &amp; hall-door backside hardware, 500 FPM kinematics, and Target 2027 open modernization."
+    />
+    <meta property="og:image" content="https://exchange-elevators-3d.vercel.app/og.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="The Exchange Building 21-story 3D PBR elevator bank, Level 21 18ATF machines, and hoistway hall-door backside mechanism." />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Exchange Building Elevators 1, 2 &amp; 3 — 3D PBR Architecture &amp; Door Mechanics" />
+    <meta
+      name="twitter:description"
+      content="Interactive 12-stage WebGL 3D bank, hall-door backside rig (AT400 belt tensioner, spirator closer, 2:1 relating sheave &amp; interlock), and 4:26 narrated 3D film."
+    />
+    <meta name="twitter:image" content="https://exchange-elevators-3d.vercel.app/og.png" />
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "VideoObject",
+        "name": "Exchange Building Elevators 1, 2 & 3 — 3D Architecture & Modernization",
+        "description": "4:26 architectural 3D PBR film of The Exchange Building's three Otis Elevonic E311VF passenger elevators in Downtown Memphis: 18ATF machines, 20 HP TAA20000E29 motors, E311VF cabinets, 500 FPM counterweight balance, AT400 door opener & hall-door backside mechanism, Basement pits, and Target 2027 non-proprietary modernization.",
+        "thumbnailUrl": "https://exchange-elevators-3d.vercel.app/og.png",
+        "uploadDate": "2026-12-10",
+        "duration": "PT4M26S",
+        "contentUrl": "https://exchange-elevators-3d.vercel.app/media/elevators-3d-v2.mp4"
+      }
+    </script>
+
+    <style>
+      @font-face { font-family: "Playfair Display"; src: url("/assets/fonts/playfair-display-600.woff2") format("woff2"); font-weight: 600; font-style: normal; font-display: swap; }
+      @font-face { font-family: "Inter"; src: url("/assets/fonts/inter.woff2") format("woff2"); font-weight: 400 700; font-style: normal; font-display: swap; }
+      @font-face { font-family: "JetBrains Mono"; src: url("/assets/fonts/jetbrains-mono-400.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
+
+      :root {
+        --bg: #0b0d12;
+        --bg-panel: #11151f;
+        --bg-card: rgba(16, 20, 30, 0.86);
+        --rule: rgba(142, 163, 191, 0.16);
+        --rule-brass: rgba(212, 162, 76, 0.36);
+        --ink: #f3f1ec;
+        --ink-soft: #c9d0dc;
+        --ink-muted: #8f99ad;
+        --brass: #d4a24c;
+        --brass-hi: #f2cc7c;
+        --cyan: #4ec3dc;
+        --cyan-hi: #7ae2f5;
+        --amber: #f09a36;
+        --coral: #e05a47;
+        --green: #4ae090;
+        --serif: "Playfair Display", Georgia, serif;
+        --sans: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+        --mono: "JetBrains Mono", ui-monospace, monospace;
+      }
+
+      * { box-sizing: border-box; margin: 0; padding: 0; }
+      html { scroll-behavior: smooth; background: var(--bg); color: var(--ink); }
+      body {
+        font-family: var(--sans);
+        background:
+          radial-gradient(ellipse 70% 45% at 75% 8%, rgba(30, 96, 166, 0.14), transparent 72%),
+          radial-gradient(ellipse 55% 40% at 12% 30%, rgba(212, 162, 76, 0.08), transparent 70%),
+          var(--bg);
+        color: var(--ink);
+        line-height: 1.55;
+        -webkit-font-smoothing: antialiased;
+        min-height: 100vh;
+      }
+      a { color: inherit; }
+
+      /* Subtle blueprint hairline background */
+      .blueprint-bg {
+        background-image:
+          linear-gradient(rgba(142, 163, 191, 0.035) 1px, transparent 1px),
+          linear-gradient(90deg, rgba(142, 163, 191, 0.035) 1px, transparent 1px);
+        background-size: 48px 48px;
+      }
+
+      .wrap { max-width: 1520px; margin: 0 auto; padding: 0 28px; }
+      @media (max-width: 720px) { .wrap { padding: 0 16px; } }
+
+      /* Sticky Top Bar */
+      header.topbar {
+        position: sticky; top: 0; z-index: 40;
+        background: rgba(11, 13, 18, 0.86);
+        backdrop-filter: blur(14px);
+        border-bottom: 1px solid var(--rule);
+      }
+      .topbar-in {
+        display: flex; align-items: center; justify-content: space-between;
+        gap: 16px; padding: 14px 0; flex-wrap: wrap;
+      }
+      .brand {
+        display: flex; align-items: center; gap: 12px; text-decoration: none;
+      }
+      .brand img { width: 36px; height: 36px; border-radius: 8px; display: block; }
+      .brand-k {
+        font-family: var(--mono); font-size: 11px; letter-spacing: 0.14em;
+        text-transform: uppercase; color: var(--brass);
+      }
+      .brand-t { font-family: var(--serif); font-size: 17px; color: var(--ink); }
+      nav.nav { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+      nav.nav a {
+        font-family: var(--mono); font-size: 11.5px; letter-spacing: 0.08em;
+        text-transform: uppercase; text-decoration: none;
+        padding: 7px 12px; border-radius: 6px; color: var(--ink-soft);
+        border: 1px solid transparent; transition: all 0.16s ease;
+      }
+      nav.nav a:hover { color: var(--ink); border-color: var(--rule-brass); background: rgba(212, 162, 76, 0.08); }
+      nav.nav a.cta {
+        color: #0b0d12; background: var(--brass); border-color: var(--brass); font-weight: 600;
+      }
+      nav.nav a.cta:hover { background: var(--brass-hi); border-color: var(--brass-hi); }
+
+      /* Hero Header */
+      .hero-head { padding: 48px 0 32px; border-bottom: 1px solid var(--rule); }
+      .hero-grid {
+        display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.9fr);
+        gap: 32px; align-items: end;
+      }
+      @media (max-width: 980px) { .hero-grid { grid-template-columns: 1fr; gap: 18px; } }
+      .kicker {
+        font-family: var(--mono); font-size: 12px; letter-spacing: 0.15em;
+        text-transform: uppercase; color: var(--brass);
+      }
+      h1 {
+        font-family: var(--serif); font-weight: 600;
+        font-size: clamp(2.1rem, 4.1vw, 3.55rem);
+        line-height: 1.06; letter-spacing: -0.015em; margin-top: 10px;
+      }
+      .hero-lead { color: var(--ink-soft); font-size: 15.5px; line-height: 1.6; }
+      .meta-strip {
+        display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px;
+      }
+      .pill {
+        font-family: var(--mono); font-size: 11.5px; letter-spacing: 0.06em;
+        padding: 5px 10px; border-radius: 5px;
+        background: rgba(17, 21, 31, 0.9);
+        border: 1px solid var(--rule); color: var(--ink-soft);
+      }
+      .pill.brass { border-color: var(--rule-brass); color: var(--brass-hi); }
+      .pill.cyan { border-color: rgba(78, 195, 220, 0.38); color: var(--cyan-hi); }
+
+      /* Sections */
+      section.block { padding: 48px 0; border-bottom: 1px solid var(--rule); }
+      .sec-hdr {
+        display: flex; align-items: flex-end; justify-content: space-between;
+        gap: 20px; flex-wrap: wrap; margin-bottom: 24px;
+      }
+      h2.sec-title {
+        font-family: var(--serif); font-weight: 600;
+        font-size: clamp(1.55rem, 2.5vw, 2.25rem); line-height: 1.15; margin-top: 6px;
+      }
+      .sec-sub { color: var(--ink-muted); font-size: 14px; max-width: 560px; }
+
+      /* Film Workspace: Video + Proportional Chapters + Word-Synced Transcript */
+      .workspace {
+        display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(320px, 0.85fr);
+        gap: 22px; align-items: start;
+      }
+      @media (max-width: 1120px) { .workspace { grid-template-columns: 1fr; } }
+
+      .screen-frame {
+        background: #06080c;
+        border: 1px solid var(--rule-brass);
+        border-radius: 10px; overflow: hidden;
+        box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+      }
+      .screen-frame video {
+        width: 100%; aspect-ratio: 16 / 9; display: block; background: #06080c;
+      }
+
+      /* Proportional Chapter Score Bar */
+      .score {
+        list-style: none; display: flex; gap: 4px; margin-top: 12px;
+      }
+      .score li { flex: var(--dur) 1 0; min-width: 14px; }
+      .seg-btn {
+        width: 100%; padding: 8px 0; border: 0; background: transparent; cursor: pointer;
+        display: block;
+      }
+      .seg {
+        display: block; height: 7px; border-radius: 99px; overflow: hidden;
+        background: rgba(142, 163, 191, 0.18); position: relative;
+        transition: height 0.14s ease, background 0.14s ease;
+      }
+      .seg-btn:hover .seg, .seg-btn[aria-current="true"] .seg { height: 10px; background: rgba(142, 163, 191, 0.28); }
+      .seg-fill {
+        position: absolute; inset: 0; transform-origin: left center;
+        transform: scaleX(var(--p, 0));
+        background: var(--c, var(--brass));
+      }
+
+      .readout {
+        margin-top: 10px; padding: 12px 16px;
+        background: var(--bg-card); border: 1px solid var(--rule); border-radius: 8px;
+        display: flex; align-items: center; justify-content: space-between;
+        gap: 14px; flex-wrap: wrap;
+      }
+      .readout-l { display: flex; align-items: center; gap: 10px; min-width: 0; flex: 1; }
+      .dot-ind { width: 9px; height: 9px; border-radius: 50%; flex-shrink: 0; }
+      .tnum { font-family: var(--mono); font-variant-numeric: tabular-nums; }
+      .ch-tag {
+        font-family: var(--mono); font-size: 11px; padding: 2px 7px; border-radius: 4px;
+        border: 1px solid currentColor; flex-shrink: 0;
+      }
+      .readout-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+
+      .btn {
+        appearance: none; cursor: pointer;
+        font-family: var(--mono); font-size: 11.5px; letter-spacing: 0.05em;
+        padding: 7px 12px; border-radius: 6px;
+        background: rgba(18, 23, 34, 0.92); color: var(--ink);
+        border: 1px solid var(--rule); text-decoration: none;
+        display: inline-flex; align-items: center; gap: 6px;
+        transition: all 0.15s ease;
+      }
+      .btn:hover { border-color: var(--brass); color: var(--brass-hi); }
+      .btn.cyan { border-color: rgba(78, 195, 220, 0.45); color: var(--cyan-hi); }
+      .btn.amber { border-color: rgba(240, 154, 54, 0.48); color: var(--amber); }
+      .btn.active { background: rgba(78, 195, 220, 0.16); border-color: var(--cyan); color: var(--cyan-hi); }
+
+      /* Chapter Cards below player */
+      .chapters-grid {
+        margin-top: 16px;
+        display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px;
+      }
+      @media (max-width: 720px) { .chapters-grid { grid-template-columns: 1fr; } }
+      .ch-row {
+        display: flex; align-items: center; justify-content: space-between; gap: 10px;
+        padding: 10px 12px; border-radius: 7px;
+        background: var(--bg-card); border: 1px solid var(--rule);
+        transition: border-color 0.15s ease, background 0.15s ease;
+      }
+      .ch-row.is-active {
+        border-color: var(--c, var(--brass));
+        background: rgba(24, 30, 44, 0.96);
+      }
+      .ch-row-btn {
+        background: none; border: 0; color: inherit; text-align: left; cursor: pointer;
+        display: flex; align-items: baseline; gap: 10px; min-width: 0; flex: 1;
+      }
+      .ch-time { font-family: var(--mono); font-size: 12px; color: var(--brass-hi); flex-shrink: 0; }
+      .ch-name { font-size: 13px; font-weight: 500; color: var(--ink); }
+      .ch-desc { font-size: 11.5px; color: var(--ink-muted); margin-top: 2px; display: block; }
+
+      /* Synchronized Highlighted Transcript Panel */
+      .tr-shell {
+        background: var(--bg-panel); border: 1px solid var(--rule); border-radius: 10px;
+        display: flex; flex-direction: column; height: 670px; overflow: hidden;
+      }
+      @media (max-width: 1120px) { .tr-shell { height: 480px; } }
+      .tr-head { padding: 14px 16px 12px; border-bottom: 1px solid var(--rule); }
+      .tr-head-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+      .tr-search {
+        width: 100%; margin-top: 10px; padding: 8px 11px; border-radius: 6px;
+        background: #0a0d14; color: var(--ink); border: 1px solid rgba(142, 163, 191, 0.24);
+        font-family: var(--sans); font-size: 13px;
+      }
+      .tr-search:focus { outline: none; border-color: var(--cyan); }
+      .tr-pills { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 9px; }
+      .tr-pill {
+        font-family: var(--mono); font-size: 10.5px; padding: 3px 7px; border-radius: 4px;
+        background: #0a0d14; color: var(--ink-muted); border: 1px solid #283246; cursor: pointer;
+      }
+      .tr-pill.on { background: var(--cyan); color: #0a0d14; border-color: var(--cyan); font-weight: 600; }
+
+      .tr-body { flex: 1; overflow-y: auto; padding: 10px 12px; display: flex; flex-direction: column; gap: 8px; }
+      .cue {
+        padding: 10px 12px; border-radius: 7px;
+        background: rgba(11, 13, 18, 0.65); border: 1px solid transparent;
+        transition: border-color 0.15s ease, background 0.15s ease;
+      }
+      .cue.is-active {
+        border-color: var(--c, var(--brass));
+        background: rgba(22, 28, 42, 0.92);
+      }
+      .cue-meta { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 5px; }
+      .cue-time-btn {
+        background: none; border: 0; font-family: var(--mono); font-size: 11.5px;
+        color: var(--brass-hi); cursor: pointer; padding: 0;
+      }
+      .cue-tag { font-family: var(--mono); font-size: 10.5px; letter-spacing: 0.06em; }
+      .cue-text { font-size: 13px; line-height: 1.62; color: var(--ink-soft); }
+      .wd { cursor: pointer; border-radius: 3px; padding: 0 1px; transition: background 0.08s, color 0.08s; }
+      .wd:hover { color: var(--ink); background: rgba(255, 255, 255, 0.08); }
+      .wd.is-now { background: var(--brass); color: #090b10; font-weight: 600; }
+      .wd.is-spoken { color: var(--ink); }
+      .wd.is-match { background: rgba(78, 195, 220, 0.28); color: var(--cyan-hi); }
+
+      /* Interactive 3D Bank Embed */
+      .stage-chips { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 14px; }
+      .embed-frame {
+        position: relative; width: 100%; height: 700px;
+        border-radius: 10px; overflow: hidden;
+        border: 1px solid var(--rule-brass);
+        background: #0b0d12;
+        box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+      }
+      @media (max-width: 780px) { .embed-frame { height: 520px; } }
+      .embed-frame iframe { width: 100%; height: 100%; border: 0; display: block; }
+
+      /* 12-Stage Tour Gallery */
+      .tour-layout {
+        display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1.15fr);
+        gap: 22px; align-items: start;
+      }
+      @media (max-width: 1060px) { .tour-layout { grid-template-columns: 1fr; } }
+      .stills-grid {
+        display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px;
+      }
+      @media (max-width: 640px) { .stills-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+      .still-card {
+        background: var(--bg-panel); border: 1px solid var(--rule); border-radius: 8px;
+        overflow: hidden; cursor: pointer; text-align: left; color: inherit;
+        transition: border-color 0.16s ease, transform 0.16s ease;
+        padding: 0;
+      }
+      .still-card:hover, .still-card.is-active { border-color: var(--brass); transform: translateY(-2px); }
+      .still-card img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; display: block; }
+      .still-cap { padding: 7px 9px; }
+      .still-num { font-family: var(--mono); font-size: 10.5px; color: var(--brass); display: flex; justify-content: space-between; }
+      .still-t { font-size: 12px; font-weight: 500; color: var(--ink); margin-top: 2px; line-height: 1.3; }
+
+      /* Verified Engineering Specs Cards & Table */
+      .cards-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+      @media (max-width: 960px) { .cards-3 { grid-template-columns: 1fr; } }
+      .spec-card {
+        background: var(--bg-card); border: 1px solid var(--rule); border-radius: 10px;
+        padding: 20px; display: flex; flex-direction: column; gap: 12px;
+      }
+      .spec-card h3 { font-family: var(--serif); font-size: 20px; color: var(--ink); }
+      .spec-ul { list-style: none; display: flex; flex-direction: column; gap: 7px; font-size: 13.5px; color: var(--ink-soft); }
+      .spec-ul li { padding-left: 14px; position: relative; }
+      .spec-ul li::before {
+        content: ""; position: absolute; left: 0; top: 8px;
+        width: 5px; height: 5px; border-radius: 50%; background: var(--brass);
+      }
+
+      .spec-table-wrap { overflow-x: auto; margin-top: 24px; border: 1px solid var(--rule); border-radius: 10px; }
+      table.spec-table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+      table.spec-table th, table.spec-table td {
+        text-align: left; padding: 12px 16px; border-bottom: 1px solid var(--rule);
+      }
+      table.spec-table th {
+        font-family: var(--mono); font-size: 11px; letter-spacing: 0.1em;
+        text-transform: uppercase; color: var(--brass); background: rgba(17, 21, 31, 0.9);
+      }
+      table.spec-table tr:last-child td { border-bottom: 0; }
+      table.spec-table td { color: var(--ink-soft); }
+      table.spec-table td strong { color: var(--ink); }
+
+      footer.foot {
+        padding: 36px 0 54px; color: var(--ink-muted); font-size: 13px;
+      }
+      .foot-grid { display: flex; justify-content: space-between; gap: 24px; flex-wrap: wrap; }
+      .notice { max-width: 720px; font-size: 12.5px; line-height: 1.6; color: var(--ink-muted); }
+    </style>
+  </head>
+
+  <body class="blueprint-bg">
+    <header class="topbar">
+      <div class="wrap topbar-in">
+        <a href="#top" class="brand">
+          <img src="/favicon.svg" alt="Exchange Building 3-Shaft Emblem" />
+          <div>
+            <div class="brand-k">The Exchange Building · Memphis, TN</div>
+            <div class="brand-t">Elevators 1, 2 &amp; 3 — 3D Architecture</div>
+          </div>
+        </a>
+        <nav class="nav" aria-label="Primary navigation">
+          <a href="#film">3D Film</a>
+          <a href="#explorer">Interactive 3D</a>
+          <a href="#tour">12-Stage Tour</a>
+          <a href="#specs">Dec 2026 Specs</a>
+          <a href="/bank-3d.html" class="cta">Launch Fullscreen 3D ↗</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="top">
+      <!-- Hero Title & Facts -->
+      <section class="hero-head">
+        <div class="wrap">
+          <div class="hero-grid">
+            <div>
+              <div class="kicker">9 North Second Street · Otis Units 507392 / 507393 / 507394</div>
+              <h1>Three Otis traction elevators — every machine, door interlock &amp; circuit in 3D PBR.</h1>
+              <div class="meta-strip">
+                <span class="pill brass">21 Stories · Light-Court Aligned Core</span>
+                <span class="pill brass">Otis 18ATF · 20 HP · 500 FPM</span>
+                <span class="pill cyan">AT400 Opener &amp; Door Backside Rig</span>
+                <span class="pill cyan">Target 2027 Open Modernization</span>
+              </div>
+            </div>
+            <p class="hero-lead">
+              Built from the Exchange Building's 2012 rootARCH CAD survey, as-built Otis ADA21290T wiring prints, M-4-3-1 drive backup, 2015 Innovation WD1001 Rev L COP schematic, and December 2026 machine-room audit — pairing a 4:26 narrated 3D PBR film with a live interactive 12-stage WebGL explorer.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 1: 4:26 Hero 3D Film + Proportional Chapters + Synchronized Highlighted Transcript -->
+      <section id="film" class="block">
+        <div class="wrap">
+          <div class="sec-hdr">
+            <div>
+              <div class="kicker">Featured 1080p PBR Film · 4:26 · 8 Chapters</div>
+              <h2 class="sec-title">Continuous 3D Camera Flight &amp; Synchronized Transcript</h2>
+            </div>
+            <p class="sec-sub">
+              One continuous deterministic Three.js WebGL2 camera flies from the 21-story Beaux-Arts shell into Level 21, inside Car 1's open E311VF cabinet, down the mid-tower hoistway, inside the shaft behind Floor 13's hall doors, down into Car 2's Basement pit, and back to Level 21 for Target 2027 modernization.
+            </p>
+          </div>
+
+          <div class="workspace">
+            <div>
+              <div class="screen-frame">
+                <video
+                  id="hero-video"
+                  src="/media/elevators-3d-v2.mp4"
+                  poster="/media/hero-poster.jpg"
+                  controls
+                  playsinline
+                  preload="metadata"
+                  aria-label="Exchange Building Elevators 1, 2 and 3 — 3D Architecture and Modernization Film"
+                >
+                  <track kind="captions" src="/media/elevators-3d-v2.en.vtt" srclang="en" label="English captions" />
+                  <track kind="chapters" src="/media/elevators-3d-v2-chapters.vtt" srclang="en" label="Chapters" default />
+                </video>
+              </div>
+
+              <nav aria-label="Film timestamp chapters">
+                <ol id="score" class="score"></ol>
+              </nav>
+
+              <div class="readout">
+                <div class="readout-l">
+                  <span id="rd-dot" class="dot-ind" style="background: var(--brass)"></span>
+                  <span id="rd-time" class="tnum" style="font-size: 12.5px; color: var(--brass-hi)">0:00</span>
+                  <span id="rd-tag" class="ch-tag" style="color: var(--brass)">C01 · BANK</span>
+                  <span id="rd-title" style="font-size: 13.5px; color: var(--ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis">Three cars, one open shaft</span>
+                </div>
+                <div class="readout-actions">
+                  <button id="btn-copy-now" class="btn" type="button">Copy link</button>
+                  <button id="btn-jump-doors" class="btn amber" type="button">▶ Door Backside (2:28)</button>
+                  <button id="btn-jump-mod" class="btn cyan" type="button">▶ 2027 Mod (3:35)</button>
+                  <a href="/media/elevators-3d-v2.mp4" target="_blank" rel="noopener noreferrer" class="btn">MP4 ↗</a>
+                </div>
+              </div>
+
+              <div id="chapters-grid" class="chapters-grid"></div>
+            </div>
+
+            <!-- Live Word-Synced Transcript -->
+            <aside class="tr-shell" aria-label="Synchronized highlighted transcript">
+              <div class="tr-head">
+                <div class="tr-head-top">
+                  <div>
+                    <span class="kicker" style="color: var(--cyan-hi)">Highlighted Transcript</span>
+                    <span id="tr-count" class="tnum" style="font-size: 11px; color: var(--ink-muted); margin-left: 8px"></span>
+                  </div>
+                  <button id="btn-follow" class="btn active" type="button" style="padding: 4px 8px; font-size: 10.5px">Auto-follow: ON</button>
+                </div>
+                <input
+                  id="tr-search"
+                  class="tr-search"
+                  type="search"
+                  placeholder="Search parts &amp; circuits… (e.g. AT400, spirator, relating, 18ATF, E311VF)"
+                  aria-label="Search transcript"
+                />
+                <div id="tr-pills" class="tr-pills"></div>
+              </div>
+              <div id="tr-body" class="tr-body"></div>
+            </aside>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 2: Interactive 3D PBR Bank Explorer -->
+      <section id="explorer" class="block">
+        <div class="wrap">
+          <div class="sec-hdr">
+            <div>
+              <div class="kicker">Interactive WebGL2 · Click Any Part to Inspect Dec 2026 Specs</div>
+              <h2 class="sec-title">12-Stage Interactive 3D PBR Bank Explorer</h2>
+            </div>
+            <div style="display: flex; gap: 10px; flex-wrap: wrap">
+              <a href="/bank-3d.html" target="_blank" rel="noopener noreferrer" class="btn cyan">Open Fullscreen 3D ↗</a>
+            </div>
+          </div>
+
+          <div id="stage-chips" class="stage-chips"></div>
+          <div class="embed-frame">
+            <iframe
+              id="bank-iframe"
+              src="/bank-3d.html?embed=1#step0"
+              title="Interactive 3D PBR Elevator Bank Explorer"
+              loading="lazy"
+            ></iframe>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 3: 78-Second 12-Stage PBR Anatomy Tour & Stills -->
+      <section id="tour" class="block">
+        <div class="wrap">
+          <div class="sec-hdr">
+            <div>
+              <div class="kicker">1080p30 Step-by-Step Tour · 1:18 · 12 Stages</div>
+              <h2 class="sec-title">12-Stage PBR Anatomy Tour &amp; Keyframe Index</h2>
+            </div>
+            <p class="sec-sub">
+              Click any stage still to seek the 78-second PBR tour video directly to that assembly — including the full 10.5-second 5-phase hall-door backside cycle on Stage 07.
+            </p>
+          </div>
+
+          <div class="tour-layout">
+            <div>
+              <div class="screen-frame">
+                <video
+                  id="tour-video"
+                  src="/media/elevators-tour.mp4"
+                  poster="/media/tour/poster.webp"
+                  controls
+                  playsinline
+                  preload="metadata"
+                  aria-label="12-Stage 3D PBR Elevator Anatomy Tour Video"
+                ></video>
+              </div>
+              <div class="readout">
+                <div class="readout-l">
+                  <span class="dot-ind" style="background: var(--cyan)"></span>
+                  <span id="tour-readout" style="font-size: 13px; color: var(--ink)">Stage 00 · Three cars, one bank</span>
+                </div>
+                <a href="/media/elevators-tour.mp4" target="_blank" rel="noopener noreferrer" class="btn">Tour MP4 ↗</a>
+              </div>
+            </div>
+            <div id="stills-grid" class="stills-grid"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 4: Verified Dec 2026 Specs & Modernization Record -->
+      <section id="specs" class="block">
+        <div class="wrap">
+          <div class="sec-hdr">
+            <div>
+              <div class="kicker">Drawing Set EB-ELEV-E311VF-2026 · RFB EB-ELEV-CDF-2026</div>
+              <h2 class="sec-title">Verified Dec 2026 Survey &amp; Modernization Blueprint</h2>
+            </div>
+            <p class="sec-sub">
+              Every machine nameplate, drive rating, door hardware count, and terminal reference traces directly to the building's as-built prints and December 2026 machine-room survey.
+            </p>
+          </div>
+
+          <div class="cards-3">
+            <article class="spec-card">
+              <div class="kicker">Level 21 · Machine Room</div>
+              <h3>Otis 18ATF &amp; E311VF Controls</h3>
+              <ul class="spec-ul">
+                <li><strong>Geared Machines:</strong> 3× Otis 18ATF (TAB 20000A, Car 3 S/N 1420), 15 L synthetic oil, 1.6 A DC Class F spring-applied drum brake (Terms 119–120).</li>
+                <li><strong>Hoist Motors:</strong> 3× Otis TAA20000E29 · 20 HP / 14.6 kW · 380V 3Ph 4-Pole · 28A · 39 Hz · 1,164 RPM · 156 MGT blower (161–163) · 1024 PPR PVT encoder.</li>
+                <li><strong>Speed &amp; Governor:</strong> 500 FPM (2.54 m/s), 909 kg (~2,000 lb) duty; Type E-CAR governor trips at 610 FPM (1/2" 8×21 dry rope, O1S switch 114–115).</li>
+                <li><strong>Controllers:</strong> Elevonic E311VF (1995 / 2006 / 2012) · 3-coil TRL 208V→380V, 10 kHz IGBT DBSS (~540 VDC bus), 7× ceramic RDB coils, 1P–8P ring.</li>
+              </ul>
+            </article>
+
+            <article class="spec-card">
+              <div class="kicker" style="color: var(--amber)">Hoistway Backside · AT400 &amp; Interlocks</div>
+              <h3>Door Opener, Tensioners &amp; Safety Loop</h3>
+              <ul class="spec-ul">
+                <li><strong>Car-Top Door Opener:</strong> Otis AT400 110 VDC drive motor (Terms 80–81), toothed rubber drive belt, spring-loaded belt tensioner idler pulley, Lambda IR curtain (front all 3 + dual rear RDOCB on Car 3).</li>
+                <li><strong>Hall Door Backside:</strong> 2-speed staggered panels (36" clear), 4× hanger rollers &amp; 4× eccentric up-thrust rollers on dual tracks, sill gibs, 2:1 relating cable &amp; brass sheave, coiled spirator spring closer tensioner.</li>
+                <li><strong>Interlock &amp; Clutch:</strong> Twin car clutch vanes squeeze hall pickup rollers, lifting the hook off its keeper and breaking the hardwired 110 VAC DS contact.</li>
+                <li><strong>2015 Scope Counts:</strong> 36 interlocks · 36 spirators · 36 relating-cable sets · 140 rollers w/ eccentrics · 78 gibs · 4 AT400 operators.</li>
+              </ul>
+            </article>
+
+            <article class="spec-card">
+              <div class="kicker" style="color: var(--cyan-hi)">Sheet M-01 · RFB EB-ELEV-CDF-2026</div>
+              <h3>Target 2027 Non-Proprietary Mod</h3>
+              <ul class="spec-ul">
+                <li><strong>New Open Controls:</strong> Non-proprietary microprocessor controllers (MCE Motion 4000 / GAL Galaxy IV / Smartrise) + Yaskawa L1000A or KEB F5 VVVF drives with onboard LCD.</li>
+                <li><strong>Mandatory Safety &amp; Code:</strong> UL K-rated isolation transformer, ASME A17.1 Rope Gripper (UCMP), CEDES APS / ELGO absolute magnetic tape, NFPA 72 Simplex 4100 recall &amp; ADA LED lanterns.</li>
+                <li><strong>Retained Healthy Iron:</strong> 18ATF machines, 20 HP TAA20000E29 motors, Type E-CAR governors, AT400 operators, and 2015 Innovation WD1001 Rev L COPs (saving ~$25k/cab).</li>
+                <li><strong>1-Car-Offline Phasing:</strong> Phase 1 Car 1 (1995 EOL + temporary group-overlay bridge) → Phase 2 Car 2 (Basement) → Phase 3 Car 3 (dual 1R/2R).</li>
+              </ul>
+            </article>
+          </div>
+
+          <div class="spec-table-wrap">
+            <table class="spec-table">
+              <thead>
+                <tr>
+                  <th>Car / Otis Unit</th>
+                  <th>Stops &amp; Doors</th>
+                  <th>Controller / Year / Serial</th>
+                  <th>Group Ring Role</th>
+                  <th>Modernization Phase</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Car 1 · EL-1</strong><br /><span class="tnum">Unit 507392</span></td>
+                  <td>18 stops (1, 3–19 Front)</td>
+                  <td>ACA21290Y1 · 1995 · S/N 5559528 (EOL 31 yr)</td>
+                  <td>ELA Master Hub · 5P/7P hall risers (G1RS–G38RS) &amp; 8P ORS</td>
+                  <td><strong>Phase 1 (2027)</strong> — priority swap w/ temp OVL-1 bridge</td>
+                </tr>
+                <tr>
+                  <td><strong>Car 2 · EL-2</strong><br /><span class="tnum">Unit 507393</span></td>
+                  <td>19 stops (<strong>B</strong>, 1, 3–19 Front — Only Basement car)</td>
+                  <td>ACA21290BJ2 · 2006 · S/N 1350629</td>
+                  <td>ELB Mid-Car · SOM automatic failover pass-through</td>
+                  <td><strong>Phase 2 (2028)</strong> — resolves WO-1021 fire recall</td>
+                </tr>
+                <tr>
+                  <td><strong>Car 3 · EL-3</strong><br /><span class="tnum">Unit 507394</span></td>
+                  <td>19 stops (1, 3–19 Front + <strong>1R, 2R Rear</strong>)</td>
+                  <td>ACA21290BJ2 · 2012 · S/N 09591201</td>
+                  <td>Last Car · 2P(5–8) loopback &amp; CB7 fallback hall power</td>
+                  <td><strong>Phase 3 (2030+)</strong> — dual Front+Rear boards, spares donor</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="foot">
+      <div class="wrap foot-grid">
+        <div class="notice">
+          <strong style="color: var(--ink)">Engineering Scope &amp; Field Verification Notice:</strong> Compiled from The Exchange Building's 2012 rootARCH CAD survey, as-built Otis ADA21290T wiring prints, Unit 507392 M-4-3-1 drive parameters, 2014 Innovation WD1001 Rev L COP schematic, and December 2026 machine-room inspection. Unsurveyed mechanical dimensions (exact drive sheave pitch diameter, hoist rope count/size, pit depth, and buffer stroke) are drawn at nominal proportions and must be field-verified prior to work.
+        </div>
+        <div class="tnum" style="font-size: 11.5px; color: var(--ink-muted)">
+          THE EXCHANGE BUILDING · 9 N. SECOND ST, MEMPHIS, TN 38103<br />
+          THREE.JS WEBGL2 PBR · HYPERFRAMES · DEC 2026
+        </div>
+      </div>
+    </footer>
+
+    <script>
+      (async function () {
+        const CHAPTERS = [
+          { id: "c01-bank", num: "01", tag: "C01 · BANK", title: "Three cars, one open shaft", summary: "21-story West light-court aligned core, Car 2 Basement, Car 3 rear 1R/2R.", t: 0.0, dur: 27.15, color: "#d4a24c" },
+          { id: "c02-machine", num: "02", tag: "C02 · 18ATF", title: "Level 21 · Otis 18ATF traction machines", summary: "20 HP TAA20000E29 motors (380V / 39 Hz), 1.6 A DC brake lift, 610 FPM E-CAR governor.", t: 27.15, dur: 32.68, color: "#4ec3dc" },
+          { id: "c03-cabinet", num: "03", tag: "C03 · E311VF", title: "Inside the Otis E311VF controller", summary: "3-coil TRL 208V→380V, 10 kHz DBSS drive, 7× RDB heat coils, 1P–8P 3-car ring.", t: 59.83, dur: 36.44, color: "#f0c05a" },
+          { id: "c04-kinematics", num: "04", tag: "C04 · BALANCE", title: "The balance in motion", summary: "500 FPM traction physics: Car 3 climbs Floor 9 → 13 while counterweight glides past.", t: 96.27, dur: 25.64, color: "#5cd0b3" },
+          { id: "c05-doors-safety", num: "05", tag: "C05 · DOORS", title: "AT400 opener, hall door backside & safety chain", summary: "Belt & tensioner, rollers, 2:1 relating sheave, spirator closer, clutch → interlock hook/DS & 110V chain.", t: 121.91, dur: 74.76, color: "#f09a36" },
+          { id: "c06-pits", num: "06", tag: "C06 · PITS", title: "The pits below the shaft", summary: "Car 2 deepest Basement pit, BFS/CWBS oil buffers, weighted tail sheaves, PES & 7LS.", t: 196.67, dur: 17.96, color: "#e05a47" },
+          { id: "c07-modernization", num: "07", tag: "C07 · 2027 MOD", title: "Target 2027 non-proprietary modernization", summary: "Retain 18ATF/AT400/2015 COPs; add open controls, ASME A17.1 rope grippers & CEDES tape.", t: 214.63, dur: 36.2, color: "#4ec3dc" },
+          { id: "c08-outro", num: "08", tag: "C08 · EXPLORE", title: "Explore the 3D bank & schematics", summary: "Interactive 3D explorer and 9-sheet engineering blueprint recap.", t: 250.83, dur: 15.65, color: "#d4a24c" },
+        ];
+        const FILM_SEC = 266.48;
+
+        const TOUR_STAGES = [
+          { num: "00", title: "Three cars, one bank" },
+          { num: "01", title: "Hoistway & landings" },
+          { num: "02", title: "12 steel T-rails" },
+          { num: "03", title: "Otis 18ATF machines" },
+          { num: "04", title: "E311VF & E-CAR" },
+          { num: "05", title: "Ropes & counterweights" },
+          { num: "06", title: "Car sling & AT400 opener" },
+          { num: "07", title: "Hall door backside & interlock" },
+          { num: "08", title: "Car 3 rear doors (1R/2R)" },
+          { num: "09", title: "Pits & oil buffers" },
+          { num: "10", title: "Live 500 FPM trip" },
+          { num: "11", title: "Target 2027 Open Mod" },
+        ];
+
+        const clock = (sec) => `${Math.floor(sec / 60)}:${String(Math.floor(sec % 60)).padStart(2, "0")}`;
+        const fmtShare = (sec) => {
+          if (!Number.isFinite(sec) || sec <= 0) return "";
+          const c = Math.min(FILM_SEC - 0.1, Math.ceil(sec * 10) / 10);
+          return c.toFixed(1).replace(/\.0$/, "");
+        };
+        const parseT = (raw) => {
+          if (!raw) return null;
+          const s = raw.trim();
+          if (/^\d+(\.\d+)?$/.test(s)) return Number(s);
+          const m = s.match(/^(\d+):(\d{1,2})$/);
+          return m ? Number(m[1]) * 60 + Number(m[2]) : null;
+        };
+
+        const video = document.getElementById("hero-video");
+        const scoreEl = document.getElementById("score");
+        const chaptersGrid = document.getElementById("chapters-grid");
+        const trBody = document.getElementById("tr-body");
+        const trCount = document.getElementById("tr-count");
+        const trSearch = document.getElementById("tr-search");
+        const trPills = document.getElementById("tr-pills");
+        const btnFollow = document.getElementById("btn-follow");
+
+        const rdDot = document.getElementById("rd-dot");
+        const rdTime = document.getElementById("rd-time");
+        const rdTag = document.getElementById("rd-tag");
+        const rdTitle = document.getElementById("rd-title");
+        const btnCopyNow = document.getElementById("btn-copy-now");
+
+        let transcript = [];
+        let tourMeta = null;
+        try {
+          const [tRes, mRes] = await Promise.all([fetch("/media/transcript.json"), fetch("/media/tour/tour.json")]);
+          transcript = await tRes.json();
+          tourMeta = await mRes.json();
+        } catch (err) {
+          console.error("Failed loading metadata:", err);
+        }
+
+        let curT = 0;
+        let started = false;
+        let playing = false;
+        let peekIdx = null;
+        let autoFollow = true;
+        let query = "";
+        let filterScene = "ALL";
+        let lastActiveCueId = null;
+
+        function activeChapterIdx(t) {
+          let idx = 0;
+          for (let i = 0; i < CHAPTERS.length; i++) {
+            if (t >= CHAPTERS[i].t - 0.02) idx = i;
+          }
+          return idx;
+        }
+
+        function jumpFilm(sec) {
+          const clamped = Math.max(0, Math.min(FILM_SEC - 0.2, sec));
+          video.currentTime = clamped === 0 ? 0 : clamped + 0.04;
+          curT = video.currentTime;
+          started = true;
+          video.play().catch(() => {});
+          syncUI();
+        }
+
+        async function copyShare(sec, btnEl, idleText) {
+          const tStr = fmtShare(sec);
+          const base = `${location.origin}${location.pathname}`;
+          const url = tStr ? `${base}?t=${tStr}` : base;
+          try {
+            await navigator.clipboard.writeText(url);
+            btnEl.textContent = "Copied!";
+            setTimeout(() => (btnEl.textContent = idleText), 1800);
+          } catch {
+            btnEl.textContent = "Copy failed";
+            setTimeout(() => (btnEl.textContent = idleText), 1800);
+          }
+        }
+
+        // Build proportional score bar & chapter index
+        const segFills = [];
+        const segBtns = [];
+        const chRows = [];
+        CHAPTERS.forEach((c, i) => {
+          const li = document.createElement("li");
+          li.style.setProperty("--dur", c.dur);
+          const b = document.createElement("button");
+          b.type = "button";
+          b.className = "seg-btn";
+          b.style.setProperty("--c", c.color);
+          b.setAttribute("aria-label", `${c.num} ${c.title} at ${clock(c.t)}`);
+          b.innerHTML = `<span class="seg"><span class="seg-fill"></span></span>`;
+          b.addEventListener("click", () => jumpFilm(c.t));
+          b.addEventListener("pointerenter", () => { peekIdx = i; syncUI(); });
+          b.addEventListener("pointerleave", () => { peekIdx = null; syncUI(); });
+          li.appendChild(b);
+          scoreEl.appendChild(li);
+          segBtns.push(b);
+          segFills.push(b.querySelector(".seg-fill"));
+
+          const row = document.createElement("div");
+          row.className = "ch-row";
+          row.style.setProperty("--c", c.color);
+          row.innerHTML = `
+            <button type="button" class="ch-row-btn">
+              <span class="ch-time">${clock(c.t)}</span>
+              <span>
+                <span class="ch-name">${c.num} · ${c.title}</span>
+                <span class="ch-desc">${c.summary}</span>
+              </span>
+            </button>
+            <button type="button" class="btn" style="padding:4px 8px;font-size:10.5px;">Link</button>
+          `;
+          row.querySelector(".ch-row-btn").addEventListener("click", () => jumpFilm(c.t));
+          const linkBtn = row.querySelectorAll("button")[1];
+          linkBtn.addEventListener("click", () => copyShare(c.t, linkBtn, "Link"));
+          chaptersGrid.appendChild(row);
+          chRows.push(row);
+        });
+
+        // Transcript filter pills
+        const pillItems = [{ id: "ALL", label: "ALL" }, ...CHAPTERS.map((c) => ({ id: c.id, label: c.tag.split(" · ")[0] }))];
+        pillItems.forEach((p) => {
+          const b = document.createElement("button");
+          b.type = "button";
+          b.className = "tr-pill" + (p.id === "ALL" ? " on" : "");
+          b.textContent = p.label;
+          b.addEventListener("click", () => {
+            filterScene = p.id;
+            trPills.querySelectorAll(".tr-pill").forEach((el) => el.classList.remove("on"));
+            b.classList.add("on");
+            renderTranscript();
+          });
+          trPills.appendChild(b);
+        });
+
+        let cueNodes = new Map();
+        function renderTranscript() {
+          const q = query.trim().toLowerCase();
+          const list = transcript.filter((cue) => {
+            if (filterScene !== "ALL" && cue.sceneId !== filterScene) return false;
+            if (!q) return true;
+            return cue.text.toLowerCase().includes(q) || cue.chapter.toLowerCase().includes(q) || cue.tag.toLowerCase().includes(q);
+          });
+          trCount.textContent = `${list.length}/${transcript.length} passages`;
+          trBody.innerHTML = "";
+          cueNodes.clear();
+
+          if (!list.length) {
+            trBody.innerHTML = `<div style="padding:28px;text-align:center;color:var(--ink-muted);font-size:13px;">No passages match "${query.trim()}".</div>`;
+            return;
+          }
+
+          list.forEach((cue) => {
+            const div = document.createElement("div");
+            div.className = "cue";
+            div.style.setProperty("--c", cue.color);
+            const meta = document.createElement("div");
+            meta.className = "cue-meta";
+            meta.innerHTML = `
+              <div style="display:flex;align-items:center;gap:8px;">
+                <button type="button" class="cue-time-btn tnum">${clock(cue.start)}</button>
+                <span class="cue-tag" style="color:${cue.color}">${cue.tag}</span>
+              </div>
+              <button type="button" class="btn" style="padding:2px 7px;font-size:10px;">Link</button>
+            `;
+            meta.querySelector(".cue-time-btn").addEventListener("click", () => jumpFilm(cue.start));
+            const lBtn = meta.querySelectorAll("button")[1];
+            lBtn.addEventListener("click", () => copyShare(cue.start, lBtn, "Link"));
+
+            const p = document.createElement("p");
+            p.className = "cue-text";
+            const wdEls = [];
+            cue.words.forEach((wd) => {
+              const span = document.createElement("span");
+              span.className = "wd" + (q && wd.w.toLowerCase().includes(q) ? " is-match" : "");
+              span.textContent = wd.w;
+              span.addEventListener("click", () => jumpFilm(wd.s));
+              p.appendChild(span);
+              p.appendChild(document.createTextNode(" "));
+              wdEls.push({ el: span, s: wd.s, e: wd.e });
+            });
+            div.appendChild(meta);
+            div.appendChild(p);
+            trBody.appendChild(div);
+            cueNodes.set(cue.id, { div, cue, wdEls });
+          });
+          syncUI();
+        }
+
+        function findActiveCue(t) {
+          if (!started || !transcript.length) return null;
+          const chId = CHAPTERS[activeChapterIdx(t)].id;
+          const inScene = transcript.filter((c) => c.sceneId === chId);
+          for (let i = inScene.length - 1; i >= 0; i--) {
+            if (t >= inScene[i].start - 0.04) return inScene[i].id;
+          }
+          return inScene[0]?.id || null;
+        }
+
+        function syncUI() {
+          const chIdx = activeChapterIdx(curT);
+          const shown = peekIdx !== null ? peekIdx : chIdx;
+          const ch = CHAPTERS[shown];
+          rdDot.style.background = ch.color;
+          rdTime.textContent = clock(ch.t);
+          rdTag.textContent = ch.tag;
+          rdTag.style.color = ch.color;
+          rdTitle.textContent = ch.title;
+          btnCopyNow.textContent = started && curT >= 1 ? `Copy at ${clock(curT)}` : "Copy link";
+
+          CHAPTERS.forEach((c, i) => {
+            const p = Math.min(1, Math.max(0, (curT - c.t) / c.dur));
+            segFills[i].style.setProperty("--p", p.toFixed(4));
+            segBtns[i].setAttribute("aria-current", started && i === chIdx ? "true" : "false");
+            chRows[i].classList.toggle("is-active", started && i === chIdx);
+          });
+
+          const actId = findActiveCue(curT);
+          for (const [id, entry] of cueNodes.entries()) {
+            const isAct = id === actId;
+            entry.div.classList.toggle("is-active", isAct);
+            let activeWordIdx = -1;
+            if (isAct) {
+              const ws = entry.wdEls;
+              for (let i = 0; i < ws.length; i++) {
+                if (curT >= ws[i].s && curT < ws[i].e) { activeWordIdx = i; break; }
+              }
+              if (activeWordIdx === -1) {
+                for (let i = ws.length - 1; i >= 0; i--) {
+                  if (curT >= ws[i].s - 0.03 && curT <= ws[i].e + 0.12) { activeWordIdx = i; break; }
+                }
+              }
+            }
+            entry.wdEls.forEach((w, idx) => {
+              w.el.classList.toggle("is-now", isAct && idx === activeWordIdx);
+              w.el.classList.toggle("is-spoken", isAct && activeWordIdx >= 0 && idx < activeWordIdx);
+            });
+          }
+
+          if (autoFollow && actId && actId !== lastActiveCueId && !query.trim() && filterScene === "ALL") {
+            const node = cueNodes.get(actId);
+            if (node) {
+              const boxR = trBody.getBoundingClientRect();
+              const elR = node.div.getBoundingClientRect();
+              trBody.scrollTo({ top: Math.max(0, trBody.scrollTop + (elR.top - boxR.top) - 16), behavior: "smooth" });
+            }
+          }
+          lastActiveCueId = actId;
+        }
+
+        function rafTick() {
+          if (!playing) return;
+          curT = video.currentTime;
+          syncUI();
+          requestAnimationFrame(rafTick);
+        }
+        video.addEventListener("play", () => { started = true; playing = true; requestAnimationFrame(rafTick); });
+        video.addEventListener("pause", () => { playing = false; curT = video.currentTime; syncUI(); });
+        video.addEventListener("ended", () => { playing = false; syncUI(); });
+        video.addEventListener("timeupdate", () => {
+          curT = video.currentTime;
+          if (curT > 0) started = true;
+          if (!playing) syncUI();
+        });
+        video.addEventListener("seeked", () => {
+          curT = video.currentTime;
+          if (curT > 0) started = true;
+          syncUI();
+        });
+
+        btnCopyNow.addEventListener("click", () => copyShare(started ? curT : null, btnCopyNow, btnCopyNow.textContent));
+        document.getElementById("btn-jump-doors").addEventListener("click", () => jumpFilm(148.0));
+        document.getElementById("btn-jump-mod").addEventListener("click", () => jumpFilm(214.63));
+        btnFollow.addEventListener("click", () => {
+          autoFollow = !autoFollow;
+          btnFollow.classList.toggle("active", autoFollow);
+          btnFollow.textContent = autoFollow ? "Auto-follow: ON" : "Auto-follow: OFF";
+        });
+        trSearch.addEventListener("input", (e) => { query = e.target.value; renderTranscript(); });
+
+        // Support ?t= deep-links on page load
+        const initT = parseT(new URLSearchParams(location.search).get("t"));
+        if (initT !== null && initT > 0 && initT <= FILM_SEC) {
+          const apply = () => {
+            video.currentTime = Math.min(FILM_SEC - 0.15, initT + 0.04);
+            curT = video.currentTime;
+            started = true;
+            syncUI();
+          };
+          if (video.readyState >= 1) apply();
+          else video.addEventListener("loadedmetadata", apply, { once: true });
+        }
+
+        renderTranscript();
+
+        // Build Interactive 3D Stage Jump Chips
+        const stageChips = document.getElementById("stage-chips");
+        const bankIframe = document.getElementById("bank-iframe");
+        const quickStages = [
+          [0, "00 · 21F Bank Core"],
+          [3, "03 · 18ATF Machines"],
+          [4, "04 · E311VF Cabinet"],
+          [6, "06 · AT400 Opener"],
+          [7, "07 · Hall Door Backside"],
+          [8, "08 · Car 3 Rear 2R"],
+          [9, "09 · Basement Pit"],
+          [10, "10 · 500 FPM Trip"],
+          [11, "11 · Target 2027 Mod"],
+        ];
+        quickStages.forEach(([idx, label], k) => {
+          const b = document.createElement("button");
+          b.type = "button";
+          b.className = "btn" + (idx === 7 ? " amber" : idx === 11 ? " cyan" : "");
+          b.textContent = label;
+          b.addEventListener("click", () => {
+            bankIframe.src = `/bank-3d.html?embed=1#step${idx}`;
+            stageChips.querySelectorAll(".btn").forEach((el) => el.classList.remove("active"));
+            b.classList.add("active");
+          });
+          if (k === 0) b.classList.add("active");
+          stageChips.appendChild(b);
+        });
+
+        // Build 12-Stage Tour Gallery
+        const tourVideo = document.getElementById("tour-video");
+        const tourReadout = document.getElementById("tour-readout");
+        const stillsGrid = document.getElementById("stills-grid");
+        const stageTimes = tourMeta?.stages || TOUR_STAGES.map((s, i) => ({ num: s.num, start: i * 6.5, end: (i + 1) * 6.5 }));
+        const stillCards = [];
+        TOUR_STAGES.forEach((st, i) => {
+          const tm = stageTimes[i] || { start: 0 };
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "still-card";
+          btn.innerHTML = `
+            <img src="/media/tour/stage-${st.num}.webp" alt="Stage ${st.num}: ${st.title}" loading="lazy" />
+            <div class="still-cap">
+              <div class="still-num"><span>STAGE ${st.num}</span><span class="tnum">${clock(tm.start)}</span></div>
+              <div class="still-t">${st.title}</div>
+            </div>
+          `;
+          btn.addEventListener("click", () => {
+            tourVideo.currentTime = tm.start + 0.05;
+            tourVideo.play().catch(() => {});
+            tourReadout.textContent = `Stage ${st.num} · ${st.title}`;
+            stillCards.forEach((el, j) => el.classList.toggle("is-active", j === i));
+          });
+          stillsGrid.appendChild(btn);
+          stillCards.push(btn);
+        });
+        tourVideo.addEventListener("timeupdate", () => {
+          const ct = tourVideo.currentTime;
+          let idx = 0;
+          for (let i = 0; i < stageTimes.length; i++) {
+            if (ct >= stageTimes[i].start - 0.05) idx = i;
+          }
+          tourReadout.textContent = `Stage ${TOUR_STAGES[idx].num} · ${TOUR_STAGES[idx].title}`;
+          stillCards.forEach((el, j) => el.classList.toggle("is-active", j === idx));
+        });
+      })();
+    </script>
+  </body>
+</html>

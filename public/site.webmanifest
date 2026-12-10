@@ -1,0 +1,14 @@
+{
+  "name": "Exchange Building Elevators 1, 2 & 3 — 3D Architecture",
+  "short_name": "Exchange 3D",
+  "description": "Interactive 3D PBR architecture, hall door backside mechanics, and 4:26 narrated film for The Exchange Building's three Otis Elevonic E311VF passenger elevators in Downtown Memphis.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0b0d12",
+  "theme_color": "#0b0d12",
+  "icons": [
+    { "src": "/favicon.svg", "sizes": "any", "type": "image/svg+xml" },
+    { "src": "/apple-touch-icon.png", "sizes": "180x180", "type": "image/png" },
+    { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png" }
+  ]
+}

@@ -1,0 +1,666 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Elevators 1, 2 &amp; 3 · 3D Architectural Model · Exchange Facility OS</title>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <meta property="og:title" content="Exchange Building Elevators 1, 2 & 3 — Interactive 3D PBR Explorer" />
+    <meta property="og:description" content="Explore all 12 stages of the 1911 Exchange Building's three Otis E311VF passenger elevators in WebGL2 PBR." />
+    <meta property="og:image" content="https://exchange-elevators-3d.vercel.app/og.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script src="/assets/vendor/elevator-bank-3d.js"></script>
+    <style>
+      @font-face { font-family: "Playfair Display"; src: url("/assets/fonts/playfair-display-600.woff2") format("woff2"); font-weight: 600; font-style: normal; }
+      @font-face { font-family: "Inter"; src: url("/assets/fonts/inter.woff2") format("woff2"); font-weight: 400 700; font-style: normal; }
+      @font-face { font-family: "JetBrains Mono"; src: url("/assets/fonts/jetbrains-mono-400.woff2") format("woff2"); font-weight: 400; font-style: normal; }
+      * { box-sizing: border-box; margin: 0; padding: 0; }
+      html, body {
+        width: 100%; height: 100%; overflow: hidden;
+        background: #0b0d12; color: #f2f1ec;
+        font-family: "Inter", -apple-system, sans-serif;
+        -webkit-font-smoothing: antialiased;
+      }
+      #gl { position: fixed; inset: 0; width: 100%; height: 100%; display: block; cursor: grab; }
+      #gl:active { cursor: grabbing; }
+      .vignette {
+        position: fixed; inset: 0; pointer-events: none;
+        background: radial-gradient(ellipse 84% 82% at 52% 48%, rgba(11,13,18,0) 56%, rgba(8,10,14,0.45) 100%);
+      }
+      /* Top-left compact architectural header */
+      .hud-top {
+        position: fixed; top: 20px; left: 24px; right: 24px;
+        display: flex; align-items: flex-start; justify-content: space-between;
+        flex-wrap: wrap; gap: 12px;
+        pointer-events: none; z-index: 10;
+      }
+      .brand-pill {
+        pointer-events: auto;
+        background: rgba(13, 16, 23, 0.84);
+        backdrop-filter: blur(10px);
+        border: 1px solid rgba(212, 162, 76, 0.32);
+        border-radius: 8px;
+        padding: 12px 18px;
+      }
+      .kicker {
+        font-family: "JetBrains Mono", monospace;
+        font-size: 11.5px; letter-spacing: 0.14em; text-transform: uppercase;
+        color: #d4a24c;
+      }
+      .brand-title {
+        font-family: "Playfair Display", serif; font-size: 21px; font-weight: 600;
+        color: #f2f1ec; margin-top: 2px;
+      }
+      .top-actions {
+        display: flex; gap: 8px; pointer-events: auto; align-items: center;
+        flex-wrap: wrap; justify-content: flex-end; max-width: 100%;
+      }
+      .btn {
+        appearance: none;
+        background: rgba(15, 19, 28, 0.86);
+        color: #f2f1ec;
+        border: 1px solid rgba(255, 255, 255, 0.16);
+        border-radius: 7px;
+        padding: 9px 14px;
+        font-family: "Inter", sans-serif;
+        font-size: 12.5px; font-weight: 500;
+        cursor: pointer;
+        transition: border-color 0.16s, background 0.16s, color 0.16s;
+      }
+      .btn:hover { border-color: #d4a24c; background: rgba(24, 29, 42, 0.94); }
+      .btn.active { border-color: #4ec3dc; color: #7ae2f5; background: rgba(18, 42, 54, 0.88); }
+      .btn.brass { border-color: rgba(212, 162, 76, 0.55); color: #f0c878; }
+
+      /* Bottom step control dock */
+      .hud-bottom {
+        position: fixed; bottom: 20px; left: 24px; right: 24px;
+        display: flex; align-items: flex-end; justify-content: space-between; gap: 18px;
+        pointer-events: none; z-index: 10;
+      }
+      .step-card {
+        pointer-events: auto;
+        max-width: 620px;
+        background: rgba(13, 16, 23, 0.9);
+        backdrop-filter: blur(12px);
+        border: 1px solid rgba(212, 162, 76, 0.36);
+        border-radius: 8px;
+        padding: 16px 20px;
+      }
+      .step-meta {
+        display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      }
+      .step-tag {
+        font-family: "JetBrains Mono", monospace; font-size: 11.5px;
+        letter-spacing: 0.14em; text-transform: uppercase; color: #d4a24c;
+      }
+      .step-spec {
+        font-family: "JetBrains Mono", monospace; font-size: 11.5px; color: #7ae2f5;
+      }
+      .step-title {
+        font-family: "Playfair Display", serif; font-size: 22px; font-weight: 600;
+        margin-top: 6px; color: #f2f1ec;
+      }
+      .step-text {
+        font-size: 13px; line-height: 1.5; color: #c5cbd6; margin-top: 6px;
+      }
+      .step-nav {
+        display: flex; align-items: center; gap: 8px; margin-top: 12px; flex-wrap: wrap;
+      }
+      .dots { display: flex; gap: 5px; margin-left: 6px; }
+      .dot {
+        width: 8px; height: 8px; border-radius: 99px;
+        background: rgba(255,255,255,0.2); border: 0; cursor: pointer; padding: 0;
+        transition: background 0.16s, width 0.16s;
+      }
+      .dot.on { width: 22px; background: #d4a24c; }
+
+      /* Live telemetry & click inspector card on right */
+      .right-stack {
+        display: flex; flex-direction: column; gap: 10px; align-items: flex-end;
+        pointer-events: none;
+      }
+      .telem-card {
+        pointer-events: auto;
+        display: flex; gap: 18px; padding: 12px 18px;
+        background: rgba(13, 16, 23, 0.88);
+        border: 1px solid rgba(212, 162, 76, 0.35);
+        border-radius: 8px;
+        font-family: "JetBrains Mono", monospace;
+      }
+      .tk { font-size: 11.5px; letter-spacing: 0.1em; color: #9aa2b2; display: block; }
+      .tv { font-size: 16px; color: #f0c878; font-variant-numeric: tabular-nums; margin-top: 2px; display: block; }
+
+      .inspect-card {
+        pointer-events: auto;
+        width: 370px; max-width: calc(100vw - 48px);
+        background: rgba(13, 16, 23, 0.92);
+        backdrop-filter: blur(12px);
+        border: 1px solid rgba(78, 195, 220, 0.42);
+        border-radius: 8px; padding: 14px 16px;
+        display: none;
+      }
+      .inspect-card.open { display: block; }
+      .inspect-hdr { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
+      .inspect-title { font-size: 14px; font-weight: 600; color: #f2f1ec; }
+      .inspect-sub { font-family: "JetBrains Mono", monospace; font-size: 11.5px; color: #7ae2f5; margin-top: 2px; }
+      .inspect-close { background: none; border: 0; color: #8c94a3; font-size: 18px; cursor: pointer; line-height: 1; }
+      .inspect-list { list-style: none; margin-top: 10px; display: flex; flex-direction: column; gap: 6px; }
+      .inspect-list li {
+        font-size: 12px; color: #cdd3de; line-height: 1.4;
+        padding-left: 12px; position: relative;
+      }
+      .inspect-list li::before {
+        content: ""; position: absolute; left: 0; top: 6px;
+        width: 5px; height: 5px; border-radius: 99px; background: #d4a24c;
+      }
+
+      /* Clean stage-only capture mode for 1080p elevators-tour.mp4 */
+      body.stage-only .hud-top,
+      body.stage-only .hud-bottom { display: none !important; }
+      body.embed-mode .back-link { display: none !important; }
+      .back-link { text-decoration: none; color: #f0c878; border: 1px solid rgba(212,162,76,0.45); border-radius: 7px; padding: 9px 13px; background: rgba(15,19,28,0.88); font-size: 12.5px; font-weight: 500; transition: border-color 0.16s; }
+      .back-link:hover { border-color: #f0c878; }
+      /* Optional minimal stage badge in tour capture mode */
+      .tour-badge {
+        display: none;
+        position: fixed; left: 48px; bottom: 44px; z-index: 20;
+        background: rgba(11, 13, 18, 0.88);
+        border: 1px solid rgba(212, 162, 76, 0.42);
+        border-radius: 6px;
+        padding: 14px 22px;
+        max-width: 680px;
+      }
+      body.tour-mode .hud-top,
+      body.tour-mode .hud-bottom { display: none !important; }
+      body.tour-mode .tour-badge { display: block; }
+      .tour-badge .tb-k { font-family: "JetBrains Mono", monospace; font-size: 15px; letter-spacing: 0.14em; color: #d4a24c; text-transform: uppercase; }
+      .tour-badge .tb-t { font-family: "Playfair Display", serif; font-size: 32px; color: #f2f1ec; margin-top: 4px; }
+      .tour-badge .tb-s { font-family: "Inter", sans-serif; font-size: 18px; color: #cdd2dc; margin-top: 6px; line-height: 1.35; }
+
+      .tour-telem {
+        display: none;
+        position: fixed; right: 48px; bottom: 44px; z-index: 20;
+        background: rgba(11, 13, 18, 0.86);
+        border: 1px solid rgba(212, 162, 76, 0.38);
+        border-radius: 6px; padding: 14px 22px; gap: 24px;
+        font-family: "JetBrains Mono", monospace;
+      }
+      body.tour-mode .tour-telem.on { display: flex; }
+      .tour-telem .tk { font-size: 13px; color: #9ea5b4; }
+      .tour-telem .tv { font-size: 22px; color: #f0c878; }
+    </style>
+  </head>
+  <body>
+    <canvas id="gl"></canvas>
+    <div class="vignette"></div>
+
+    <div class="hud-top">
+      <div class="brand-pill">
+        <div class="kicker">Exchange Building · 9 N. Second St · Dec 2026 Survey</div>
+        <div class="brand-title">Elevators 1, 2 &amp; 3 — 3D Architecture</div>
+      </div>
+      <div class="top-actions">
+        <a href="/" class="back-link">← Showcase</a>
+        <button id="btn-mod" class="btn" type="button" title="Toggle Target 2027 Non-Proprietary Modernization">Target 2027 Mod: OFF</button>
+        <button id="btn-ring" class="btn" type="button" title="Highlight 1P-8P 3-car ring & 110 VAC MVS safety chain">Circuits: AUTO</button>
+        <button id="btn-reset" class="btn brass" type="button">Reset view</button>
+      </div>
+    </div>
+
+    <div class="hud-bottom">
+      <div class="step-card">
+        <div class="step-meta">
+          <span id="st-tag" class="step-tag">START · 00 / 11</span>
+          <span id="st-spec" class="step-spec">500 FPM · 20 HP · 909 kg</span>
+        </div>
+        <div id="st-title" class="step-title">Three cars, one bank</div>
+        <p id="st-text" class="step-text"></p>
+        <div class="step-nav">
+          <button id="btn-prev" class="btn" type="button">← Back</button>
+          <button id="btn-next" class="btn brass" type="button">Next step →</button>
+          <div id="dots" class="dots"></div>
+        </div>
+      </div>
+      <div class="right-stack">
+        <div id="inspect" class="inspect-card" role="dialog" aria-label="Part specification">
+          <div class="inspect-hdr">
+            <div>
+              <div id="ins-title" class="inspect-title"></div>
+              <div id="ins-sub" class="inspect-sub"></div>
+            </div>
+            <button id="ins-close" class="inspect-close" type="button" aria-label="Close">×</button>
+          </div>
+          <ul id="ins-list" class="inspect-list"></ul>
+        </div>
+        <div class="telem-card">
+          <div><span class="tk">CAR 3</span><span id="t-fl" class="tv">FL 1</span></div>
+          <div><span class="tk">SPEED</span><span id="t-fpm" class="tv">0 FPM</span></div>
+          <div><span class="tk">DRIVE</span><span id="t-hz" class="tv">0.0 Hz</span></div>
+          <div><span class="tk">BRAKE</span><span id="t-brk" class="tv">SET</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="tour-badge">
+      <div id="tb-k" class="tb-k">START · 00</div>
+      <div id="tb-t" class="tb-t">Three cars, one bank</div>
+      <div id="tb-s" class="tb-s"></div>
+    </div>
+    <div id="tour-telem" class="tour-telem">
+      <div><span class="tk">CAR 3</span><span id="tt-fl" class="tv">FL 9</span></div>
+      <div><span class="tk">SPEED</span><span id="tt-fpm" class="tv">0 FPM</span></div>
+      <div><span class="tk">DRIVE</span><span id="tt-hz" class="tv">0.0 Hz</span></div>
+      <div><span class="tk">BRAKE</span><span id="tt-brk" class="tv">SET</span></div>
+    </div>
+
+    <script>
+      (function () {
+        const params = new URLSearchParams(location.search);
+        if (params.get("tour") === "1") document.body.classList.add("tour-mode");
+        if (params.get("stageOnly") === "1") document.body.classList.add("stage-only");
+        if (params.get("embed") === "1") document.body.classList.add("embed-mode");
+
+        const { createElevatorBankScene, CARS, LEVEL_Y, MR, floorLabelAtY } = window.ExchangeElevator3D;
+        const canvas = document.getElementById("gl");
+        const engine = createElevatorBankScene(canvas, {
+          width: window.innerWidth,
+          height: window.innerHeight,
+          interactive: true,
+          shellUrl: params.get("shell") || "/assets/3d/exchange-shell.glb",
+          dracoPath: params.get("draco") || "/assets/3d/draco/",
+        });
+
+        const MR_Y = MR.y;
+        const c1 = CARS[0], c2 = CARS[1], c3 = CARS[2];
+
+        const STAGES = [
+          {
+            tag: "START · 00",
+            title: "Three cars, one bank",
+            spec: "21 stories · 500 FPM · 2,000 lb (909 kg)",
+            text: "Elevators 1, 2 and 3 share one open shaft at the center of the 1911 Exchange Building, backed against the West light-court wall with doors facing East toward North Second Street. Drag to orbit or tap any part to inspect verified Dec 2026 specs.",
+            cam: { pos: [352, 152, 286], target: [-10, 116, 6] },
+          },
+          {
+            tag: "STEP 01 OF 10",
+            title: "The hoistway & landings",
+            spec: "Car 1: 18 stops · Car 2: B–19 · Car 3: 1R/2R",
+            text: "One open common shaft with 5-inch steel divider beams between cars. Only Car 2 serves the Basement (B); only Car 3 opens rear doors at 1R and the 2nd-floor service hall (2R); no front doors at 2.",
+            cam: { pos: [74, 116, 62], target: [0, 108, 0] },
+          },
+          {
+            tag: "STEP 02 OF 10",
+            title: "Steel T-section guide rails",
+            spec: "12 rails · 6 car + 6 counterweight",
+            text: "Each car rides between two machined steel T-rails, and its counterweight rides between two more. Steel brackets tie the rails to structural columns and divider beams every floor.",
+            cam: { pos: [42, 128, 36], target: [0, 120, 0] },
+          },
+          {
+            tag: "STEP 03 OF 10",
+            title: "Level 21 · Otis 18ATF traction machines",
+            spec: "TAB 20000A · 20 HP TAA20000E29 · 380V 39 Hz",
+            text: "Above the shaft sit three Otis Blue 18ATF geared traction machines with 20 HP / 14.6 kW VVVF motors, 156 MGT cooling blowers, 1024 PPR PVT encoders, 15 L synthetic oil, and spring-applied 1.6 A DC drum brakes.",
+            cam: { pos: [-11.5, MR_Y + 6.8, 11.5], target: [0.2, MR_Y + 2.0, -0.5] },
+          },
+          {
+            tag: "STEP 04 OF 10",
+            title: "Otis E311VF controllers & Type E-CAR governors",
+            spec: "1995 / 2006 / 2012 · 1P–8P ring · 610 FPM trip",
+            text: "Car 1's open E311VF cabinet shows the 3-coil 208V→380V TRL transformer, galvanized 10 kHz DBSS drive, 7 ceramic RDB braking coils, RCB-II / MCB boards, and 1P–8P interconnect rail beside the Type E-CAR 610 FPM governors.",
+            cam: { pos: [-1.5, MR_Y + 4.8, MR.controllers[0].z - 5.2], target: [MR.controllers[0].x, MR_Y + 3.5, MR.controllers[0].z - 0.5] },
+          },
+          {
+            tag: "STEP 05 OF 10",
+            title: "Hoist ropes & counterweights",
+            spec: "Balance ≈ empty car + ½ of 2,000 lb rated load",
+            text: "Steel hoist ropes ride over the grooved drive sheave and sub-floor deflector to each counterweight. Because car and counterweight balance each other, the 20 HP motor lifts only the load difference.",
+            cam: { pos: [52, 140, 44], target: [0, 128, 0] },
+          },
+          {
+            tag: "STEP 06 OF 10",
+            title: "Car sling, Innovation COP & AT400 door opener",
+            spec: "Otis AT400 110 VDC · Toothed belt & tensioner · WD1001 COP",
+            text: "Each cab rides in a steel sling with roller guides, under-car safeties, and a 2015 Innovation COP. On top sits the Otis AT400 110 VDC door opener — its motor, toothed drive belt, and spring belt tensioner pulley drive the car doors.",
+            cam: { pos: [11.2, LEVEL_Y["13"] + 9.4, c3.zc + 6.8], target: [c3.xc + 1.8, LEVEL_Y["13"] + 7.0, c3.zc - 0.8] },
+          },
+          {
+            tag: "STEP 07 OF 10",
+            title: "Hall door backside: rollers, relating cable, spirator & interlock",
+            spec: "AT400 belt & tensioner → clutch/pickup → hook/DS → 2:1 relating → spirator",
+            text: "Seen from inside the shaft (car cab cut away): twin cyan clutch vanes squeeze the pickup rollers, lifting the interlock hook off its keeper and breaking the 110 VAC DS contact. The AT400 toothed belt & tensioner open the fast panel while the 2:1 relating cable & sheave pull the slow panel on spinning hanger and up-thrust rollers — and the coiled spirator spring tensioner pulls the hall door shut.",
+            cam: { pos: [-5.0, LEVEL_Y["13"] + 7.0, -9.1], target: [3.3, LEVEL_Y["13"] + 6.9, -9.0] },
+          },
+          {
+            tag: "STEP 08 OF 10",
+            title: "Car 3's rear doors (1R & 2R)",
+            spec: "Dual front + rear AT400 (DOCB + RDOCB)",
+            text: "Car 3 carries an independent rear door operator and infrared curtain on its west wall, opening onto Ground (1R) and the 2nd-floor rear service hall (2R).",
+            cam: { pos: [-16.5, LEVEL_Y["2"] + 6.5, c3.zc - 9.5], target: [c3.xc - 2.0, LEVEL_Y["2"] + 4.2, c3.zc] },
+          },
+          {
+            tag: "STEP 09 OF 10",
+            title: "The pits & oil buffers",
+            spec: "Car 2 deepest pit (-14' + nominal pit) · BFS / CWBS",
+            text: "Beneath each shaft sit car and counterweight oil buffers with safety switches, weighted tail sheaves keeping the 1/2\" 8×21 governor ropes taut, pit stop switch (PES), 7LS final limit, and steel ladders.",
+            cam: { pos: [19, -9.5, 16.5], target: [c2.xc - 1.0, c2.pitY + 2.4, c2.zc + 1.2] },
+          },
+          {
+            tag: "STEP 10 OF 10",
+            title: "A live 500 FPM trip",
+            spec: "Car 3: Floor 9 → 13 · 0–39 Hz VVVF · Brake lift",
+            text: "Car 3's 1.6 A DC brake lifts and its 20 HP motor accelerates smoothly from Floor 9 to Floor 13 while its counterweight passes descending on the same ropes — then levels and opens its doors.",
+            cam: { pos: [34, 134, 22], target: [-2, 128, c3.zc + 3.0] },
+          },
+          {
+            tag: "DONE · 11",
+            title: "Target 2027 Non-Proprietary Modernization",
+            spec: "RFB EB-ELEV-CDF-2026 · Sheet M-01",
+            text: "Retain healthy 18ATF machines, 20 HP motors, E-CAR governors, AT400 operators & 2015 COPs. Replace obsolete E311VF cabinets with non-proprietary controls, ASME A17.1 rope grippers, and CEDES absolute tape (Phase 1 → 2 → 3).",
+            cam: { pos: [-16, MR_Y + 11.5, 22], target: [1.5, MR_Y + 3.0, 1.0] },
+          },
+        ];
+
+        let curStage = 0;
+        let modOverride = null; // null = auto per stage, true/false = user override
+        let circuitsOverride = null;
+        let camTween = null;
+        let stageTime = 0;
+        let lastTs = performance.now();
+
+        const elTag = document.getElementById("st-tag");
+        const elSpec = document.getElementById("st-spec");
+        const elTitle = document.getElementById("st-title");
+        const elText = document.getElementById("st-text");
+        const dotsWrap = document.getElementById("dots");
+        const tbK = document.getElementById("tb-k");
+        const tbT = document.getElementById("tb-t");
+        const tbS = document.getElementById("tb-s");
+        const tourTelem = document.getElementById("tour-telem");
+
+        STAGES.forEach((_, idx) => {
+          const b = document.createElement("button");
+          b.type = "button";
+          b.className = "dot" + (idx === 0 ? " on" : "");
+          b.title = STAGES[idx].title;
+          b.addEventListener("click", () => goToStage(idx));
+          dotsWrap.appendChild(b);
+        });
+
+        function easeIO(x) {
+          x = Math.max(0, Math.min(1, x));
+          return x * x * x * (x * (x * 6 - 15) + 10);
+        }
+
+        function goToStage(idx, instant = false) {
+          curStage = Math.max(0, Math.min(STAGES.length - 1, idx));
+          window.__curStage = curStage;
+          stageTime = 0;
+          const st = STAGES[curStage];
+          elTag.textContent = st.tag;
+          elSpec.textContent = st.spec;
+          elTitle.textContent = st.title;
+          elText.textContent = st.text;
+          tbK.textContent = st.tag;
+          tbT.textContent = st.title;
+          tbS.textContent = st.spec;
+          tourTelem.classList.toggle("on", curStage === 3 || curStage === 7 || curStage === 10);
+          const lbls = curStage === 7 ? ["DOOR", "CLUTCH", "INTERLOCK", "CLEAR"] : ["CAR 3", "SPEED", "DRIVE", "BRAKE"];
+          document.querySelectorAll(".telem-card .tk").forEach((el, i) => { if (lbls[i]) el.textContent = lbls[i]; });
+          document.querySelectorAll("#tour-telem .tk").forEach((el, i) => { if (lbls[i]) el.textContent = lbls[i]; });
+
+          Array.from(dotsWrap.children).forEach((d, i) => d.classList.toggle("on", i === curStage));
+
+          const targetPos = st.cam.pos;
+          const targetLook = st.cam.target;
+          if (instant) {
+            engine.camera.position.set(...targetPos);
+            engine.controls.target.set(...targetLook);
+            camTween = null;
+          } else {
+            camTween = {
+              t: 0,
+              dur: 1.05,
+              p0: engine.camera.position.toArray(),
+              p1: targetPos,
+              l0: engine.controls.target.toArray(),
+              l1: targetLook,
+            };
+          }
+
+          try {
+            parent.postMessage({ type: "elevator-anatomy:step", step: curStage, title: st.title }, "*");
+          } catch {}
+        }
+
+        // Exposed deterministic stepping hook for 1080p capture-tour.mjs
+        window.__tourApi = {
+          ready: engine.ready,
+          engine,
+          goToStage,
+          setOrbitOffset(rad) {
+            window.__orbitOffset = rad;
+          },
+          stepFrame(dtSec) {
+            tick(dtSec);
+          },
+        };
+        window.__orbitOffset = 0;
+
+        function tick(dt) {
+          stageTime += dt;
+          if (camTween) {
+            camTween.t += dt;
+            const k = easeIO(camTween.t / camTween.dur);
+            engine.camera.position.set(
+              camTween.p0[0] + (camTween.p1[0] - camTween.p0[0]) * k,
+              camTween.p0[1] + (camTween.p1[1] - camTween.p0[1]) * k,
+              camTween.p0[2] + (camTween.p1[2] - camTween.p0[2]) * k,
+            );
+            engine.controls.target.set(
+              camTween.l0[0] + (camTween.l1[0] - camTween.l0[0]) * k,
+              camTween.l0[1] + (camTween.l1[1] - camTween.l0[1]) * k,
+              camTween.l0[2] + (camTween.l1[2] - camTween.l0[2]) * k,
+            );
+            if (camTween.t >= camTween.dur) camTween = null;
+          }
+
+          // Optional gentle yaw orbit offset during deterministic tour capture
+          if (window.__orbitOffset && !camTween) {
+            const st = STAGES[curStage];
+            const tgt = st.cam.target;
+            const dx = st.cam.pos[0] - tgt[0];
+            const dz = st.cam.pos[2] - tgt[2];
+            const c = Math.cos(window.__orbitOffset);
+            const s = Math.sin(window.__orbitOffset);
+            engine.camera.position.set(tgt[0] + dx * c - dz * s, st.cam.pos[1], tgt[2] + dx * s + dz * c);
+            engine.controls.target.set(...tgt);
+          }
+
+          // Stage-specific authentic mechanical animations
+          const autoMod = curStage === 11 ? easeIO((stageTime - 1.0) / 2.2) : 0;
+          const modMix = modOverride !== null ? (modOverride ? 1 : 0) : autoMod;
+          const showRing = circuitsOverride !== null ? circuitsOverride : curStage === 4;
+          const safetyIntensity = circuitsOverride !== null ? (circuitsOverride ? 0.9 : 0) : 0;
+
+          engine.setStageVisibility(curStage, {
+            modMix,
+            cabOpen: curStage === 4 ? easeIO(stageTime / 1.1) : 0,
+            car3Cutaway: curStage === 7,
+            showRing,
+            safetyIntensity,
+            phase: (stageTime * 0.38) % 1,
+          });
+
+          // Default car positions & stage motion
+          let pos = [LEVEL_Y["14"], LEVEL_Y["9"], LEVEL_Y["13"]];
+          let doors = {};
+          let frontSqueeze = [0, 0, 0];
+          let frontUnlock = [0, 0, 0];
+          let rearSqueeze = [0, 0, 0];
+          let rearUnlock = [0, 0, 0];
+          let brakeLift = [0, 0, 0];
+          let rdbGlow = [0, 0, 0];
+          let speedFpm = 0;
+          let driveHz = 0;
+          let activeFloor = "13";
+          let customTelem = null;
+
+          if (curStage === 0) {
+            // Subtle live balance drift
+            const w = Math.sin(stageTime * 0.45) * 18;
+            pos = [LEVEL_Y["14"] - w * 0.5, LEVEL_Y["8"] + w * 0.6, LEVEL_Y["11"] + w];
+            brakeLift = [1, 1, 1];
+          } else if (curStage === 3) {
+            // Machine room hero: brake lifts & Car 2 drive sheave spins smoothly
+            const u = easeIO(Math.min(1, Math.max(0, (stageTime - 0.8) / 4.2)));
+            pos[1] = LEVEL_Y["4"] + (LEVEL_Y["14"] - LEVEL_Y["4"]) * u;
+            brakeLift[1] = stageTime > 0.5 && stageTime < 5.2 ? 1 : 0;
+            const dU = stageTime > 0.8 && stageTime < 5.0 ? Math.sin(((stageTime - 0.8) / 4.2) * Math.PI) : 0;
+            speedFpm = dU * 500;
+            driveHz = dU * 39;
+            activeFloor = floorLabelAtY(pos[1]);
+          } else if (curStage === 4) {
+            rdbGlow = [0.85 * (0.5 + 0.5 * Math.sin(stageTime * 1.4)), 0, 0];
+          } else if (curStage === 6) {
+            // Car-top AT400 110 VDC opener demo: toothed belt & tensioner pulley drive car door smoothly!
+            const cyc6 = stageTime % 6.0;
+            const d6 = cyc6 < 0.8 ? 0 : cyc6 < 2.6 ? easeIO((cyc6 - 0.8) / 1.8) * 0.72 : cyc6 < 3.4 ? 0.72 : cyc6 < 5.2 ? (1 - easeIO((cyc6 - 3.4) / 1.8)) * 0.72 : 0;
+            doors["3-front"] = d6;
+            frontSqueeze[2] = d6 > 0.01 ? 1 : 0;
+            frontUnlock[2] = d6 > 0.01 ? 1 : 0;
+          } else if (curStage === 7) {
+            // Full 5-Phase Hall Door Backside Stop Sequence (10.5s loop):
+            // 0-1s Locked -> 1-2s Clutch Squeeze -> 2-3s Hook Lift / DS Open -> 3-5.5s 2:1 Open -> 5.5-6.5s Hold -> 6.5-8.8s Spirator Close -> 8.8-9.5s Latch -> 9.5-10.3s Release
+            const c7 = stageTime % 10.5;
+            const seg = (a, b) => easeIO(Math.min(1, Math.max(0, (c7 - a) / (b - a))));
+            const sq = c7 < 1.0 ? 0 : c7 < 2.0 ? seg(1.0, 2.0) : c7 < 9.5 ? 1 : c7 < 10.3 ? 1 - seg(9.5, 10.3) : 0;
+            const unl = c7 < 2.0 ? 0 : c7 < 3.0 ? seg(2.0, 3.0) : c7 < 8.8 ? 1 : c7 < 9.5 ? 1 - seg(8.8, 9.5) : 0;
+            const op = c7 < 3.0 ? 0 : c7 < 5.5 ? seg(3.0, 5.5) : c7 < 6.5 ? 1 : c7 < 8.8 ? 1 - seg(6.5, 8.8) : 0;
+            frontSqueeze[2] = sq;
+            frontUnlock[2] = unl;
+            doors["3-front"] = op;
+            customTelem = {
+              fl: "FL 13",
+              fpm: sq > 0.5 ? "CLUTCH ON" : "VANES OPEN",
+              hz: unl > 0.25 ? "DS OPEN" : "DS LOCKED",
+              brk: Math.round(op * 36) + " IN",
+            };
+          } else if (curStage === 8) {
+            // Car 3 rear doors at 2R service hall
+            pos[2] = LEVEL_Y["2"];
+            const dOpen = easeIO(Math.min(1, Math.max(0, (stageTime - 1.0) / 1.8)));
+            doors["3-rear"] = dOpen;
+            rearSqueeze[2] = Math.min(1, dOpen * 4);
+            rearUnlock[2] = Math.min(1, dOpen * 4);
+          } else if (curStage === 9) {
+            // Pit view: lift Car 2 above Basement so its deeper oil buffers are unobstructed
+            pos[1] = LEVEL_Y["1"];
+          } else if (curStage === 10) {
+            // Live 500 FPM Trip: Car 3 climbs Floor 9 -> 13 while counterweight descends past it, then opens doors!
+            const tStart = 0.9, tDur = 5.4;
+            const u = easeIO(Math.min(1, Math.max(0, (stageTime - tStart) / tDur)));
+            pos[2] = LEVEL_Y["9"] + (LEVEL_Y["13"] - LEVEL_Y["9"]) * u;
+            pos[1] = LEVEL_Y["6"] - (LEVEL_Y["6"] - LEVEL_Y["B"]) * u;
+            const moving = stageTime > tStart && stageTime < tStart + tDur;
+            brakeLift = [0, moving ? 1 : 0, stageTime > 0.6 && stageTime < tStart + tDur + 0.2 ? 1 : 0];
+            const velBell = moving ? Math.sin(((stageTime - tStart) / tDur) * Math.PI) : 0;
+            speedFpm = velBell * 500;
+            driveHz = velBell * 39;
+            activeFloor = floorLabelAtY(pos[2]);
+            if (stageTime > tStart + tDur + 0.35) {
+              const d10 = easeIO(Math.min(1, (stageTime - (tStart + tDur + 0.35)) / 1.4));
+              doors["3-front"] = d10;
+              frontSqueeze[2] = Math.min(1, d10 * 4);
+              frontUnlock[2] = Math.min(1, d10 * 4);
+            }
+          }
+
+          engine.applyStageMotion(pos, doors, {
+            brakeLift,
+            rdbGlow,
+            frontSqueeze,
+            frontUnlock,
+            rearSqueeze,
+            rearUnlock,
+            doorFloor: ["14", "9", "13"],
+            rearFloor: "2",
+          });
+
+          // Update telemetry readouts
+          const flText = customTelem ? customTelem.fl : "FL " + activeFloor;
+          const fpmText = customTelem ? customTelem.fpm : Math.round(speedFpm) + " FPM";
+          const hzText = customTelem ? customTelem.hz : driveHz.toFixed(1) + " Hz";
+          const brkText = customTelem ? customTelem.brk : ((brakeLift[2] || brakeLift[1]) ? "LIFT" : "SET");
+          document.getElementById("t-fl").textContent = flText;
+          document.getElementById("t-fpm").textContent = fpmText;
+          document.getElementById("t-hz").textContent = hzText;
+          document.getElementById("t-brk").textContent = brkText;
+          document.getElementById("tt-fl").textContent = flText;
+          document.getElementById("tt-fpm").textContent = fpmText;
+          document.getElementById("tt-hz").textContent = hzText;
+          document.getElementById("tt-brk").textContent = brkText;
+
+          engine.renderNow();
+        }
+
+        // Interactive Controls & Click-to-Inspect
+        document.getElementById("btn-prev").addEventListener("click", () => goToStage(curStage - 1));
+        document.getElementById("btn-next").addEventListener("click", () => goToStage(curStage + 1));
+        document.getElementById("btn-reset").addEventListener("click", () => goToStage(curStage));
+        const btnMod = document.getElementById("btn-mod");
+        btnMod.addEventListener("click", () => {
+          modOverride = !(modOverride === true);
+          btnMod.textContent = modOverride ? "Target 2027 Mod: ON" : "Target 2027 Mod: OFF";
+          btnMod.classList.toggle("active", modOverride);
+        });
+        const btnRing = document.getElementById("btn-ring");
+        btnRing.addEventListener("click", () => {
+          circuitsOverride = circuitsOverride === null ? true : circuitsOverride ? false : null;
+          btnRing.textContent = circuitsOverride === null ? "Circuits: AUTO" : circuitsOverride ? "Circuits: ON" : "Circuits: OFF";
+          btnRing.classList.toggle("active", circuitsOverride === true);
+        });
+
+        window.addEventListener("keydown", (e) => {
+          if (e.key === "ArrowRight") goToStage(curStage + 1);
+          if (e.key === "ArrowLeft") goToStage(curStage - 1);
+        });
+
+        let ptrDown = null;
+        const inspectCard = document.getElementById("inspect");
+        document.getElementById("ins-close").addEventListener("click", () => inspectCard.classList.remove("open"));
+        canvas.addEventListener("pointerdown", (e) => { ptrDown = { x: e.clientX, y: e.clientY }; camTween = null; });
+        canvas.addEventListener("pointerup", (e) => {
+          if (!ptrDown || Math.hypot(e.clientX - ptrDown.x, e.clientY - ptrDown.y) > 6) return;
+          const hit = engine.pickAtClient(e.clientX, e.clientY);
+          if (!hit || !hit.info) { inspectCard.classList.remove("open"); return; }
+          document.getElementById("ins-title").textContent = hit.info.title;
+          document.getElementById("ins-sub").textContent = hit.info.subtitle;
+          const ul = document.getElementById("ins-list");
+          ul.innerHTML = hit.info.specs.map((s) => `<li>${s}</li>`).join("");
+          inspectCard.classList.add("open");
+        });
+
+        window.addEventListener("resize", () => engine.resize(window.innerWidth, window.innerHeight));
+
+        // Respect #stepN hash
+        const hashMatch = location.hash.match(/step(\d+)/);
+        goToStage(hashMatch ? parseInt(hashMatch[1], 10) : 0, true);
+
+        // In manual capture mode (?manual=1), capture script calls __tourApi.stepFrame(dt) directly!
+        if (params.get("manual") !== "1") {
+          function loop(now) {
+            const dt = Math.min(0.1, (now - lastTs) / 1000);
+            lastTs = now;
+            tick(dt);
+            requestAnimationFrame(loop);
+          }
+          requestAnimationFrame(loop);
+        } else {
+          tick(0);
+        }
+      })();
+    </script>
+  </body>
+</html>

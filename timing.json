@@ -1,0 +1,94 @@
+{
+  "total": 266.48,
+  "fps": 30,
+  "scenes": [
+    {
+      "id": "c01-bank",
+      "chapter": "Three cars, one open shaft",
+      "start": 0,
+      "duration": 27.15,
+      "end": 27.15,
+      "voStart": 1.2,
+      "voDur": 24.8,
+      "lead": 1.2,
+      "tail": 1.15
+    },
+    {
+      "id": "c02-machine",
+      "chapter": "Level 21 · Otis 18ATF traction machines",
+      "start": 27.15,
+      "duration": 32.68,
+      "end": 59.83,
+      "voStart": 27.8,
+      "voDur": 30.88,
+      "lead": 0.65,
+      "tail": 1.15
+    },
+    {
+      "id": "c03-cabinet",
+      "chapter": "Inside the Otis E311VF controller",
+      "start": 59.83,
+      "duration": 36.44,
+      "end": 96.27,
+      "voStart": 60.48,
+      "voDur": 34.64,
+      "lead": 0.65,
+      "tail": 1.15
+    },
+    {
+      "id": "c04-kinematics",
+      "chapter": "The balance in motion",
+      "start": 96.27,
+      "duration": 25.64,
+      "end": 121.91,
+      "voStart": 96.92,
+      "voDur": 23.84,
+      "lead": 0.65,
+      "tail": 1.15
+    },
+    {
+      "id": "c05-doors-safety",
+      "chapter": "AT400 opener, hall door backside & safety chain",
+      "start": 121.91,
+      "duration": 74.76,
+      "end": 196.67,
+      "voStart": 122.56,
+      "voDur": 72.96,
+      "lead": 0.65,
+      "tail": 1.15
+    },
+    {
+      "id": "c06-pits",
+      "chapter": "The pits below the shaft",
+      "start": 196.67,
+      "duration": 17.96,
+      "end": 214.63,
+      "voStart": 197.32,
+      "voDur": 16.16,
+      "lead": 0.65,
+      "tail": 1.15
+    },
+    {
+      "id": "c07-modernization",
+      "chapter": "Target 2027 non-proprietary modernization",
+      "start": 214.63,
+      "duration": 36.2,
+      "end": 250.83,
+      "voStart": 215.28,
+      "voDur": 34.4,
+      "lead": 0.65,
+      "tail": 1.15
+    },
+    {
+      "id": "c08-outro",
+      "chapter": "Explore the 3D bank & schematics",
+      "start": 250.83,
+      "duration": 15.65,
+      "end": 266.48,
+      "voStart": 251.48,
+      "voDur": 10.8,
+      "lead": 0.65,
+      "tail": 4.2
+    }
+  ]
+}

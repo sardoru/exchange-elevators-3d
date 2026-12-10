@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="12" y1="8" x2="116" y2="120" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#151b26"/>
+      <stop offset="100%" stop-color="#090b10"/>
+    </linearGradient>
+    <linearGradient id="brass" x1="20" y1="16" x2="108" y2="112" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#f3d285"/>
+      <stop offset="52%" stop-color="#d4a24c"/>
+      <stop offset="100%" stop-color="#9e7228"/>
+    </linearGradient>
+    <linearGradient id="cyan" x1="56" y1="42" x2="72" y2="80" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#7ae2f5"/>
+      <stop offset="100%" stop-color="#2e99b5"/>
+    </linearGradient>
+  </defs>
+  <!-- Darkroom chamfered medallion -->
+  <rect x="4" y="4" width="120" height="120" rx="26" fill="url(#bg)" stroke="url(#brass)" stroke-width="4.5"/>
+  <!-- Inner hairline architectural frame -->
+  <rect x="13" y="13" width="102" height="102" rx="18" fill="none" stroke="rgba(212,162,76,0.28)" stroke-width="1.5"/>
+  <!-- Level 21 machine room lintel bar -->
+  <rect x="26" y="25" width="76" height="5.5" rx="2.75" fill="url(#brass)"/>
+  <!-- Three open hoistway vertical rails -->
+  <rect x="33" y="36" width="12" height="66" rx="3" fill="#1b2230" stroke="rgba(212,162,76,0.38)" stroke-width="1.5"/>
+  <rect x="58" y="36" width="12" height="66" rx="3" fill="#1b2230" stroke="rgba(78,195,220,0.45)" stroke-width="1.5"/>
+  <rect x="83" y="36" width="12" height="66" rx="3" fill="#1b2230" stroke="rgba(212,162,76,0.38)" stroke-width="1.5"/>
+  <!-- Staggered illuminated cabs: Car 1 (upper), Car 2 (mid / basement cyan), Car 3 (lower) -->
+  <rect x="31" y="44" width="16" height="22" rx="3.5" fill="url(#brass)"/>
+  <rect x="56" y="58" width="16" height="22" rx="3.5" fill="url(#cyan)"/>
+  <rect x="81" y="72" width="16" height="22" rx="3.5" fill="url(#brass)"/>
+  <!-- Pit sill bar -->
+  <rect x="26" y="99" width="76" height="3.5" rx="1.75" fill="rgba(212,162,76,0.55)"/>
+</svg>

@@ -1,0 +1,57 @@
+{
+  "title": "Elevators 1, 2 & 3 — 3D Architecture & Modernization",
+  "voice": {
+    "provider": "elevenlabs",
+    "model_id": "eleven_v4",
+    "voice_id": "ji8lGJ0ZLrpJ5KY4NwOd",
+    "name": "Andrea — pleasant storyteller (light southern accent, southeastern US)",
+    "seed": 42,
+    "settings": {
+      "stability": 0.52,
+      "similarity_boost": 0.8,
+      "speed": 1.0
+    }
+  },
+  "scenes": [
+    {
+      "id": "c01-bank",
+      "chapter": "Three cars, one open shaft",
+      "text": "Inside the twenty-one-story Exchange Building, three Otis passenger elevators share one open shaft at the center of the tower. Only steel guide-rail beams separate the cars. All three stop at the ground floor and floors three through nineteen. Only Car two reaches the basement, and only Car three opens rear doors at the ground floor and the second-floor service hall."
+    },
+    {
+      "id": "c02-machine",
+      "chapter": "Level 21 · Otis 18ATF traction machines",
+      "text": "Above the shaft on floor twenty-one sit three Otis eighteen-A-T-F geared traction machines. Each twenty-horsepower motor runs on three-hundred-eighty-volt variable-frequency power up to thirty-nine hertz. Before a car moves, a one-point-six-amp DC coil lifts the spring-applied drum brake. The worm gear turns the grooved drive sheave, moving the car at five hundred feet per minute while the Type E-Car governor tracks speed and trips at six hundred ten."
+    },
+    {
+      "id": "c03-cabinet",
+      "chapter": "Inside the Otis E311VF controller",
+      "text": "Beside each machine stands an Otis Elevonic E-three-eleven-V-F cabinet—built in nineteen-ninety-five on Car one, two-thousand-six on Car two, and two-thousand-twelve on Car three. Three line-transformer coils step two-hundred-eight volts up to the drive, while seven ceramic coils on top burn off braking heat. Inside, the motion board and ring-communication board link all three cars through plugs one-P through eight-P—with Car one acting as the hub for every hall riser."
+    },
+    {
+      "id": "c04-kinematics",
+      "chapter": "The balance in motion",
+      "text": "Here is why traction works. Steel hoist ropes carry each two-thousand-pound-rated car over the drive sheave to a counterweight that balances the empty car plus about half a load. Watch Car three climb from floor nine to thirteen. Its counterweight glides straight down past it, so the motor moves only the difference while Car two serves the basement."
+    },
+    {
+      "id": "c05-doors-safety",
+      "chapter": "AT400 opener, hall door backside & safety chain",
+      "text": "Each cab rides inside a steel sling with roller guides, under-car safeties, and a two-thousand-fifteen Innovation operating panel. On top sits the Otis A-T-four-hundred door opener—its hundred-ten-volt motor, toothed drive belt, and belt tensioner pulley moving the car doors, while Car three carries a second opener on the back for its rear stops. Now look at the backside of the hall door from inside the shaft. Two staggered panels hang from spinning hanger rollers and anti-lift up-thrust rollers on steel tracks, guided by gibs in the sill below. A relating cable loops around a sheave on the slow panel so both panels arrive together at a two-to-one ratio, while a coiled spirator spring tensioner pulls the hall door shut after the car leaves. At a stop, the car clutch's twin vanes squeeze the pickup rollers, lifting the interlock hook off its keeper and opening the door contact before carrying both doors open. When they close, the hook drops back onto the keeper, remaking the one-hundred-ten-volt safety chain—open any door lock, limit, or stop switch, and the brake clamps immediately."
+    },
+    {
+      "id": "c06-pits",
+      "chapter": "The pits below the shaft",
+      "text": "At the bottom of the shaft—deepest under Car two beneath the basement—oil buffers stand ready beneath each car and counterweight. Weighted tail sheaves keep the half-inch governor ropes taut, beside the pit stop switch and bottom final limit."
+    },
+    {
+      "id": "c07-modernization",
+      "chapter": "Target 2027 non-proprietary modernization",
+      "text": "Now look ahead to the phased modernization. We keep the healthy Otis eighteen-A-T-F machines, twenty-horsepower motors, governors, A-T-four-hundred door operators, and twenty-fifteen cab panels. We retire the obsolete proprietary cabinets, ring bus, and hoistway vanes—installing non-proprietary controllers and drives, code-mandated rope grippers, and absolute magnetic landing tape. Car one converts first with a temporary hall-riser bridge, followed by Car two and Car three."
+    },
+    {
+      "id": "c08-outro",
+      "chapter": "Explore the 3D bank & schematics",
+      "text": "Explore every part interactively, or inspect the nine-sheet redrawn schematics, inside Exchange Facility O-S at keytree-am dot com."
+    }
+  ]
+}

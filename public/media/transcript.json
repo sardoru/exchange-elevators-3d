@@ -1,0 +1,3170 @@
+[
+  {
+    "id": "cue-01",
+    "sceneId": "c01-bank",
+    "chapterNum": "01",
+    "tag": "C01 \u00b7 BANK",
+    "chapter": "Three cars, one open shaft",
+    "color": "#d4a24c",
+    "start": 1.2,
+    "end": 9.28,
+    "text": "Inside the 21-story Exchange Building, three Otis passenger elevators share one open shaft at the center of the tower.",
+    "words": [
+      {
+        "w": "Inside",
+        "s": 1.2,
+        "e": 1.76
+      },
+      {
+        "w": "the",
+        "s": 1.8,
+        "e": 1.84
+      },
+      {
+        "w": "21-story",
+        "s": 1.92,
+        "e": 2.8
+      },
+      {
+        "w": "Exchange",
+        "s": 2.88,
+        "e": 3.36
+      },
+      {
+        "w": "Building,",
+        "s": 3.44,
+        "e": 4.16
+      },
+      {
+        "w": "three",
+        "s": 4.24,
+        "e": 4.56
+      },
+      {
+        "w": "Otis",
+        "s": 4.64,
+        "e": 4.96
+      },
+      {
+        "w": "passenger",
+        "s": 5.04,
+        "e": 5.52
+      },
+      {
+        "w": "elevators",
+        "s": 5.6,
+        "e": 6.16
+      },
+      {
+        "w": "share",
+        "s": 6.32,
+        "e": 6.56
+      },
+      {
+        "w": "one",
+        "s": 6.72,
+        "e": 6.96
+      },
+      {
+        "w": "open",
+        "s": 7.12,
+        "e": 7.36
+      },
+      {
+        "w": "shaft",
+        "s": 7.44,
+        "e": 7.84
+      },
+      {
+        "w": "at",
+        "s": 7.92,
+        "e": 8.0
+      },
+      {
+        "w": "the",
+        "s": 8.04,
+        "e": 8.08
+      },
+      {
+        "w": "center",
+        "s": 8.24,
+        "e": 8.48
+      },
+      {
+        "w": "of",
+        "s": 8.56,
+        "e": 8.64
+      },
+      {
+        "w": "the",
+        "s": 8.72,
+        "e": 8.76
+      },
+      {
+        "w": "tower.",
+        "s": 8.8,
+        "e": 9.28
+      }
+    ]
+  },
+  {
+    "id": "cue-02",
+    "sceneId": "c01-bank",
+    "chapterNum": "01",
+    "tag": "C01 \u00b7 BANK",
+    "chapter": "Three cars, one open shaft",
+    "color": "#d4a24c",
+    "start": 9.92,
+    "end": 17.96,
+    "text": "Only steel guide-rail beams separate the cars. All three stop at the ground floor and floors three through nineteen.",
+    "words": [
+      {
+        "w": "Only",
+        "s": 9.92,
+        "e": 10.24
+      },
+      {
+        "w": "steel",
+        "s": 10.4,
+        "e": 10.72
+      },
+      {
+        "w": "guide-rail",
+        "s": 10.88,
+        "e": 11.36
+      },
+      {
+        "w": "beams",
+        "s": 11.44,
+        "e": 11.76
+      },
+      {
+        "w": "separate",
+        "s": 11.84,
+        "e": 12.24
+      },
+      {
+        "w": "the",
+        "s": 12.28,
+        "e": 12.32
+      },
+      {
+        "w": "cars.",
+        "s": 12.4,
+        "e": 12.96
+      },
+      {
+        "w": "All",
+        "s": 13.6,
+        "e": 13.84
+      },
+      {
+        "w": "three",
+        "s": 13.92,
+        "e": 14.16
+      },
+      {
+        "w": "stop",
+        "s": 14.32,
+        "e": 14.56
+      },
+      {
+        "w": "at",
+        "s": 14.6,
+        "e": 14.64
+      },
+      {
+        "w": "the",
+        "s": 14.68,
+        "e": 14.72
+      },
+      {
+        "w": "ground",
+        "s": 14.8,
+        "e": 15.04
+      },
+      {
+        "w": "floor",
+        "s": 15.12,
+        "e": 15.52
+      },
+      {
+        "w": "and",
+        "s": 15.6,
+        "e": 15.76
+      },
+      {
+        "w": "floors",
+        "s": 15.84,
+        "e": 16.16
+      },
+      {
+        "w": "three",
+        "s": 16.32,
+        "e": 16.56
+      },
+      {
+        "w": "through",
+        "s": 16.72,
+        "e": 16.88
+      },
+      {
+        "w": "nineteen.",
+        "s": 16.96,
+        "e": 17.96
+      }
+    ]
+  },
+  {
+    "id": "cue-03",
+    "sceneId": "c01-bank",
+    "chapterNum": "01",
+    "tag": "C01 \u00b7 BANK",
+    "chapter": "Three cars, one open shaft",
+    "color": "#d4a24c",
+    "start": 18.32,
+    "end": 26.0,
+    "text": "Only Car two reaches the basement, and only Car three opens rear doors at the ground floor and the second-floor service hall.",
+    "words": [
+      {
+        "w": "Only",
+        "s": 18.32,
+        "e": 18.56
+      },
+      {
+        "w": "Car",
+        "s": 18.64,
+        "e": 18.8
+      },
+      {
+        "w": "two",
+        "s": 18.96,
+        "e": 19.28
+      },
+      {
+        "w": "reaches",
+        "s": 19.36,
+        "e": 19.68
+      },
+      {
+        "w": "the",
+        "s": 19.76,
+        "e": 19.8
+      },
+      {
+        "w": "basement,",
+        "s": 19.84,
+        "e": 20.64
+      },
+      {
+        "w": "and",
+        "s": 20.72,
+        "e": 20.8
+      },
+      {
+        "w": "only",
+        "s": 20.88,
+        "e": 21.04
+      },
+      {
+        "w": "Car",
+        "s": 21.12,
+        "e": 21.36
+      },
+      {
+        "w": "three",
+        "s": 21.52,
+        "e": 21.84
+      },
+      {
+        "w": "opens",
+        "s": 22.0,
+        "e": 22.32
+      },
+      {
+        "w": "rear",
+        "s": 22.4,
+        "e": 22.64
+      },
+      {
+        "w": "doors",
+        "s": 22.72,
+        "e": 23.04
+      },
+      {
+        "w": "at",
+        "s": 23.12,
+        "e": 23.2
+      },
+      {
+        "w": "the",
+        "s": 23.24,
+        "e": 23.28
+      },
+      {
+        "w": "ground",
+        "s": 23.36,
+        "e": 23.6
+      },
+      {
+        "w": "floor",
+        "s": 23.68,
+        "e": 24.0
+      },
+      {
+        "w": "and",
+        "s": 24.16,
+        "e": 24.24
+      },
+      {
+        "w": "the",
+        "s": 24.32,
+        "e": 24.4
+      },
+      {
+        "w": "second-floor",
+        "s": 24.48,
+        "e": 25.04
+      },
+      {
+        "w": "service",
+        "s": 25.12,
+        "e": 25.44
+      },
+      {
+        "w": "hall.",
+        "s": 25.52,
+        "e": 26.0
+      }
+    ]
+  },
+  {
+    "id": "cue-04",
+    "sceneId": "c02-machine",
+    "chapterNum": "02",
+    "tag": "C02 \u00b7 18ATF",
+    "chapter": "Level 21 \u00b7 Otis 18ATF traction machines",
+    "color": "#4ec3dc",
+    "start": 27.8,
+    "end": 35.04,
+    "text": "Above the shaft on floor twenty-one sit three Otis 18ATF geared traction machines.",
+    "words": [
+      {
+        "w": "Above",
+        "s": 27.8,
+        "e": 28.12
+      },
+      {
+        "w": "the",
+        "s": 28.2,
+        "e": 28.28
+      },
+      {
+        "w": "shaft",
+        "s": 28.36,
+        "e": 28.76
+      },
+      {
+        "w": "on",
+        "s": 28.84,
+        "e": 29.0
+      },
+      {
+        "w": "floor",
+        "s": 29.12,
+        "e": 29.24
+      },
+      {
+        "w": "twenty-one",
+        "s": 29.32,
+        "e": 30.2
+      },
+      {
+        "w": "sit",
+        "s": 30.28,
+        "e": 30.52
+      },
+      {
+        "w": "three",
+        "s": 30.72,
+        "e": 30.92
+      },
+      {
+        "w": "Otis",
+        "s": 31.0,
+        "e": 31.48
+      },
+      {
+        "w": "18ATF",
+        "s": 31.56,
+        "e": 32.92
+      },
+      {
+        "w": "geared",
+        "s": 33.0,
+        "e": 33.32
+      },
+      {
+        "w": "traction",
+        "s": 33.52,
+        "e": 33.72
+      },
+      {
+        "w": "machines.",
+        "s": 33.8,
+        "e": 35.04
+      }
+    ]
+  },
+  {
+    "id": "cue-05",
+    "sceneId": "c02-machine",
+    "chapterNum": "02",
+    "tag": "C02 \u00b7 18ATF",
+    "chapter": "Level 21 \u00b7 Otis 18ATF traction machines",
+    "color": "#4ec3dc",
+    "start": 35.08,
+    "end": 42.387,
+    "text": "Each 20-HP motor runs on 380V variable-frequency power up to thirty-nine hertz.",
+    "words": [
+      {
+        "w": "Each",
+        "s": 35.08,
+        "e": 35.32
+      },
+      {
+        "w": "20-HP",
+        "s": 35.4,
+        "e": 36.28
+      },
+      {
+        "w": "motor",
+        "s": 36.36,
+        "e": 36.76
+      },
+      {
+        "w": "runs",
+        "s": 36.84,
+        "e": 37.08
+      },
+      {
+        "w": "on",
+        "s": 37.16,
+        "e": 37.32
+      },
+      {
+        "w": "380V",
+        "s": 37.4,
+        "e": 38.6
+      },
+      {
+        "w": "variable-frequency",
+        "s": 38.68,
+        "e": 39.72
+      },
+      {
+        "w": "power",
+        "s": 39.8,
+        "e": 40.28
+      },
+      {
+        "w": "up",
+        "s": 40.36,
+        "e": 40.44
+      },
+      {
+        "w": "to",
+        "s": 40.52,
+        "e": 40.68
+      },
+      {
+        "w": "thirty-nine",
+        "s": 40.72,
+        "e": 41.24
+      },
+      {
+        "w": "hertz.",
+        "s": 41.32,
+        "e": 42.387
+      }
+    ]
+  },
+  {
+    "id": "cue-06",
+    "sceneId": "c02-machine",
+    "chapterNum": "02",
+    "tag": "C02 \u00b7 18ATF",
+    "chapter": "Level 21 \u00b7 Otis 18ATF traction machines",
+    "color": "#4ec3dc",
+    "start": 42.493,
+    "end": 48.627,
+    "text": "Before a car moves, a 1Point-six-amp DC coil lifts the spring-applied drum brake.",
+    "words": [
+      {
+        "w": "Before",
+        "s": 42.493,
+        "e": 42.6
+      },
+      {
+        "w": "a",
+        "s": 42.64,
+        "e": 42.68
+      },
+      {
+        "w": "car",
+        "s": 42.76,
+        "e": 43.0
+      },
+      {
+        "w": "moves,",
+        "s": 43.08,
+        "e": 43.76
+      },
+      {
+        "w": "a",
+        "s": 43.8,
+        "e": 43.88
+      },
+      {
+        "w": "1Point-six-amp",
+        "s": 43.96,
+        "e": 45.08
+      },
+      {
+        "w": "DC",
+        "s": 45.16,
+        "e": 45.56
+      },
+      {
+        "w": "coil",
+        "s": 45.64,
+        "e": 46.12
+      },
+      {
+        "w": "lifts",
+        "s": 46.2,
+        "e": 46.52
+      },
+      {
+        "w": "the",
+        "s": 46.6,
+        "e": 46.68
+      },
+      {
+        "w": "spring-applied",
+        "s": 46.76,
+        "e": 47.4
+      },
+      {
+        "w": "drum",
+        "s": 47.48,
+        "e": 47.72
+      },
+      {
+        "w": "brake.",
+        "s": 47.8,
+        "e": 48.627
+      }
+    ]
+  },
+  {
+    "id": "cue-07",
+    "sceneId": "c02-machine",
+    "chapterNum": "02",
+    "tag": "C02 \u00b7 18ATF",
+    "chapter": "Level 21 \u00b7 Otis 18ATF traction machines",
+    "color": "#4ec3dc",
+    "start": 48.653,
+    "end": 56.52,
+    "text": "The worm gear turns the grooved drive sheave, moving the car at five hundred feet per minute while the Type E-Car governor tracks speed",
+    "words": [
+      {
+        "w": "The",
+        "s": 48.653,
+        "e": 48.693
+      },
+      {
+        "w": "worm",
+        "s": 48.76,
+        "e": 49.0
+      },
+      {
+        "w": "gear",
+        "s": 49.08,
+        "e": 49.4
+      },
+      {
+        "w": "turns",
+        "s": 49.48,
+        "e": 49.8
+      },
+      {
+        "w": "the",
+        "s": 49.88,
+        "e": 49.96
+      },
+      {
+        "w": "grooved",
+        "s": 50.04,
+        "e": 50.36
+      },
+      {
+        "w": "drive",
+        "s": 50.44,
+        "e": 50.76
+      },
+      {
+        "w": "sheave,",
+        "s": 50.84,
+        "e": 51.44
+      },
+      {
+        "w": "moving",
+        "s": 51.48,
+        "e": 51.72
+      },
+      {
+        "w": "the",
+        "s": 51.8,
+        "e": 51.88
+      },
+      {
+        "w": "car",
+        "s": 52.04,
+        "e": 52.2
+      },
+      {
+        "w": "at",
+        "s": 52.32,
+        "e": 52.44
+      },
+      {
+        "w": "five",
+        "s": 52.52,
+        "e": 52.68
+      },
+      {
+        "w": "hundred",
+        "s": 52.76,
+        "e": 53.0
+      },
+      {
+        "w": "feet",
+        "s": 53.08,
+        "e": 53.32
+      },
+      {
+        "w": "per",
+        "s": 53.4,
+        "e": 53.48
+      },
+      {
+        "w": "minute",
+        "s": 53.56,
+        "e": 53.96
+      },
+      {
+        "w": "while",
+        "s": 54.04,
+        "e": 54.2
+      },
+      {
+        "w": "the",
+        "s": 54.24,
+        "e": 54.28
+      },
+      {
+        "w": "Type",
+        "s": 54.36,
+        "e": 54.68
+      },
+      {
+        "w": "E-Car",
+        "s": 54.76,
+        "e": 55.16
+      },
+      {
+        "w": "governor",
+        "s": 55.2,
+        "e": 55.64
+      },
+      {
+        "w": "tracks",
+        "s": 55.72,
+        "e": 56.04
+      },
+      {
+        "w": "speed",
+        "s": 56.12,
+        "e": 56.52
+      }
+    ]
+  },
+  {
+    "id": "cue-08",
+    "sceneId": "c02-machine",
+    "chapterNum": "02",
+    "tag": "C02 \u00b7 18ATF",
+    "chapter": "Level 21 \u00b7 Otis 18ATF traction machines",
+    "color": "#4ec3dc",
+    "start": 56.6,
+    "end": 58.76,
+    "text": "and trips at six hundred ten.",
+    "words": [
+      {
+        "w": "and",
+        "s": 56.6,
+        "e": 56.68
+      },
+      {
+        "w": "trips",
+        "s": 56.76,
+        "e": 57.16
+      },
+      {
+        "w": "at",
+        "s": 57.24,
+        "e": 57.4
+      },
+      {
+        "w": "six",
+        "s": 57.48,
+        "e": 57.56
+      },
+      {
+        "w": "hundred",
+        "s": 57.64,
+        "e": 57.8
+      },
+      {
+        "w": "ten.",
+        "s": 57.96,
+        "e": 58.76
+      }
+    ]
+  },
+  {
+    "id": "cue-09",
+    "sceneId": "c03-cabinet",
+    "chapterNum": "03",
+    "tag": "C03 \u00b7 E311VF",
+    "chapter": "Inside the Otis E311VF controller",
+    "color": "#f0c05a",
+    "start": 60.48,
+    "end": 74.667,
+    "text": "Beside each machine stands an Otis Elevonic E311VF cabinet\u2014built in 1995 on Car one, 2006 on Car two, and 2012 on Car three.",
+    "words": [
+      {
+        "w": "Beside",
+        "s": 60.48,
+        "e": 60.88
+      },
+      {
+        "w": "each",
+        "s": 60.96,
+        "e": 61.12
+      },
+      {
+        "w": "machine",
+        "s": 61.2,
+        "e": 61.76
+      },
+      {
+        "w": "stands",
+        "s": 61.84,
+        "e": 62.08
+      },
+      {
+        "w": "an",
+        "s": 62.16,
+        "e": 62.32
+      },
+      {
+        "w": "Otis",
+        "s": 62.4,
+        "e": 62.8
+      },
+      {
+        "w": "Elevonic",
+        "s": 62.88,
+        "e": 63.6
+      },
+      {
+        "w": "E311VF",
+        "s": 63.76,
+        "e": 65.28
+      },
+      {
+        "w": "cabinet\u2014built",
+        "s": 65.36,
+        "e": 66.56
+      },
+      {
+        "w": "in",
+        "s": 66.64,
+        "e": 66.72
+      },
+      {
+        "w": "1995",
+        "s": 66.8,
+        "e": 67.84
+      },
+      {
+        "w": "on",
+        "s": 67.92,
+        "e": 68.08
+      },
+      {
+        "w": "Car",
+        "s": 68.24,
+        "e": 68.4
+      },
+      {
+        "w": "one,",
+        "s": 68.48,
+        "e": 69.24
+      },
+      {
+        "w": "2006",
+        "s": 69.28,
+        "e": 70.32
+      },
+      {
+        "w": "on",
+        "s": 70.4,
+        "e": 70.48
+      },
+      {
+        "w": "Car",
+        "s": 70.56,
+        "e": 70.8
+      },
+      {
+        "w": "two,",
+        "s": 70.88,
+        "e": 71.56
+      },
+      {
+        "w": "and",
+        "s": 71.6,
+        "e": 71.76
+      },
+      {
+        "w": "2012",
+        "s": 71.84,
+        "e": 72.88
+      },
+      {
+        "w": "on",
+        "s": 72.96,
+        "e": 73.04
+      },
+      {
+        "w": "Car",
+        "s": 73.12,
+        "e": 73.36
+      },
+      {
+        "w": "three.",
+        "s": 73.44,
+        "e": 74.667
+      }
+    ]
+  },
+  {
+    "id": "cue-10",
+    "sceneId": "c03-cabinet",
+    "chapterNum": "03",
+    "tag": "C03 \u00b7 E311VF",
+    "chapter": "Inside the Otis E311VF controller",
+    "color": "#f0c05a",
+    "start": 74.773,
+    "end": 83.64,
+    "text": "Three line-transformer coils step 208 volts up to the drive, while seven ceramic coils on top burn off braking heat.",
+    "words": [
+      {
+        "w": "Three",
+        "s": 74.773,
+        "e": 74.88
+      },
+      {
+        "w": "line-transformer",
+        "s": 74.96,
+        "e": 75.92
+      },
+      {
+        "w": "coils",
+        "s": 76.0,
+        "e": 76.4
+      },
+      {
+        "w": "step",
+        "s": 76.48,
+        "e": 76.8
+      },
+      {
+        "w": "208",
+        "s": 76.88,
+        "e": 77.52
+      },
+      {
+        "w": "volts",
+        "s": 77.6,
+        "e": 78.0
+      },
+      {
+        "w": "up",
+        "s": 78.08,
+        "e": 78.24
+      },
+      {
+        "w": "to",
+        "s": 78.32,
+        "e": 78.4
+      },
+      {
+        "w": "the",
+        "s": 78.44,
+        "e": 78.48
+      },
+      {
+        "w": "drive,",
+        "s": 78.56,
+        "e": 79.32
+      },
+      {
+        "w": "while",
+        "s": 79.36,
+        "e": 79.6
+      },
+      {
+        "w": "seven",
+        "s": 79.68,
+        "e": 80.0
+      },
+      {
+        "w": "ceramic",
+        "s": 80.12,
+        "e": 80.48
+      },
+      {
+        "w": "coils",
+        "s": 80.56,
+        "e": 80.96
+      },
+      {
+        "w": "on",
+        "s": 81.04,
+        "e": 81.2
+      },
+      {
+        "w": "top",
+        "s": 81.44,
+        "e": 81.68
+      },
+      {
+        "w": "burn",
+        "s": 81.76,
+        "e": 81.92
+      },
+      {
+        "w": "off",
+        "s": 82.0,
+        "e": 82.16
+      },
+      {
+        "w": "braking",
+        "s": 82.24,
+        "e": 82.56
+      },
+      {
+        "w": "heat.",
+        "s": 82.64,
+        "e": 83.64
+      }
+    ]
+  },
+  {
+    "id": "cue-11",
+    "sceneId": "c03-cabinet",
+    "chapterNum": "03",
+    "tag": "C03 \u00b7 E311VF",
+    "chapter": "Inside the Otis E311VF controller",
+    "color": "#f0c05a",
+    "start": 83.68,
+    "end": 93.76,
+    "text": "Inside, the motion board and ring-communication board link all three cars through plugs 1P through 8P\u2014with Car one acting as the hub for every",
+    "words": [
+      {
+        "w": "Inside,",
+        "s": 83.68,
+        "e": 84.453
+      },
+      {
+        "w": "the",
+        "s": 84.507,
+        "e": 84.56
+      },
+      {
+        "w": "motion",
+        "s": 84.76,
+        "e": 84.96
+      },
+      {
+        "w": "board",
+        "s": 85.16,
+        "e": 85.36
+      },
+      {
+        "w": "and",
+        "s": 85.44,
+        "e": 85.52
+      },
+      {
+        "w": "ring-communication",
+        "s": 85.6,
+        "e": 86.48
+      },
+      {
+        "w": "board",
+        "s": 86.56,
+        "e": 86.96
+      },
+      {
+        "w": "link",
+        "s": 87.04,
+        "e": 87.36
+      },
+      {
+        "w": "all",
+        "s": 87.44,
+        "e": 87.6
+      },
+      {
+        "w": "three",
+        "s": 87.68,
+        "e": 87.92
+      },
+      {
+        "w": "cars",
+        "s": 88.16,
+        "e": 88.4
+      },
+      {
+        "w": "through",
+        "s": 88.52,
+        "e": 88.64
+      },
+      {
+        "w": "plugs",
+        "s": 88.72,
+        "e": 89.12
+      },
+      {
+        "w": "1P",
+        "s": 89.2,
+        "e": 89.92
+      },
+      {
+        "w": "through",
+        "s": 90.04,
+        "e": 90.16
+      },
+      {
+        "w": "8P\u2014with",
+        "s": 90.24,
+        "e": 91.36
+      },
+      {
+        "w": "Car",
+        "s": 91.44,
+        "e": 91.68
+      },
+      {
+        "w": "one",
+        "s": 91.76,
+        "e": 92.08
+      },
+      {
+        "w": "acting",
+        "s": 92.16,
+        "e": 92.48
+      },
+      {
+        "w": "as",
+        "s": 92.56,
+        "e": 92.64
+      },
+      {
+        "w": "the",
+        "s": 92.72,
+        "e": 92.8
+      },
+      {
+        "w": "hub",
+        "s": 92.88,
+        "e": 93.12
+      },
+      {
+        "w": "for",
+        "s": 93.2,
+        "e": 93.36
+      },
+      {
+        "w": "every",
+        "s": 93.44,
+        "e": 93.76
+      }
+    ]
+  },
+  {
+    "id": "cue-12",
+    "sceneId": "c03-cabinet",
+    "chapterNum": "03",
+    "tag": "C03 \u00b7 E311VF",
+    "chapter": "Inside the Otis E311VF controller",
+    "color": "#f0c05a",
+    "start": 93.88,
+    "end": 95.2,
+    "text": "hall riser.",
+    "words": [
+      {
+        "w": "hall",
+        "s": 93.88,
+        "e": 94.0
+      },
+      {
+        "w": "riser.",
+        "s": 94.08,
+        "e": 95.2
+      }
+    ]
+  },
+  {
+    "id": "cue-13",
+    "sceneId": "c04-kinematics",
+    "chapterNum": "04",
+    "tag": "C04 \u00b7 BALANCE",
+    "chapter": "The balance in motion",
+    "color": "#5cd0b3",
+    "start": 96.92,
+    "end": 107.32,
+    "text": "Here is why traction works. Steel hoist ropes carry each 2,000-lb-rated car over the drive sheave to a counterweight that balances the empty car",
+    "words": [
+      {
+        "w": "Here",
+        "s": 96.92,
+        "e": 97.08
+      },
+      {
+        "w": "is",
+        "s": 97.16,
+        "e": 97.32
+      },
+      {
+        "w": "why",
+        "s": 97.4,
+        "e": 97.56
+      },
+      {
+        "w": "traction",
+        "s": 97.64,
+        "e": 98.12
+      },
+      {
+        "w": "works.",
+        "s": 98.2,
+        "e": 99.24
+      },
+      {
+        "w": "Steel",
+        "s": 99.32,
+        "e": 99.64
+      },
+      {
+        "w": "hoist",
+        "s": 99.72,
+        "e": 100.04
+      },
+      {
+        "w": "ropes",
+        "s": 100.12,
+        "e": 100.44
+      },
+      {
+        "w": "carry",
+        "s": 100.52,
+        "e": 100.84
+      },
+      {
+        "w": "each",
+        "s": 100.92,
+        "e": 101.24
+      },
+      {
+        "w": "2,000-lb-rated",
+        "s": 101.32,
+        "e": 102.6
+      },
+      {
+        "w": "car",
+        "s": 102.68,
+        "e": 103.08
+      },
+      {
+        "w": "over",
+        "s": 103.24,
+        "e": 103.4
+      },
+      {
+        "w": "the",
+        "s": 103.48,
+        "e": 103.56
+      },
+      {
+        "w": "drive",
+        "s": 103.76,
+        "e": 103.96
+      },
+      {
+        "w": "sheave",
+        "s": 104.04,
+        "e": 104.36
+      },
+      {
+        "w": "to",
+        "s": 104.44,
+        "e": 104.52
+      },
+      {
+        "w": "a",
+        "s": 104.6,
+        "e": 104.68
+      },
+      {
+        "w": "counterweight",
+        "s": 104.88,
+        "e": 105.48
+      },
+      {
+        "w": "that",
+        "s": 105.6,
+        "e": 105.72
+      },
+      {
+        "w": "balances",
+        "s": 106.0,
+        "e": 106.28
+      },
+      {
+        "w": "the",
+        "s": 106.36,
+        "e": 106.44
+      },
+      {
+        "w": "empty",
+        "s": 106.52,
+        "e": 106.76
+      },
+      {
+        "w": "car",
+        "s": 106.84,
+        "e": 107.32
+      }
+    ]
+  },
+  {
+    "id": "cue-14",
+    "sceneId": "c04-kinematics",
+    "chapterNum": "04",
+    "tag": "C04 \u00b7 BALANCE",
+    "chapter": "The balance in motion",
+    "color": "#5cd0b3",
+    "start": 107.52,
+    "end": 113.4,
+    "text": "plus about half a load. Watch Car three climb from floor nine to thirteen.",
+    "words": [
+      {
+        "w": "plus",
+        "s": 107.52,
+        "e": 107.72
+      },
+      {
+        "w": "about",
+        "s": 107.8,
+        "e": 108.04
+      },
+      {
+        "w": "half",
+        "s": 108.12,
+        "e": 108.28
+      },
+      {
+        "w": "a",
+        "s": 108.36,
+        "e": 108.4
+      },
+      {
+        "w": "load.",
+        "s": 108.44,
+        "e": 109.56
+      },
+      {
+        "w": "Watch",
+        "s": 109.64,
+        "e": 109.72
+      },
+      {
+        "w": "Car",
+        "s": 109.8,
+        "e": 110.04
+      },
+      {
+        "w": "three",
+        "s": 110.12,
+        "e": 110.44
+      },
+      {
+        "w": "climb",
+        "s": 110.52,
+        "e": 110.84
+      },
+      {
+        "w": "from",
+        "s": 110.92,
+        "e": 111.08
+      },
+      {
+        "w": "floor",
+        "s": 111.16,
+        "e": 111.4
+      },
+      {
+        "w": "nine",
+        "s": 111.48,
+        "e": 111.88
+      },
+      {
+        "w": "to",
+        "s": 111.96,
+        "e": 112.04
+      },
+      {
+        "w": "thirteen.",
+        "s": 112.08,
+        "e": 113.4
+      }
+    ]
+  },
+  {
+    "id": "cue-15",
+    "sceneId": "c04-kinematics",
+    "chapterNum": "04",
+    "tag": "C04 \u00b7 BALANCE",
+    "chapter": "The balance in motion",
+    "color": "#5cd0b3",
+    "start": 113.48,
+    "end": 120.84,
+    "text": "Its counterweight glides straight down past it, so the motor moves only the difference while Car two serves the basement.",
+    "words": [
+      {
+        "w": "Its",
+        "s": 113.48,
+        "e": 113.56
+      },
+      {
+        "w": "counterweight",
+        "s": 113.72,
+        "e": 114.2
+      },
+      {
+        "w": "glides",
+        "s": 114.28,
+        "e": 114.6
+      },
+      {
+        "w": "straight",
+        "s": 114.68,
+        "e": 115.0
+      },
+      {
+        "w": "down",
+        "s": 115.08,
+        "e": 115.32
+      },
+      {
+        "w": "past",
+        "s": 115.4,
+        "e": 115.72
+      },
+      {
+        "w": "it,",
+        "s": 115.8,
+        "e": 116.253
+      },
+      {
+        "w": "so",
+        "s": 116.307,
+        "e": 116.36
+      },
+      {
+        "w": "the",
+        "s": 116.4,
+        "e": 116.44
+      },
+      {
+        "w": "motor",
+        "s": 116.52,
+        "e": 116.76
+      },
+      {
+        "w": "moves",
+        "s": 116.84,
+        "e": 117.16
+      },
+      {
+        "w": "only",
+        "s": 117.24,
+        "e": 117.48
+      },
+      {
+        "w": "the",
+        "s": 117.56,
+        "e": 117.64
+      },
+      {
+        "w": "difference",
+        "s": 117.72,
+        "e": 118.28
+      },
+      {
+        "w": "while",
+        "s": 118.36,
+        "e": 118.52
+      },
+      {
+        "w": "Car",
+        "s": 118.6,
+        "e": 118.84
+      },
+      {
+        "w": "two",
+        "s": 118.92,
+        "e": 119.24
+      },
+      {
+        "w": "serves",
+        "s": 119.32,
+        "e": 119.56
+      },
+      {
+        "w": "the",
+        "s": 119.64,
+        "e": 119.72
+      },
+      {
+        "w": "basement.",
+        "s": 119.84,
+        "e": 120.84
+      }
+    ]
+  },
+  {
+    "id": "cue-16",
+    "sceneId": "c05-doors-safety",
+    "chapterNum": "05",
+    "tag": "C05 \u00b7 DOORS",
+    "chapter": "AT400 opener, hall door backside & safety chain",
+    "color": "#f09a36",
+    "start": 122.56,
+    "end": 131.8,
+    "text": "Each cab rides inside a steel sling with roller guides, under-car safeties, and a 2015 Innovation operating panel.",
+    "words": [
+      {
+        "w": "Each",
+        "s": 122.56,
+        "e": 122.88
+      },
+      {
+        "w": "cab",
+        "s": 123.08,
+        "e": 123.28
+      },
+      {
+        "w": "rides",
+        "s": 123.48,
+        "e": 123.68
+      },
+      {
+        "w": "inside",
+        "s": 123.76,
+        "e": 124.16
+      },
+      {
+        "w": "a",
+        "s": 124.24,
+        "e": 124.4
+      },
+      {
+        "w": "steel",
+        "s": 124.48,
+        "e": 124.8
+      },
+      {
+        "w": "sling",
+        "s": 124.88,
+        "e": 125.28
+      },
+      {
+        "w": "with",
+        "s": 125.36,
+        "e": 125.52
+      },
+      {
+        "w": "roller",
+        "s": 125.68,
+        "e": 125.84
+      },
+      {
+        "w": "guides,",
+        "s": 125.92,
+        "e": 126.6
+      },
+      {
+        "w": "under-car",
+        "s": 126.64,
+        "e": 127.12
+      },
+      {
+        "w": "safeties,",
+        "s": 127.16,
+        "e": 128.027
+      },
+      {
+        "w": "and",
+        "s": 128.053,
+        "e": 128.093
+      },
+      {
+        "w": "a",
+        "s": 128.24,
+        "e": 128.28
+      },
+      {
+        "w": "2015",
+        "s": 128.32,
+        "e": 129.52
+      },
+      {
+        "w": "Innovation",
+        "s": 129.6,
+        "e": 130.16
+      },
+      {
+        "w": "operating",
+        "s": 130.24,
+        "e": 130.72
+      },
+      {
+        "w": "panel.",
+        "s": 130.8,
+        "e": 131.8
+      }
+    ]
+  },
+  {
+    "id": "cue-17",
+    "sceneId": "c05-doors-safety",
+    "chapterNum": "05",
+    "tag": "C05 \u00b7 DOORS",
+    "chapter": "AT400 opener, hall door backside & safety chain",
+    "color": "#f09a36",
+    "start": 131.84,
+    "end": 143.12,
+    "text": "On top sits the Otis AT400 door opener\u2014its 110V motor, toothed drive belt, and belt tensioner pulley moving the car doors, while Car three",
+    "words": [
+      {
+        "w": "On",
+        "s": 131.84,
+        "e": 132.0
+      },
+      {
+        "w": "top",
+        "s": 132.24,
+        "e": 132.48
+      },
+      {
+        "w": "sits",
+        "s": 132.56,
+        "e": 132.72
+      },
+      {
+        "w": "the",
+        "s": 132.8,
+        "e": 132.96
+      },
+      {
+        "w": "Otis",
+        "s": 133.04,
+        "e": 133.44
+      },
+      {
+        "w": "AT400",
+        "s": 133.52,
+        "e": 134.56
+      },
+      {
+        "w": "door",
+        "s": 134.68,
+        "e": 134.8
+      },
+      {
+        "w": "opener\u2014its",
+        "s": 134.88,
+        "e": 136.08
+      },
+      {
+        "w": "110V",
+        "s": 136.16,
+        "e": 136.96
+      },
+      {
+        "w": "motor,",
+        "s": 137.04,
+        "e": 137.72
+      },
+      {
+        "w": "toothed",
+        "s": 137.76,
+        "e": 138.16
+      },
+      {
+        "w": "drive",
+        "s": 138.24,
+        "e": 138.56
+      },
+      {
+        "w": "belt,",
+        "s": 138.84,
+        "e": 139.173
+      },
+      {
+        "w": "and",
+        "s": 139.227,
+        "e": 139.28
+      },
+      {
+        "w": "belt",
+        "s": 139.36,
+        "e": 139.6
+      },
+      {
+        "w": "tensioner",
+        "s": 139.64,
+        "e": 140.08
+      },
+      {
+        "w": "pulley",
+        "s": 140.12,
+        "e": 140.48
+      },
+      {
+        "w": "moving",
+        "s": 140.56,
+        "e": 140.8
+      },
+      {
+        "w": "the",
+        "s": 140.88,
+        "e": 140.96
+      },
+      {
+        "w": "car",
+        "s": 141.08,
+        "e": 141.2
+      },
+      {
+        "w": "doors,",
+        "s": 141.28,
+        "e": 142.12
+      },
+      {
+        "w": "while",
+        "s": 142.16,
+        "e": 142.32
+      },
+      {
+        "w": "Car",
+        "s": 142.48,
+        "e": 142.64
+      },
+      {
+        "w": "three",
+        "s": 142.88,
+        "e": 143.12
+      }
+    ]
+  },
+  {
+    "id": "cue-18",
+    "sceneId": "c05-doors-safety",
+    "chapterNum": "05",
+    "tag": "C05 \u00b7 DOORS",
+    "chapter": "AT400 opener, hall door backside & safety chain",
+    "color": "#f09a36",
+    "start": 143.2,
+    "end": 147.0,
+    "text": "carries a second opener on the back for its rear stops.",
+    "words": [
+      {
+        "w": "carries",
+        "s": 143.2,
+        "e": 143.52
+      },
+      {
+        "w": "a",
+        "s": 143.68,
+        "e": 143.72
+      },
+      {
+        "w": "second",
+        "s": 143.76,
+        "e": 144.08
+      },
+      {
+        "w": "opener",
+        "s": 144.16,
+        "e": 144.48
+      },
+      {
+        "w": "on",
+        "s": 144.56,
+        "e": 144.64
+      },
+      {
+        "w": "the",
+        "s": 144.72,
+        "e": 144.8
+      },
+      {
+        "w": "back",
+        "s": 145.0,
+        "e": 145.2
+      },
+      {
+        "w": "for",
+        "s": 145.28,
+        "e": 145.36
+      },
+      {
+        "w": "its",
+        "s": 145.44,
+        "e": 145.6
+      },
+      {
+        "w": "rear",
+        "s": 145.68,
+        "e": 145.92
+      },
+      {
+        "w": "stops.",
+        "s": 146.44,
+        "e": 147.0
+      }
+    ]
+  },
+  {
+    "id": "cue-19",
+    "sceneId": "c05-doors-safety",
+    "chapterNum": "05",
+    "tag": "C05 \u00b7 DOORS",
+    "chapter": "AT400 opener, hall door backside & safety chain",
+    "color": "#f09a36",
+    "start": 147.04,
+    "end": 150.92,
+    "text": "Now look at the backside of the hall door from inside the shaft.",
+    "words": [
+      {
+        "w": "Now",
+        "s": 147.04,
+        "e": 147.2
+      },
+      {
+        "w": "look",
+        "s": 147.28,
+        "e": 147.36
+      },
+      {
+        "w": "at",
+        "s": 147.4,
+        "e": 147.44
+      },
+      {
+        "w": "the",
+        "s": 147.52,
+        "e": 147.68
+      },
+      {
+        "w": "backside",
+        "s": 147.84,
+        "e": 148.16
+      },
+      {
+        "w": "of",
+        "s": 148.24,
+        "e": 148.32
+      },
+      {
+        "w": "the",
+        "s": 148.36,
+        "e": 148.4
+      },
+      {
+        "w": "hall",
+        "s": 148.48,
+        "e": 148.64
+      },
+      {
+        "w": "door",
+        "s": 148.72,
+        "e": 149.04
+      },
+      {
+        "w": "from",
+        "s": 149.16,
+        "e": 149.28
+      },
+      {
+        "w": "inside",
+        "s": 149.36,
+        "e": 149.76
+      },
+      {
+        "w": "the",
+        "s": 149.8,
+        "e": 149.84
+      },
+      {
+        "w": "shaft.",
+        "s": 149.92,
+        "e": 150.92
+      }
+    ]
+  },
+  {
+    "id": "cue-20",
+    "sceneId": "c05-doors-safety",
+    "chapterNum": "05",
+    "tag": "C05 \u00b7 DOORS",
+    "chapter": "AT400 opener, hall door backside & safety chain",
+    "color": "#f09a36",
+    "start": 150.96,
+    "end": 160.28,
+    "text": "Two staggered panels hang from spinning hanger rollers and anti-lift up-thrust rollers on steel tracks, guided by gibs in the sill below.",
+    "words": [
+      {
+        "w": "Two",
+        "s": 150.96,
+        "e": 151.2
+      },
+      {
+        "w": "staggered",
+        "s": 151.28,
+        "e": 151.76
+      },
+      {
+        "w": "panels",
+        "s": 152.0,
+        "e": 152.24
+      },
+      {
+        "w": "hang",
+        "s": 152.32,
+        "e": 152.56
+      },
+      {
+        "w": "from",
+        "s": 152.68,
+        "e": 152.8
+      },
+      {
+        "w": "spinning",
+        "s": 152.88,
+        "e": 153.2
+      },
+      {
+        "w": "hanger",
+        "s": 153.28,
+        "e": 153.6
+      },
+      {
+        "w": "rollers",
+        "s": 153.88,
+        "e": 154.16
+      },
+      {
+        "w": "and",
+        "s": 154.24,
+        "e": 154.4
+      },
+      {
+        "w": "anti-lift",
+        "s": 154.48,
+        "e": 155.2
+      },
+      {
+        "w": "up-thrust",
+        "s": 155.28,
+        "e": 155.76
+      },
+      {
+        "w": "rollers",
+        "s": 155.84,
+        "e": 156.32
+      },
+      {
+        "w": "on",
+        "s": 156.44,
+        "e": 156.56
+      },
+      {
+        "w": "steel",
+        "s": 156.64,
+        "e": 156.88
+      },
+      {
+        "w": "tracks,",
+        "s": 156.96,
+        "e": 157.8
+      },
+      {
+        "w": "guided",
+        "s": 157.84,
+        "e": 158.08
+      },
+      {
+        "w": "by",
+        "s": 158.16,
+        "e": 158.32
+      },
+      {
+        "w": "gibs",
+        "s": 158.4,
+        "e": 158.72
+      },
+      {
+        "w": "in",
+        "s": 158.8,
+        "e": 158.88
+      },
+      {
+        "w": "the",
+        "s": 158.96,
+        "e": 159.04
+      },
+      {
+        "w": "sill",
+        "s": 159.08,
+        "e": 159.28
+      },
+      {
+        "w": "below.",
+        "s": 159.76,
+        "e": 160.28
+      }
+    ]
+  },
+  {
+    "id": "cue-21",
+    "sceneId": "c05-doors-safety",
+    "chapterNum": "05",
+    "tag": "C05 \u00b7 DOORS",
+    "chapter": "AT400 opener, hall door backside & safety chain",
+    "color": "#f09a36",
+    "start": 160.32,
+    "end": 168.96,
+    "text": "A relating cable loops around a sheave on the slow panel so both panels arrive together at a 2:1 ratio, while a coiled spirator",
+    "words": [
+      {
+        "w": "A",
+        "s": 160.32,
+        "e": 160.36
+      },
+      {
+        "w": "relating",
+        "s": 160.4,
+        "e": 160.88
+      },
+      {
+        "w": "cable",
+        "s": 160.92,
+        "e": 161.28
+      },
+      {
+        "w": "loops",
+        "s": 161.36,
+        "e": 161.6
+      },
+      {
+        "w": "around",
+        "s": 161.68,
+        "e": 161.92
+      },
+      {
+        "w": "a",
+        "s": 162.0,
+        "e": 162.08
+      },
+      {
+        "w": "sheave",
+        "s": 162.16,
+        "e": 162.48
+      },
+      {
+        "w": "on",
+        "s": 162.56,
+        "e": 162.64
+      },
+      {
+        "w": "the",
+        "s": 162.72,
+        "e": 162.8
+      },
+      {
+        "w": "slow",
+        "s": 162.88,
+        "e": 163.12
+      },
+      {
+        "w": "panel",
+        "s": 163.44,
+        "e": 163.76
+      },
+      {
+        "w": "so",
+        "s": 163.88,
+        "e": 164.0
+      },
+      {
+        "w": "both",
+        "s": 164.12,
+        "e": 164.24
+      },
+      {
+        "w": "panels",
+        "s": 164.32,
+        "e": 164.64
+      },
+      {
+        "w": "arrive",
+        "s": 164.72,
+        "e": 165.04
+      },
+      {
+        "w": "together",
+        "s": 165.12,
+        "e": 165.68
+      },
+      {
+        "w": "at",
+        "s": 165.72,
+        "e": 165.76
+      },
+      {
+        "w": "a",
+        "s": 166.0,
+        "e": 166.053
+      },
+      {
+        "w": "2:1",
+        "s": 166.107,
+        "e": 166.56
+      },
+      {
+        "w": "ratio,",
+        "s": 167.04,
+        "e": 167.573
+      },
+      {
+        "w": "while",
+        "s": 167.627,
+        "e": 167.68
+      },
+      {
+        "w": "a",
+        "s": 167.76,
+        "e": 167.84
+      },
+      {
+        "w": "coiled",
+        "s": 167.92,
+        "e": 168.24
+      },
+      {
+        "w": "spirator",
+        "s": 168.4,
+        "e": 168.96
+      }
+    ]
+  },
+  {
+    "id": "cue-22",
+    "sceneId": "c05-doors-safety",
+    "chapterNum": "05",
+    "tag": "C05 \u00b7 DOORS",
+    "chapter": "AT400 opener, hall door backside & safety chain",
+    "color": "#f09a36",
+    "start": 169.04,
+    "end": 173.08,
+    "text": "spring tensioner pulls the hall door shut after the car leaves.",
+    "words": [
+      {
+        "w": "spring",
+        "s": 169.04,
+        "e": 169.28
+      },
+      {
+        "w": "tensioner",
+        "s": 169.32,
+        "e": 169.92
+      },
+      {
+        "w": "pulls",
+        "s": 170.04,
+        "e": 170.24
+      },
+      {
+        "w": "the",
+        "s": 170.32,
+        "e": 170.4
+      },
+      {
+        "w": "hall",
+        "s": 170.52,
+        "e": 170.64
+      },
+      {
+        "w": "door",
+        "s": 170.8,
+        "e": 170.96
+      },
+      {
+        "w": "shut",
+        "s": 171.04,
+        "e": 171.36
+      },
+      {
+        "w": "after",
+        "s": 171.44,
+        "e": 171.68
+      },
+      {
+        "w": "the",
+        "s": 171.72,
+        "e": 171.76
+      },
+      {
+        "w": "car",
+        "s": 171.84,
+        "e": 172.08
+      },
+      {
+        "w": "leaves.",
+        "s": 172.16,
+        "e": 173.08
+      }
+    ]
+  },
+  {
+    "id": "cue-23",
+    "sceneId": "c05-doors-safety",
+    "chapterNum": "05",
+    "tag": "C05 \u00b7 DOORS",
+    "chapter": "AT400 opener, hall door backside & safety chain",
+    "color": "#f09a36",
+    "start": 173.12,
+    "end": 181.6,
+    "text": "At a stop, the car clutch's twin vanes squeeze the pickup rollers, lifting the interlock hook off its keeper and opening the door contact",
+    "words": [
+      {
+        "w": "At",
+        "s": 173.12,
+        "e": 173.2
+      },
+      {
+        "w": "a",
+        "s": 173.24,
+        "e": 173.28
+      },
+      {
+        "w": "stop,",
+        "s": 173.36,
+        "e": 174.04
+      },
+      {
+        "w": "the",
+        "s": 174.08,
+        "e": 174.16
+      },
+      {
+        "w": "car",
+        "s": 174.28,
+        "e": 174.4
+      },
+      {
+        "w": "clutch's",
+        "s": 174.48,
+        "e": 174.96
+      },
+      {
+        "w": "twin",
+        "s": 175.0,
+        "e": 175.28
+      },
+      {
+        "w": "vanes",
+        "s": 175.36,
+        "e": 175.76
+      },
+      {
+        "w": "squeeze",
+        "s": 175.84,
+        "e": 176.24
+      },
+      {
+        "w": "the",
+        "s": 176.32,
+        "e": 176.4
+      },
+      {
+        "w": "pickup",
+        "s": 176.56,
+        "e": 176.72
+      },
+      {
+        "w": "rollers,",
+        "s": 176.8,
+        "e": 177.56
+      },
+      {
+        "w": "lifting",
+        "s": 177.6,
+        "e": 177.92
+      },
+      {
+        "w": "the",
+        "s": 178.0,
+        "e": 178.08
+      },
+      {
+        "w": "interlock",
+        "s": 178.2,
+        "e": 178.56
+      },
+      {
+        "w": "hook",
+        "s": 178.72,
+        "e": 178.88
+      },
+      {
+        "w": "off",
+        "s": 178.96,
+        "e": 179.12
+      },
+      {
+        "w": "its",
+        "s": 179.24,
+        "e": 179.36
+      },
+      {
+        "w": "keeper",
+        "s": 179.64,
+        "e": 179.92
+      },
+      {
+        "w": "and",
+        "s": 180.0,
+        "e": 180.16
+      },
+      {
+        "w": "opening",
+        "s": 180.24,
+        "e": 180.56
+      },
+      {
+        "w": "the",
+        "s": 180.6,
+        "e": 180.64
+      },
+      {
+        "w": "door",
+        "s": 180.72,
+        "e": 180.96
+      },
+      {
+        "w": "contact",
+        "s": 181.28,
+        "e": 181.6
+      }
+    ]
+  },
+  {
+    "id": "cue-24",
+    "sceneId": "c05-doors-safety",
+    "chapterNum": "05",
+    "tag": "C05 \u00b7 DOORS",
+    "chapter": "AT400 opener, hall door backside & safety chain",
+    "color": "#f09a36",
+    "start": 181.8,
+    "end": 192.373,
+    "text": "before carrying both doors open. When they close, the hook drops back onto the keeper, remaking the 110V safety chain\u2014open any door lock, limit,",
+    "words": [
+      {
+        "w": "before",
+        "s": 181.8,
+        "e": 182.0
+      },
+      {
+        "w": "carrying",
+        "s": 182.08,
+        "e": 182.56
+      },
+      {
+        "w": "both",
+        "s": 182.68,
+        "e": 182.8
+      },
+      {
+        "w": "doors",
+        "s": 182.88,
+        "e": 183.2
+      },
+      {
+        "w": "open.",
+        "s": 183.28,
+        "e": 184.04
+      },
+      {
+        "w": "When",
+        "s": 184.08,
+        "e": 184.16
+      },
+      {
+        "w": "they",
+        "s": 184.24,
+        "e": 184.32
+      },
+      {
+        "w": "close,",
+        "s": 184.4,
+        "e": 185.173
+      },
+      {
+        "w": "the",
+        "s": 185.227,
+        "e": 185.28
+      },
+      {
+        "w": "hook",
+        "s": 185.4,
+        "e": 185.52
+      },
+      {
+        "w": "drops",
+        "s": 185.6,
+        "e": 185.92
+      },
+      {
+        "w": "back",
+        "s": 186.0,
+        "e": 186.24
+      },
+      {
+        "w": "onto",
+        "s": 186.32,
+        "e": 186.56
+      },
+      {
+        "w": "the",
+        "s": 186.6,
+        "e": 186.64
+      },
+      {
+        "w": "keeper,",
+        "s": 186.72,
+        "e": 187.4
+      },
+      {
+        "w": "remaking",
+        "s": 187.44,
+        "e": 188.0
+      },
+      {
+        "w": "the",
+        "s": 188.08,
+        "e": 188.16
+      },
+      {
+        "w": "110V",
+        "s": 188.24,
+        "e": 189.2
+      },
+      {
+        "w": "safety",
+        "s": 189.36,
+        "e": 189.68
+      },
+      {
+        "w": "chain\u2014open",
+        "s": 190.08,
+        "e": 190.88
+      },
+      {
+        "w": "any",
+        "s": 191.0,
+        "e": 191.12
+      },
+      {
+        "w": "door",
+        "s": 191.24,
+        "e": 191.36
+      },
+      {
+        "w": "lock,",
+        "s": 191.6,
+        "e": 191.88
+      },
+      {
+        "w": "limit,",
+        "s": 191.92,
+        "e": 192.373
+      }
+    ]
+  },
+  {
+    "id": "cue-25",
+    "sceneId": "c05-doors-safety",
+    "chapterNum": "05",
+    "tag": "C05 \u00b7 DOORS",
+    "chapter": "AT400 opener, hall door backside & safety chain",
+    "color": "#f09a36",
+    "start": 192.427,
+    "end": 195.6,
+    "text": "or stop switch, and the brake clamps immediately.",
+    "words": [
+      {
+        "w": "or",
+        "s": 192.427,
+        "e": 192.48
+      },
+      {
+        "w": "stop",
+        "s": 192.56,
+        "e": 192.8
+      },
+      {
+        "w": "switch,",
+        "s": 192.88,
+        "e": 193.467
+      },
+      {
+        "w": "and",
+        "s": 193.493,
+        "e": 193.533
+      },
+      {
+        "w": "the",
+        "s": 193.6,
+        "e": 193.68
+      },
+      {
+        "w": "brake",
+        "s": 193.72,
+        "e": 193.92
+      },
+      {
+        "w": "clamps",
+        "s": 194.0,
+        "e": 194.4
+      },
+      {
+        "w": "immediately.",
+        "s": 194.48,
+        "e": 195.6
+      }
+    ]
+  },
+  {
+    "id": "cue-26",
+    "sceneId": "c06-pits",
+    "chapterNum": "06",
+    "tag": "C06 \u00b7 PITS",
+    "chapter": "The pits below the shaft",
+    "color": "#e05a47",
+    "start": 197.32,
+    "end": 206.32,
+    "text": "At the bottom of the shaft\u2014deepest under Car two beneath the basement\u2014oil buffers stand ready beneath each car and counterweight.",
+    "words": [
+      {
+        "w": "At",
+        "s": 197.32,
+        "e": 197.48
+      },
+      {
+        "w": "the",
+        "s": 197.52,
+        "e": 197.56
+      },
+      {
+        "w": "bottom",
+        "s": 197.64,
+        "e": 197.88
+      },
+      {
+        "w": "of",
+        "s": 197.96,
+        "e": 198.04
+      },
+      {
+        "w": "the",
+        "s": 198.12,
+        "e": 198.2
+      },
+      {
+        "w": "shaft\u2014deepest",
+        "s": 198.6,
+        "e": 199.56
+      },
+      {
+        "w": "under",
+        "s": 199.64,
+        "e": 199.88
+      },
+      {
+        "w": "Car",
+        "s": 199.96,
+        "e": 200.2
+      },
+      {
+        "w": "two",
+        "s": 200.28,
+        "e": 200.6
+      },
+      {
+        "w": "beneath",
+        "s": 200.64,
+        "e": 200.92
+      },
+      {
+        "w": "the",
+        "s": 201.0,
+        "e": 201.08
+      },
+      {
+        "w": "basement\u2014oil",
+        "s": 201.2,
+        "e": 202.52
+      },
+      {
+        "w": "buffers",
+        "s": 202.72,
+        "e": 202.92
+      },
+      {
+        "w": "stand",
+        "s": 203.0,
+        "e": 203.32
+      },
+      {
+        "w": "ready",
+        "s": 203.4,
+        "e": 203.72
+      },
+      {
+        "w": "beneath",
+        "s": 203.76,
+        "e": 204.12
+      },
+      {
+        "w": "each",
+        "s": 204.2,
+        "e": 204.44
+      },
+      {
+        "w": "car",
+        "s": 204.52,
+        "e": 204.84
+      },
+      {
+        "w": "and",
+        "s": 204.92,
+        "e": 205.0
+      },
+      {
+        "w": "counterweight.",
+        "s": 205.2,
+        "e": 206.32
+      }
+    ]
+  },
+  {
+    "id": "cue-27",
+    "sceneId": "c06-pits",
+    "chapterNum": "06",
+    "tag": "C06 \u00b7 PITS",
+    "chapter": "The pits below the shaft",
+    "color": "#e05a47",
+    "start": 206.36,
+    "end": 213.56,
+    "text": "Weighted tail sheaves keep the half-inch governor ropes taut, beside the pit stop switch and bottom final limit.",
+    "words": [
+      {
+        "w": "Weighted",
+        "s": 206.36,
+        "e": 206.68
+      },
+      {
+        "w": "tail",
+        "s": 206.76,
+        "e": 207.0
+      },
+      {
+        "w": "sheaves",
+        "s": 207.08,
+        "e": 207.48
+      },
+      {
+        "w": "keep",
+        "s": 207.56,
+        "e": 207.72
+      },
+      {
+        "w": "the",
+        "s": 207.8,
+        "e": 207.88
+      },
+      {
+        "w": "half-inch",
+        "s": 207.96,
+        "e": 208.44
+      },
+      {
+        "w": "governor",
+        "s": 208.48,
+        "e": 208.84
+      },
+      {
+        "w": "ropes",
+        "s": 208.96,
+        "e": 209.24
+      },
+      {
+        "w": "taut,",
+        "s": 209.32,
+        "e": 210.08
+      },
+      {
+        "w": "beside",
+        "s": 210.12,
+        "e": 210.44
+      },
+      {
+        "w": "the",
+        "s": 210.52,
+        "e": 210.6
+      },
+      {
+        "w": "pit",
+        "s": 210.68,
+        "e": 210.84
+      },
+      {
+        "w": "stop",
+        "s": 210.92,
+        "e": 211.16
+      },
+      {
+        "w": "switch",
+        "s": 211.24,
+        "e": 211.64
+      },
+      {
+        "w": "and",
+        "s": 211.72,
+        "e": 211.88
+      },
+      {
+        "w": "bottom",
+        "s": 212.08,
+        "e": 212.28
+      },
+      {
+        "w": "final",
+        "s": 212.44,
+        "e": 212.6
+      },
+      {
+        "w": "limit.",
+        "s": 212.68,
+        "e": 213.56
+      }
+    ]
+  },
+  {
+    "id": "cue-28",
+    "sceneId": "c07-modernization",
+    "chapterNum": "07",
+    "tag": "C07 \u00b7 2027 MOD",
+    "chapter": "Target 2027 non-proprietary modernization",
+    "color": "#4ec3dc",
+    "start": 215.28,
+    "end": 229.733,
+    "text": "Now look ahead to the phased modernization. We keep the healthy Otis 18ATF machines, 20-HP motors, governors, AT400 door operators, and 2015 cab panels.",
+    "words": [
+      {
+        "w": "Now",
+        "s": 215.28,
+        "e": 215.44
+      },
+      {
+        "w": "look",
+        "s": 215.52,
+        "e": 215.68
+      },
+      {
+        "w": "ahead",
+        "s": 215.92,
+        "e": 216.16
+      },
+      {
+        "w": "to",
+        "s": 216.2,
+        "e": 216.24
+      },
+      {
+        "w": "the",
+        "s": 216.32,
+        "e": 216.48
+      },
+      {
+        "w": "phased",
+        "s": 216.56,
+        "e": 216.88
+      },
+      {
+        "w": "modernization.",
+        "s": 216.96,
+        "e": 218.52
+      },
+      {
+        "w": "We",
+        "s": 218.56,
+        "e": 218.64
+      },
+      {
+        "w": "keep",
+        "s": 218.72,
+        "e": 218.96
+      },
+      {
+        "w": "the",
+        "s": 219.04,
+        "e": 219.12
+      },
+      {
+        "w": "healthy",
+        "s": 219.32,
+        "e": 219.52
+      },
+      {
+        "w": "Otis",
+        "s": 219.6,
+        "e": 220.0
+      },
+      {
+        "w": "18ATF",
+        "s": 220.08,
+        "e": 221.2
+      },
+      {
+        "w": "machines,",
+        "s": 221.32,
+        "e": 222.267
+      },
+      {
+        "w": "20-HP",
+        "s": 222.373,
+        "e": 223.04
+      },
+      {
+        "w": "motors,",
+        "s": 223.12,
+        "e": 223.88
+      },
+      {
+        "w": "governors,",
+        "s": 223.92,
+        "e": 224.92
+      },
+      {
+        "w": "AT400",
+        "s": 224.96,
+        "e": 225.92
+      },
+      {
+        "w": "door",
+        "s": 226.0,
+        "e": 226.24
+      },
+      {
+        "w": "operators,",
+        "s": 226.32,
+        "e": 227.08
+      },
+      {
+        "w": "and",
+        "s": 227.12,
+        "e": 227.28
+      },
+      {
+        "w": "2015",
+        "s": 227.36,
+        "e": 228.16
+      },
+      {
+        "w": "cab",
+        "s": 228.24,
+        "e": 228.56
+      },
+      {
+        "w": "panels.",
+        "s": 229.12,
+        "e": 229.733
+      }
+    ]
+  },
+  {
+    "id": "cue-29",
+    "sceneId": "c07-modernization",
+    "chapterNum": "07",
+    "tag": "C07 \u00b7 2027 MOD",
+    "chapter": "Target 2027 non-proprietary modernization",
+    "color": "#4ec3dc",
+    "start": 229.787,
+    "end": 243.24,
+    "text": "We retire the obsolete proprietary cabinets, ring bus, and hoistway vanes\u2014installing non-proprietary controllers and drives, code-mandated rope grippers, and absolute magnetic landing tape.",
+    "words": [
+      {
+        "w": "We",
+        "s": 229.787,
+        "e": 229.84
+      },
+      {
+        "w": "retire",
+        "s": 230.0,
+        "e": 230.4
+      },
+      {
+        "w": "the",
+        "s": 230.48,
+        "e": 230.64
+      },
+      {
+        "w": "obsolete",
+        "s": 230.72,
+        "e": 231.2
+      },
+      {
+        "w": "proprietary",
+        "s": 231.28,
+        "e": 232.08
+      },
+      {
+        "w": "cabinets,",
+        "s": 232.12,
+        "e": 232.92
+      },
+      {
+        "w": "ring",
+        "s": 232.96,
+        "e": 233.2
+      },
+      {
+        "w": "bus,",
+        "s": 233.44,
+        "e": 233.733
+      },
+      {
+        "w": "and",
+        "s": 233.787,
+        "e": 233.84
+      },
+      {
+        "w": "hoistway",
+        "s": 233.92,
+        "e": 234.32
+      },
+      {
+        "w": "vanes\u2014installing",
+        "s": 234.4,
+        "e": 235.84
+      },
+      {
+        "w": "non-proprietary",
+        "s": 235.96,
+        "e": 236.88
+      },
+      {
+        "w": "controllers",
+        "s": 237.2,
+        "e": 237.52
+      },
+      {
+        "w": "and",
+        "s": 237.6,
+        "e": 237.68
+      },
+      {
+        "w": "drives,",
+        "s": 237.76,
+        "e": 238.52
+      },
+      {
+        "w": "code-mandated",
+        "s": 238.56,
+        "e": 239.36
+      },
+      {
+        "w": "rope",
+        "s": 239.44,
+        "e": 239.6
+      },
+      {
+        "w": "grippers,",
+        "s": 239.68,
+        "e": 240.44
+      },
+      {
+        "w": "and",
+        "s": 240.48,
+        "e": 240.72
+      },
+      {
+        "w": "absolute",
+        "s": 240.8,
+        "e": 241.36
+      },
+      {
+        "w": "magnetic",
+        "s": 241.44,
+        "e": 241.92
+      },
+      {
+        "w": "landing",
+        "s": 242.0,
+        "e": 242.32
+      },
+      {
+        "w": "tape.",
+        "s": 242.4,
+        "e": 243.24
+      }
+    ]
+  },
+  {
+    "id": "cue-30",
+    "sceneId": "c07-modernization",
+    "chapterNum": "07",
+    "tag": "C07 \u00b7 2027 MOD",
+    "chapter": "Target 2027 non-proprietary modernization",
+    "color": "#4ec3dc",
+    "start": 243.28,
+    "end": 249.76,
+    "text": "Car one converts first with a temporary hall-riser bridge, followed by Car two and Car three.",
+    "words": [
+      {
+        "w": "Car",
+        "s": 243.28,
+        "e": 243.52
+      },
+      {
+        "w": "one",
+        "s": 243.6,
+        "e": 243.84
+      },
+      {
+        "w": "converts",
+        "s": 244.04,
+        "e": 244.4
+      },
+      {
+        "w": "first",
+        "s": 244.6,
+        "e": 244.8
+      },
+      {
+        "w": "with",
+        "s": 244.88,
+        "e": 244.96
+      },
+      {
+        "w": "a",
+        "s": 245.12,
+        "e": 245.333
+      },
+      {
+        "w": "temporary",
+        "s": 245.547,
+        "e": 245.76
+      },
+      {
+        "w": "hall-riser",
+        "s": 245.88,
+        "e": 246.4
+      },
+      {
+        "w": "bridge,",
+        "s": 246.72,
+        "e": 247.08
+      },
+      {
+        "w": "followed",
+        "s": 247.12,
+        "e": 247.44
+      },
+      {
+        "w": "by",
+        "s": 247.52,
+        "e": 247.6
+      },
+      {
+        "w": "Car",
+        "s": 247.68,
+        "e": 247.92
+      },
+      {
+        "w": "two",
+        "s": 248.0,
+        "e": 248.4
+      },
+      {
+        "w": "and",
+        "s": 248.48,
+        "e": 248.56
+      },
+      {
+        "w": "Car",
+        "s": 248.68,
+        "e": 248.8
+      },
+      {
+        "w": "three.",
+        "s": 248.88,
+        "e": 249.76
+      }
+    ]
+  },
+  {
+    "id": "cue-31",
+    "sceneId": "c08-outro",
+    "chapterNum": "08",
+    "tag": "C08 \u00b7 EXPLORE",
+    "chapter": "Explore the 3D bank & schematics",
+    "color": "#d4a24c",
+    "start": 251.48,
+    "end": 262.36,
+    "text": "Explore every part interactively, or inspect the nine-sheet redrawn schematics, inside Exchange Facility OS at keytree-am dot com.",
+    "words": [
+      {
+        "w": "Explore",
+        "s": 251.48,
+        "e": 252.04
+      },
+      {
+        "w": "every",
+        "s": 252.12,
+        "e": 252.44
+      },
+      {
+        "w": "part",
+        "s": 252.52,
+        "e": 252.76
+      },
+      {
+        "w": "interactively,",
+        "s": 252.84,
+        "e": 253.96
+      },
+      {
+        "w": "or",
+        "s": 254.12,
+        "e": 254.28
+      },
+      {
+        "w": "inspect",
+        "s": 254.36,
+        "e": 254.84
+      },
+      {
+        "w": "the",
+        "s": 254.92,
+        "e": 255.0
+      },
+      {
+        "w": "nine-sheet",
+        "s": 255.08,
+        "e": 255.64
+      },
+      {
+        "w": "redrawn",
+        "s": 255.72,
+        "e": 256.2
+      },
+      {
+        "w": "schematics,",
+        "s": 256.24,
+        "e": 257.24
+      },
+      {
+        "w": "inside",
+        "s": 257.48,
+        "e": 257.72
+      },
+      {
+        "w": "Exchange",
+        "s": 257.8,
+        "e": 258.28
+      },
+      {
+        "w": "Facility",
+        "s": 258.36,
+        "e": 258.84
+      },
+      {
+        "w": "OS",
+        "s": 259.0,
+        "e": 259.64
+      },
+      {
+        "w": "at",
+        "s": 259.72,
+        "e": 259.8
+      },
+      {
+        "w": "keytree-am",
+        "s": 259.96,
+        "e": 261.32
+      },
+      {
+        "w": "dot",
+        "s": 261.48,
+        "e": 261.56
+      },
+      {
+        "w": "com.",
+        "s": 261.72,
+        "e": 262.36
+      }
+    ]
+  }
+]

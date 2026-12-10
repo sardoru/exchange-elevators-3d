@@ -1,0 +1,19 @@
+{
+  "name": "exchange-elevators-3d",
+  "version": "2.0.0",
+  "private": true,
+  "type": "module",
+  "description": "3D PBR architecture, interactive 12-stage WebGL explorer, hoistway hall-door backside rig, and 4:26 narrated film for The Exchange Building's three Otis Elevonic E311VF passenger elevators (Memphis, TN).",
+  "scripts": {
+    "dev": "python3 -m http.server 3099 --directory public --bind 127.0.0.1",
+    "bundle": "node scripts/bundle-engine.mjs",
+    "brand": "node scripts/build-brand-assets.mjs"
+  },
+  "dependencies": {
+    "three": "^0.187.0"
+  },
+  "devDependencies": {
+    "esbuild": "^0.25.0",
+    "playwright-core": "^1.50.0"
+  }
+}
