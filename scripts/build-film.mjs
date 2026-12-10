@@ -469,9 +469,9 @@ function writeOverlayScene({ id, duration, beat, html, script }) {
           <div class="rule"></div>
         </div>
         <div class="spec-list">
-          <div id="c05-d1" class="spec-item blue"><div class="spec-label">OTIS AT400 110 VDC OPENER</div><div class="spec-val">Drive motor · Toothed belt &amp; tensioner pulley · Dual rear on Car 3</div></div>
-          <div id="c05-d2" class="spec-item"><div class="spec-label">HALL DOOR BACKSIDE HARDWARE</div><div class="spec-val">Hanger &amp; up-thrust rollers · 2:1 relating sheave · Spirator spring tensioner</div></div>
-          <div id="c05-d3" class="spec-item cyan"><div class="spec-label">CLUTCH VANES &amp; INTERLOCK</div><div class="spec-val">Twin vanes squeeze pickup rollers · Lift hook off keeper · Open DS contact</div></div>
+          <div id="c05-d1" class="spec-item blue"><div class="spec-label">OTIS AT400 110 VDC OPENER</div><div class="spec-val">DOCB · Motor &amp; gearbox · Toothed belt &amp; helical tensioner · Dual Car 3</div></div>
+          <div id="c05-d2" class="spec-item"><div class="spec-label">HALL DOOR BACKSIDE HARDWARE</div><div class="spec-val">Crowned tracks · Grooved &amp; up-thrust rollers · 2:1 sheave · Spirator</div></div>
+          <div id="c05-d3" class="spec-item cyan"><div class="spec-label">SCISSOR CLUTCH &amp; INTERLOCK</div><div class="spec-val">Parallelogram vanes · Bellcrank &amp; tie-rod · Hook, keeper &amp; DS prongs</div></div>
           <div id="c05-d4" class="spec-item amber"><div class="spec-label">110 VAC MVS SAFETY CHAIN</div><div class="spec-val">TES → O1S → 8LS → 7LS → PES → BFS → DS → GS</div></div>
         </div>
       </div>

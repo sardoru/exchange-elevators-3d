@@ -83,27 +83,27 @@ const CAM_KEYS = [
   { t: 117.5, pos: [34, 148, 22], target: [-4, 142, c3.zc + 6.5], fov: 35, shellOp: 0.02, shellEdge: 0.04, eastOp: 0.0 },
   { t: 121.5, pos: [32, 150, 20], target: [-4, 144, c3.zc + 5.5], fov: 34, shellOp: 0.018, shellEdge: 0.035, eastOp: 0.0 },
 
-  // C05: Car 3 Sling, AT400 Opener + Belt Tensioner, Hall Door Backside Macro (Rollers/Relating/Spirator/Clutch/Interlock) & 110 VAC MVS Safety Chain!
+  // C05: Car 3 Sling, AT400 Opener + DOCB + Helical Tensioner, Hall Door Backside Macro (Rollers/Relating/Spirator/Clutch/Tie-Rod/Interlock) & 110 VAC MVS Safety Chain!
   { t: 125.0, pos: [17.5, LEVEL_Y["13"] + 7.2, c3.zc + 11.0], target: [c3.xc - 1.5, LEVEL_Y["13"] + 4.8, c3.zc + 3.8], fov: 35, shellOp: 0.012, shellEdge: 0.025, eastOp: 0.0 },
-  // 132.2s–143.5s: Car-Top Otis AT400 110 VDC Door Opener (motor, drive pulley, toothed belt & spring belt tensioner pulley!)
-  { t: 132.5, pos: [9.8, LEVEL_Y["13"] + 11.0, -4.6], target: [2.8, LEVEL_Y["13"] + 8.7, -8.2], fov: 32, shellOp: 0.008, shellEdge: 0.016, eastOp: 0.0 },
-  { t: 139.5, pos: [7.8, LEVEL_Y["13"] + 10.4, -5.8], target: [2.8, LEVEL_Y["13"] + 8.8, -9.2], fov: 30, shellOp: 0.008, shellEdge: 0.016, eastOp: 0.0 },
-  // 144.0s–146.8s: Brief peek at Car 3's rear AT400 opener (west side)
-  { t: 144.4, pos: [-13.5, LEVEL_Y["13"] + 9.2, -11.5], target: [-2.2, LEVEL_Y["13"] + 8.4, -7.8], fov: 34, shellOp: 0.008, shellEdge: 0.016, eastOp: 0.0 },
-  // 148.2s–188.0s: INSIDE THE SHAFT — Hall Door Backside Macro (Car 3 cab shell fades cleanly away; entire door rig framed cleanly on RIGHT 58%!)
-  // Rollers, up-thrust rollers & dual steel tracks + AT400 belt above (149s–156s)
-  { t: 148.8, pos: [-4.2, LEVEL_Y["13"] + 7.7, -9.2], target: [3.3, LEVEL_Y["13"] + 7.5, -10.5], fov: 37, shellOp: 0.004, shellEdge: 0.01, eastOp: 0.0 },
-  { t: 154.5, pos: [-3.9, LEVEL_Y["13"] + 7.7, -9.1], target: [3.3, LEVEL_Y["13"] + 7.6, -10.4], fov: 36, shellOp: 0.004, shellEdge: 0.01, eastOp: 0.0 },
-  // Quick tilt down to Door Gibs & Grooved Sill (158.0s) and right back up to 2:1 Relating Cable & Sheave (160.8s)!
-  { t: 158.0, pos: [-4.5, LEVEL_Y["13"] + 2.8, -9.0], target: [3.3, LEVEL_Y["13"] + 1.2, -10.2], fov: 37, shellOp: 0.004, shellEdge: 0.01, eastOp: 0.0 },
-  { t: 161.2, pos: [-4.2, LEVEL_Y["13"] + 7.9, -8.8], target: [3.3, LEVEL_Y["13"] + 7.8, -10.1], fov: 37, shellOp: 0.004, shellEdge: 0.01, eastOp: 0.0 },
-  { t: 166.5, pos: [-3.9, LEVEL_Y["13"] + 8.0, -9.0], target: [3.3, LEVEL_Y["13"] + 7.9, -10.3], fov: 36, shellOp: 0.004, shellEdge: 0.01, eastOp: 0.0 },
-  // Tighter on Spirator Spring Tensioner Drum & Cable + AT400 Belt Tensioner above (168.5s–172.5s)
-  { t: 169.2, pos: [-2.8, LEVEL_Y["13"] + 8.2, -9.5], target: [3.3, LEVEL_Y["13"] + 8.1, -10.8], fov: 34, shellOp: 0.004, shellEdge: 0.01, eastOp: 0.0 },
-  // Full 5-Phase Stop Sequence (173.4s–187.8s): Twin Cyan Clutch Vanes -> Brass Pickup Rollers -> Interlock Hook & DS Contact -> 2:1 Open & Close!
-  { t: 174.0, pos: [-4.0, LEVEL_Y["13"] + 7.4, -9.1], target: [3.3, LEVEL_Y["13"] + 7.3, -10.5], fov: 37, shellOp: 0.004, shellEdge: 0.01, eastOp: 0.0 },
-  { t: 182.5, pos: [-4.5, LEVEL_Y["13"] + 7.5, -8.8], target: [3.3, LEVEL_Y["13"] + 7.4, -10.0], fov: 38, shellOp: 0.004, shellEdge: 0.01, eastOp: 0.0 },
-  { t: 187.4, pos: [-4.0, LEVEL_Y["13"] + 7.4, -9.1], target: [3.3, LEVEL_Y["13"] + 7.3, -10.5], fov: 37, shellOp: 0.004, shellEdge: 0.01, eastOp: 0.0 },
+  // 132.2s–143.5s: Car-Top Otis AT400 110 VDC Door Opener (DOCB box, motor+gearbox, flanged pulley, closed-loop toothed belt & 3D helical belt tensioner!)
+  { t: 132.5, pos: [9.4, LEVEL_Y["13"] + 11.0, -4.4], target: [2.6, LEVEL_Y["13"] + 8.85, -8.3], fov: 31, shellOp: 0.008, shellEdge: 0.016, eastOp: 0.0 },
+  { t: 139.5, pos: [7.6, LEVEL_Y["13"] + 10.5, -5.6], target: [2.7, LEVEL_Y["13"] + 8.95, -9.2], fov: 29, shellOp: 0.008, shellEdge: 0.016, eastOp: 0.0 },
+  // 144.0s–146.8s: Brief peek at Car 3's rear AT400 opener (west side, RDOCB)
+  { t: 144.4, pos: [-13.5, LEVEL_Y["13"] + 9.4, -11.5], target: [-2.2, LEVEL_Y["13"] + 8.6, -7.8], fov: 34, shellOp: 0.008, shellEdge: 0.016, eastOp: 0.0 },
+  // 148.2s–188.0s: INSIDE THE SHAFT — Hall Door Backside Macro (Car 3 cab shell & car tracks fade away; full door rig framed cleanly on RIGHT 58%!)
+  // Spinning grooved hanger rollers, eccentric up-thrust rollers & dual crowned tracks (149s–156s)
+  { t: 148.8, pos: [-4.4, LEVEL_Y["13"] + 7.8, -9.2], target: [3.3, LEVEL_Y["13"] + 7.6, -10.5], fov: 37, shellOp: 0.004, shellEdge: 0.01, eastOp: 0.0 },
+  { t: 154.5, pos: [-4.0, LEVEL_Y["13"] + 7.8, -9.0], target: [3.3, LEVEL_Y["13"] + 7.7, -10.3], fov: 36, shellOp: 0.004, shellEdge: 0.01, eastOp: 0.0 },
+  // Tilt down to Bottom Door Gibs & Fire Tabs gliding inside Twin-Groove Extruded Aluminum Sill (158.0s), then back up to 2:1 Relating Cable & Sheave (161.2s)!
+  { t: 158.0, pos: [-1.2, LEVEL_Y["13"] + 2.5, -8.8], target: [3.4, LEVEL_Y["13"] + 0.25, -9.6], fov: 36, shellOp: 0.004, shellEdge: 0.01, eastOp: 0.0 },
+  { t: 161.2, pos: [-4.9, LEVEL_Y["13"] + 8.0, -8.6], target: [3.3, LEVEL_Y["13"] + 7.9, -9.6], fov: 37, shellOp: 0.004, shellEdge: 0.01, eastOp: 0.0 },
+  { t: 166.5, pos: [-4.6, LEVEL_Y["13"] + 8.1, -8.8], target: [3.3, LEVEL_Y["13"] + 8.0, -9.7], fov: 36, shellOp: 0.004, shellEdge: 0.01, eastOp: 0.0 },
+  // Tighter on Windowed Spirator Clock-Spring Reel, Cable Drum & AT400 Helical Belt Tensioner above (168.5s–172.5s)
+  { t: 169.2, pos: [-2.7, LEVEL_Y["13"] + 8.4, -9.6], target: [3.3, LEVEL_Y["13"] + 8.3, -10.9], fov: 33, shellOp: 0.004, shellEdge: 0.01, eastOp: 0.0 },
+  // Full 5-Phase Stop Sequence (173.4s–187.8s): Scissor Clutch Vanes -> Pickup Rollers -> Bellcrank & Vertical Tie-Rod -> Interlock Hook/Keeper/DS Contact -> 2:1 Open & Close!
+  { t: 174.0, pos: [-4.2, LEVEL_Y["13"] + 7.5, -9.2], target: [3.3, LEVEL_Y["13"] + 7.4, -10.5], fov: 37, shellOp: 0.004, shellEdge: 0.01, eastOp: 0.0 },
+  { t: 182.5, pos: [-4.7, LEVEL_Y["13"] + 7.6, -8.8], target: [3.3, LEVEL_Y["13"] + 7.5, -10.0], fov: 38, shellOp: 0.004, shellEdge: 0.01, eastOp: 0.0 },
+  { t: 187.4, pos: [-4.2, LEVEL_Y["13"] + 7.5, -9.2], target: [3.3, LEVEL_Y["13"] + 7.4, -10.5], fov: 37, shellOp: 0.004, shellEdge: 0.01, eastOp: 0.0 },
   // 188.6s–196.4s: Pull back cleanly for glowing 110 VAC MVS Safety Chain & brake clamp!
   { t: 190.2, pos: [28.0, LEVEL_Y["13"] + 8.5, c3.zc + 20.0], target: [c3.xc - 2.0, LEVEL_Y["13"] + 3.5, c3.zc + 6.0], fov: 37, shellOp: 0.02, shellEdge: 0.04, eastOp: 0.0 },
   { t: 196.2, pos: [34.0, LEVEL_Y["8"], 26.0], target: [-4, LEVEL_Y["4"], 4], fov: 37, shellOp: 0.02, shellEdge: 0.04, eastOp: 0.0 },
@@ -224,9 +224,14 @@ function evalCarMotion(carIdx, t) {
         rearDoor = evalDoorCycle(t, 144.2, 145.4, 146.0, 147.2) * 0.6;
         rearSqueeze = evalDoorCycle(t, 143.8, 144.2, 147.2, 147.5);
         rearUnlock = rearSqueeze;
+      } else if (t < 159.9) {
+        // Phase B1 (150.2s–159.6s): Live Roller & Sill-Gib Demo synced right to "spinning hanger rollers, up-thrust rollers, guided by gibs in the sill below"!
+        frontSqueeze = evalDoorCycle(t, 150.2, 150.8, 159.1, 159.7);
+        frontUnlock = evalDoorCycle(t, 150.6, 151.1, 158.9, 159.5);
+        frontDoor = evalDoorCycle(t, 151.2, 154.6, 156.2, 158.9) * 0.56;
       } else if (t < 173.3) {
-        // Phase B (160.4s–172.8s): Relating cable 2:1 travel + Spirator spring tensioner pull-shut demo!
-        frontDoor = evalDoorCycle(t, 161.2, 164.0, 168.4, 171.8) * 0.85;
+        // Phase B2 (160.2s–172.8s): 2:1 Relating cable + rotating brass sheave + Spirator clock-spring pull-shut demo!
+        frontDoor = evalDoorCycle(t, 161.2, 164.6, 168.4, 171.8) * 0.88;
         frontSqueeze = evalDoorCycle(t, 160.2, 160.8, 172.0, 172.6);
         frontUnlock = evalDoorCycle(t, 160.6, 161.1, 171.8, 172.3);
       } else {

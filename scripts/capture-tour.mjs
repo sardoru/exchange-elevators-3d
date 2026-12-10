@@ -62,8 +62,12 @@ await page.evaluate(() => window.__tourApi.ready);
 
 const frames = Math.round(DUR * FPS);
 const stageStartFrames = new Map(START.map((s, i) => [Math.round(s * FPS), i]));
-// Capture still ~0.4s before end of each stage when animations & camera have settled cleanly!
-const stillFrames = new Map(START.map((s, i) => [Math.round((s + HOLD[i] - 0.35) * FPS), i]));
+// Capture still ~0.35s before end of each stage, EXCEPT Stage 06 (3.1s: mid-open AT400 & car 2:1)
+// and Stage 07 (4.1s: clutch clamped, tie-rod & hook lifted off keeper, DS OPEN, 2:1 relating & spirator active!)
+const STILL_OFFSETS = { 6: 3.1, 7: 4.1 };
+const stillFrames = new Map(
+  START.map((s, i) => [Math.round((s + (STILL_OFFSETS[i] ?? (HOLD[i] - 0.35))) * FPS), i]),
+);
 
 const mp4Path = join(OUT, "elevators-tour.mp4");
 const ff = spawn("ffmpeg", [

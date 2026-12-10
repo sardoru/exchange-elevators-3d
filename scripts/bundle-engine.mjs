@@ -9,8 +9,8 @@ import { readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 
 const ROOT = join(new URL("..", import.meta.url).pathname);
-const outInteractive = join(ROOT, "assets/vendor/elevator-bank-3d.js");
-const outHf = join(ROOT, "assets/vendor/elevator-bank-3d.hf.js");
+const outInteractive = join(ROOT, "public/assets/vendor/elevator-bank-3d.js");
+const outHf = join(ROOT, "public/assets/vendor/elevator-bank-3d.hf.js");
 
 await esbuild.build({
   entryPoints: [join(ROOT, "src/engine/index.js")],

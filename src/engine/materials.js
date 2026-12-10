@@ -153,39 +153,139 @@ export function createMaterials() {
     }
   }, { repeat: [4, 4], colorSpace: THREE.SRGBColorSpace });
 
-  // 7. Coiled clock-spring spirator face texture so drum rotation reads unmistakably in macro!
-  const spiratorTex = makeCanvasTexture(256, 256, (ctx, w, h) => {
-    ctx.fillStyle = "#222730";
-    ctx.fillRect(0, 0, w, h);
-    ctx.strokeStyle = "#d4a24c";
-    ctx.lineWidth = 7;
-    ctx.beginPath();
+  // 7. Coiled clock-spring spirator face texture (windowed blue-tempered steel coil + arbor hex + index ticks)
+  const spiratorTex = makeCanvasTexture(512, 512, (ctx, w, h) => {
     const cx = w / 2, cy = h / 2;
-    for (let a = 0; a < Math.PI * 10; a += 0.1) {
-      const r = 14 + (a / (Math.PI * 10)) * 96;
-      const x = cx + Math.cos(a) * r;
-      const y = cy + Math.sin(a) * r;
-      if (a === 0) ctx.moveTo(x, y);
+    // Recessed dark oiled spring housing interior
+    const grad = ctx.createRadialGradient(cx, cy, 18, cx, cy, w * 0.49);
+    grad.addColorStop(0, "#151922");
+    grad.addColorStop(0.78, "#222936");
+    grad.addColorStop(1, "#10131a");
+    ctx.fillStyle = grad;
+    ctx.fillRect(0, 0, w, h);
+
+    // Outer perimeter tension index ticks & bolts
+    ctx.strokeStyle = "rgba(212, 162, 76, 0.55)";
+    ctx.lineWidth = 3;
+    for (let i = 0; i < 24; i++) {
+      const a = (i / 24) * Math.PI * 2;
+      const r0 = i % 3 === 0 ? 214 : 226;
+      ctx.beginPath();
+      ctx.moveTo(cx + Math.cos(a) * r0, cy + Math.sin(a) * r0);
+      ctx.lineTo(cx + Math.cos(a) * 242, cy + Math.sin(a) * 242);
+      ctx.stroke();
+    }
+
+    // Blue-tempered flat clock-spring spiral with bright specular edge highlight
+    ctx.lineCap = "round";
+    for (const [lw, col] of [[15, "#2b3b52"], [10, "#5e799e"], [4.5, "#d8a852"]]) {
+      ctx.strokeStyle = col;
+      ctx.lineWidth = lw;
+      ctx.beginPath();
+      for (let a = 0; a < Math.PI * 11.5; a += 0.08) {
+        const r = 34 + (a / (Math.PI * 11.5)) * 172;
+        const x = cx + Math.cos(a) * r;
+        const y = cy + Math.sin(a) * r;
+        if (a === 0) ctx.moveTo(x, y);
+        else ctx.lineTo(x, y);
+      }
+      ctx.stroke();
+    }
+
+    // Center winding arbor collar + machined hex nut
+    ctx.fillStyle = "#8a95a8";
+    ctx.beginPath();
+    ctx.arc(cx, cy, 38, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.fillStyle = "#d4dce8";
+    ctx.beginPath();
+    for (let i = 0; i < 6; i++) {
+      const a = (i / 6) * Math.PI * 2 + Math.PI / 6;
+      const x = cx + Math.cos(a) * 22;
+      const y = cy + Math.sin(a) * 22;
+      if (i === 0) ctx.moveTo(x, y);
       else ctx.lineTo(x, y);
     }
-    ctx.stroke();
-    ctx.fillStyle = "#e6eef8";
+    ctx.closePath();
+    ctx.fill();
+    ctx.fillStyle = "#2b3240";
     ctx.beginPath();
-    ctx.arc(cx, cy, 14, 0, Math.PI * 2);
+    ctx.arc(cx, cy, 9, 0, Math.PI * 2);
     ctx.fill();
   }, { colorSpace: THREE.SRGBColorSpace });
 
-  // 8. Toothed AT400 drive belt texture (rubber with high-contrast cog teeth)
-  const toothedBeltTex = makeCanvasTexture(256, 64, (ctx, w, h) => {
-    ctx.fillStyle = "#181c24";
+  // 8. Precision HTD Toothed AT400 Drive Belt texture (molded rubber cogs + Kevlar cord stripe)
+  const toothedBeltTex = makeCanvasTexture(512, 128, (ctx, w, h) => {
+    ctx.fillStyle = "#161a22";
     ctx.fillRect(0, 0, w, h);
-    ctx.fillStyle = "#5d687b";
-    for (let x = 0; x < w; x += 16) {
-      ctx.fillRect(x, 0, 8, h);
+    for (let x = 0; x < w; x += 24) {
+      // Tooth shadow trough
+      ctx.fillStyle = "#0c0f15";
+      ctx.fillRect(x, 0, 10, h);
+      // Molded cog crest with beveled edge highlight
+      ctx.fillStyle = "#3f4959";
+      ctx.fillRect(x + 10, 0, 12, h);
+      ctx.fillStyle = "#6e7c94";
+      ctx.fillRect(x + 12, 0, 4, h);
     }
+    // Dual reinforced Kevlar/brass tracking rib stripes along belt centerline
     ctx.fillStyle = "#d4a24c";
-    ctx.fillRect(0, h * 0.42, w, h * 0.16);
-  }, { repeat: [6, 1], colorSpace: THREE.SRGBColorSpace });
+    ctx.fillRect(0, h * 0.34, w, h * 0.1);
+    ctx.fillRect(0, h * 0.56, w, h * 0.1);
+  }, { repeat: [7, 1], colorSpace: THREE.SRGBColorSpace });
+
+  // 9. Otis AT400 DOCB / RDOCB Electronic Door Controller Faceplate
+  const docbFaceTex = makeCanvasTexture(512, 320, (ctx, w, h) => {
+    ctx.fillStyle = "#1b212c";
+    ctx.fillRect(0, 0, w, h);
+    // Brushed aluminum outer bezel
+    ctx.strokeStyle = "#8a96a8";
+    ctx.lineWidth = 10;
+    ctx.strokeRect(5, 5, w - 10, h - 10);
+    // Otis Blue top specification banner
+    ctx.fillStyle = "#1a5696";
+    ctx.fillRect(16, 16, w - 32, 62);
+    ctx.fillStyle = "#f2f1ec";
+    ctx.font = "bold 30px monospace";
+    ctx.fillText("OTIS  AT400  DOCB", 34, 58);
+    // Spec strip
+    ctx.fillStyle = "#d4a24c";
+    ctx.font = "bold 18px monospace";
+    ctx.fillText("110 VDC CLOSED-LOOP  |  80-81 / 50-51", 34, 112);
+    // Cooling louver slots
+    ctx.fillStyle = "#0e1218";
+    for (let i = 0; i < 6; i++) {
+      ctx.fillRect(34, 134 + i * 16, 260, 8);
+    }
+    // High-voltage caution plate on right
+    ctx.fillStyle = "#e6b830";
+    ctx.fillRect(322, 134, 152, 92);
+    ctx.fillStyle = "#14161a";
+    ctx.font = "bold 20px monospace";
+    ctx.fillText("110 VDC", 354, 174);
+    ctx.font = "15px monospace";
+    ctx.fillText("DOOR CTRL", 352, 204);
+    // Bottom terminal legend strip
+    ctx.fillStyle = "#2b3444";
+    ctx.fillRect(22, 248, w - 44, 48);
+    ctx.fillStyle = "#cdd4e0";
+    ctx.font = "16px monospace";
+    ctx.fillText("PWR   RUN   DOL   DCL   82-83 IR", 36, 278);
+  }, { colorSpace: THREE.SRGBColorSpace });
+
+  // 10. Etched UL Fire-Rating Data Plate on Hoistway Door Backside
+  const fireTagTex = makeCanvasTexture(256, 128, (ctx, w, h) => {
+    ctx.fillStyle = "#a88342";
+    ctx.fillRect(0, 0, w, h);
+    ctx.strokeStyle = "#231d14";
+    ctx.lineWidth = 6;
+    ctx.strokeRect(8, 8, w - 16, h - 16);
+    ctx.fillStyle = "#1a1610";
+    ctx.font = "bold 24px monospace";
+    ctx.fillText("UL  1-1/2 HR", 34, 52);
+    ctx.font = "18px monospace";
+    ctx.fillText("B-LABEL FIRE DOOR", 28, 90);
+  }, { colorSpace: THREE.SRGBColorSpace });
 
   return {
     // Structural & architectural
@@ -331,8 +431,41 @@ export function createMaterials() {
     spiratorFace: new THREE.MeshStandardMaterial({
       color: 0xffffff,
       map: spiratorTex,
-      roughness: 0.35,
-      metalness: 0.62,
+      roughness: 0.34,
+      metalness: 0.58,
+    }),
+    docbFace: new THREE.MeshStandardMaterial({
+      color: 0xffffff,
+      map: docbFaceTex,
+      roughness: 0.42,
+      metalness: 0.32,
+    }),
+    fireTag: new THREE.MeshStandardMaterial({
+      color: 0xffffff,
+      map: fireTagTex,
+      roughness: 0.36,
+      metalness: 0.72,
+    }),
+    rubberTire: new THREE.MeshStandardMaterial({
+      color: 0x1b2029,
+      roughness: 0.78,
+      metalness: 0.06,
+    }),
+    phenolic: new THREE.MeshStandardMaterial({
+      color: 0x5c331c,
+      roughness: 0.52,
+      metalness: 0.08,
+    }),
+    springSteel: new THREE.MeshStandardMaterial({
+      color: 0xb6c6da,
+      roughness: 0.28,
+      metalness: 0.9,
+    }),
+    brassMachined: new THREE.MeshStandardMaterial({
+      color: 0xd8a84e,
+      roughnessMap: brushedTex,
+      roughness: 0.32,
+      metalness: 0.86,
     }),
 
     // E311VF internal electronics

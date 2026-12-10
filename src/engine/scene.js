@@ -101,10 +101,18 @@ export function createElevatorBankScene(canvas, opts = {}) {
   pitLight.position.set(8, -10, 4);
   scene.add(pitLight);
 
-  // Soft architectural studio fill inside Car 3's shaft at Floor 13 (zero blown-out specular glare!)
-  const doorMacroLight = new THREE.PointLight(0xfff1dc, 22, 26, 1.6);
-  doorMacroLight.position.set(-1.2, LEVEL_Y["13"] + 9.4, CARS[2].zc - 0.8);
-  scene.add(doorMacroLight);
+  // Balanced 3-point architectural macro fill for Car 3's AT400 & Floor 13 Hall Door Backside (zero blown-out hotspots!)
+  const doorKeyLight = new THREE.PointLight(0xfff1dc, 14, 30, 1.5);
+  doorKeyLight.position.set(-2.4, LEVEL_Y["13"] + 10.6, CARS[2].zc + 3.2);
+  scene.add(doorKeyLight);
+
+  const doorRimFill = new THREE.PointLight(0xbcd8ff, 10, 26, 1.5);
+  doorRimFill.position.set(-2.8, LEVEL_Y["13"] + 5.2, CARS[2].zc - 3.6);
+  scene.add(doorRimFill);
+
+  const at400TopLight = new THREE.PointLight(0xfff4e0, 13, 24, 1.5);
+  at400TopLight.position.set(6.4, LEVEL_Y["13"] + 11.4, CARS[2].zc + 1.8);
+  scene.add(at400TopLight);
 
   const camera = new THREE.PerspectiveCamera(36, width / height, 0.4, 900);
   camera.position.set(148, 128, 122);
@@ -268,7 +276,14 @@ export function createElevatorBankScene(canvas, opts = {}) {
     for (let i = 0; i < 3; i++) {
       const cs = st.cars[i];
       carAssemblies[i].setPosition(cs.y);
-      carAssemblies[i].setDoors(cs.frontDoor, cs.rearDoor, cs.frontSqueeze ?? null, cs.rearSqueeze ?? null);
+      carAssemblies[i].setDoors(
+        cs.frontDoor,
+        cs.rearDoor,
+        cs.frontSqueeze ?? null,
+        cs.rearSqueeze ?? null,
+        cs.frontUnlock ?? null,
+        cs.rearUnlock ?? null,
+      );
       carAssemblies[i].setCabCutaway(i === 2 && Boolean(st.car3CabCutaway));
       carAssemblies[i].cedesTape.visible = st.showCedesTape;
 
@@ -358,7 +373,7 @@ export function createElevatorBankScene(canvas, opts = {}) {
       const fUnl = extras.frontUnlock?.[i] ?? null;
       const rSq = extras.rearSqueeze?.[i] ?? null;
       const rUnl = extras.rearUnlock?.[i] ?? null;
-      carAssemblies[i].setDoors(fd, rd, fSq, rSq);
+      carAssemblies[i].setDoors(fd, rd, fSq, rSq, fUnl, rUnl);
       if (fd > 0.002 || (fUnl && fUnl > 0.002)) {
         entrances.setDoorOpen(i + 1, extras.doorFloor?.[i] || "13", "front", fd, fUnl);
       }
